@@ -415,13 +415,15 @@ function parseTSV(text) {
         const rawWord = (c[iWord] || '').trim();
         const hanzi = rawWord.replace(/\d+$/, '');   // "本1": the number only tells dictionary senses apart
         const lv = m ? parseInt(m[1], 10) : 0;
+        const pinyin = (c[iPinyin] || '').trim();
         // Hand-checked meaning first (data/hsk_meaning_fixes.js), then the cleaned dictionary meaning.
-        const fixed = ((window.HSK_MEANING_FIXES || {})[lv] || {})[hanzi];
+        // Fixes are keyed "word|pinyin", "word" with its sense number (花1), or the word as shown (本).
+        const fixes = (window.HSK_MEANING_FIXES || {})[lv] || {};
+        const fixed = fixes[rawWord + '|' + pinyin] || fixes[rawWord] || fixes[hanzi];
         const english = fixed || cleanDefinition(c[iDef] || '') || MEANING_FALLBACK[hanzi] || '';
         if (!m || !hanzi || !CJK.test(hanzi) || !english) continue;
-        const pinyin = (c[iPinyin] || '').trim();
-        if (seen.has(rawWord + pinyin)) continue;
-        seen.add(rawWord + pinyin);
+        if (seen.has(lv + '|' + rawWord + pinyin)) continue;
+        seen.add(lv + '|' + rawWord + pinyin);   // repeats within a level only: 好 returns in HSK 2 as "very"
         labels[lv] = labels[lv] || (m[2] ? `${m[1]}–${m[2]}` : m[1]);
         const posRaw = iPos >= 0 ? (c[iPos] || '').trim() : '';
         const type = posRaw.split('、').filter(Boolean).map(p => POS[p] || p).join(' / ');

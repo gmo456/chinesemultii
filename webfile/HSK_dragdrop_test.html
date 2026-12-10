@@ -240,10 +240,12 @@ function parseTSV(text) {
         const hanzi = rawWord.replace(/\d+$/, '');   // "本1": the number only tells dictionary senses apart
         const lv = m ? parseInt(m[1], 10) : 0;
         // Hand-checked meaning first (data/hsk_meaning_fixes.js), then the cleaned dictionary meaning.
-        const fixed = ((window.HSK_MEANING_FIXES || {})[lv] || {})[hanzi];
+        // Fixes are keyed "word|pinyin", "word" with its sense number (花1), or the word as shown (本).
+        const fixes = (window.HSK_MEANING_FIXES || {})[lv] || {};
+        const fixed = fixes[rawWord + '|' + pinyin] || fixes[rawWord] || fixes[hanzi];
         const english = fixed || cleanDefinition(c[iDef] || '') || MEANING_FALLBACK[hanzi] || '';
-        if (!m || !hanzi || !CJK.test(hanzi) || !english || seen.has(rawWord + pinyin)) continue;
-        seen.add(rawWord + pinyin);
+        if (!m || !hanzi || !CJK.test(hanzi) || !english || seen.has(lv + '|' + rawWord + pinyin)) continue;
+        seen.add(lv + '|' + rawWord + pinyin);   // repeats within a level only: 好 returns in HSK 2 as "very"
         labels[lv] = labels[lv] || (m[2] ? `${m[1]}–${m[2]}` : m[1]);
         (db[lv] = db[lv] || []).push({ hanzi, pinyin, english });
     }
