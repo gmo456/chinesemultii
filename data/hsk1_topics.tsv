@@ -1,0 +1,301 @@
+word_index	word	pinyin	group_id	group_en	group_zh	syllabus_topic
+1	爱	ài	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+2	八	bā	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+3	爸爸	bàba	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+4	吧	ba	g18	Core grammar words	常用虚词	（语法）
+5	白天	báitiān	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+6	百	bǎi	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+7	半	bàn	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+8	包子	bāozi	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+9	杯子	bēizi	g12	Things & describing them	物品与描述	基本信息/物品信息
+10	本1	běn	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+11	边	biān	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+12	病	bìng	g07	Daily routine & health	起居与健康	日常生活/医疗健康；日常起居
+13	不	bù	g18	Core grammar words	常用虚词	（语法）
+14	不客气	búkèqi	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+15	不要	búyào	g18	Core grammar words	常用虚词	（语法）
+16	菜	cài	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+17	茶	chá	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+18	唱	chàng	g13	Leisure & hobbies	休闲	日常生活/休闲
+19	超市	chāoshì	g11	Shopping & money	购物	日常生活/购物
+20	车	chē	g09	Transport & getting around	交通出行	日常生活/交通出行
+21	吃	chī	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+22	出租车	chūzūchē	g09	Transport & getting around	交通出行	日常生活/交通出行
+23	穿	chuān	g12	Things & describing them	物品与描述	基本信息/物品信息
+24	打电话	dǎdiànhuà	g13	Leisure & hobbies	休闲	日常生活/休闲
+25	大	dà	g12	Things & describing them	物品与描述	基本信息/物品信息
+26	大家	dàjiā	g03	Pronouns	人称代词	基本信息/个人信息
+27	大学	dàxué	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+28	大学生	dàxuéshēng	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+29	到	dào	g09	Transport & getting around	交通出行	日常生活/交通出行
+30	的	de	g18	Core grammar words	常用虚词	（语法）
+31	第	dì	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+32	弟弟	dìdi	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+33	点1	diǎn	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+34	店	diàn	g11	Shopping & money	购物	日常生活/购物
+35	电话	diànhuà	g12	Things & describing them	物品与描述	基本信息/物品信息
+36	电脑	diànnǎo	g12	Things & describing them	物品与描述	基本信息/物品信息
+37	电视	diànshì	g13	Leisure & hobbies	休闲	日常生活/休闲
+38	电影	diànyǐng	g13	Leisure & hobbies	休闲	日常生活/休闲
+39	电影院	diànyǐngyuàn	g13	Leisure & hobbies	休闲	日常生活/休闲
+40	东西	dōngxi	g12	Things & describing them	物品与描述	基本信息/物品信息
+41	都	dōu	g18	Core grammar words	常用虚词	（语法）
+42	读	dú	g14	Classroom & language	学习与语言	教育情况/学习情况
+43	读书	dúshū	g14	Classroom & language	学习与语言	教育情况/学习情况
+44	对	duì	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+45	对不起	duìbuqǐ	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+46	多	duō	g12	Things & describing them	物品与描述	基本信息/物品信息
+47	多少	duōshao	g17	Question words	疑问词	（语法）
+48	儿子	érzi	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+49	二	èr	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+50	饭	fàn	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+51	饭店	fàndiàn	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+52	房间	fángjiān	g12	Things & describing them	物品与描述	基本信息/物品信息
+53	非常	fēicháng	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+54	飞机	fēijī	g09	Transport & getting around	交通出行	日常生活/交通出行
+55	分	fēn	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+56	分钟	fēnzhōng	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+57	高兴	gāoxìng	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+58	歌	gē	g13	Leisure & hobbies	休闲	日常生活/休闲
+59	哥哥	gēge	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+60	个	gè	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+61	给	gěi	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+62	公司	gōngsī	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+63	工作	gōngzuò	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+64	狗	gǒu	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+65	贵	guì	g11	Shopping & money	购物	日常生活/购物
+66	国	guó	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+67	还	hái	g18	Core grammar words	常用虚词	（语法）
+68	孩子	háizi	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+69	汉语	Hànyǔ	g14	Classroom & language	学习与语言	教育情况/学习情况
+70	汉字	Hànzì	g14	Classroom & language	学习与语言	教育情况/学习情况
+71	好	hǎo	g12	Things & describing them	物品与描述	基本信息/物品信息
+72	好吃	hǎochī	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+73	好看	hǎokàn	g12	Things & describing them	物品与描述	基本信息/物品信息
+74	好听	hǎotīng	g13	Leisure & hobbies	休闲	日常生活/休闲
+75	好玩儿	hǎowánr	g13	Leisure & hobbies	休闲	日常生活/休闲
+76	号	hào	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+77	喝	hē	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+78	和1	hé	g18	Core grammar words	常用虚词	（语法）
+79	很	hěn	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+80	后	hòu	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+81	回	huí	g09	Transport & getting around	交通出行	日常生活/交通出行
+82	会1	huì	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+83	火车	huǒchē	g09	Transport & getting around	交通出行	日常生活/交通出行
+84	鸡蛋	jīdàn	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+85	几	jǐ	g17	Question words	疑问词	（语法）
+86	家	jiā	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+87	家人	jiārén	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+88	见	jiàn	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+89	件	jiàn	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+90	饺子	jiǎozi	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+91	叫	jiào	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+92	姐姐	jiějie	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+93	今年	jīnnián	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+94	今天	jīntiān	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+95	九	jiǔ	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+96	觉得	juéde	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+97	开	kāi	g09	Transport & getting around	交通出行	日常生活/交通出行
+98	开车	kāichē	g09	Transport & getting around	交通出行	日常生活/交通出行
+99	看	kàn	g13	Leisure & hobbies	休闲	日常生活/休闲
+100	看病	kànbìng	g07	Daily routine & health	起居与健康	日常生活/医疗健康；日常起居
+101	看见	kànjiàn	g13	Leisure & hobbies	休闲	日常生活/休闲
+102	可以	kěyǐ	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+103	课	kè	g14	Classroom & language	学习与语言	教育情况/学习情况
+104	口	kǒu	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+105	块	kuài	g11	Shopping & money	购物	日常生活/购物
+106	来	lái	g09	Transport & getting around	交通出行	日常生活/交通出行
+107	老师	lǎoshī	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+108	了	le	g18	Core grammar words	常用虚词	（语法）
+109	冷	lěng	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+110	里	lǐ	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+111	两1	liǎng	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+112	零	líng	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+113	六	liù	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+114	妈妈	māma	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+115	吗	ma	g17	Question words	疑问词	（语法）
+116	买	mǎi	g11	Shopping & money	购物	日常生活/购物
+117	卖	mài	g11	Shopping & money	购物	日常生活/购物
+118	忙	máng	g07	Daily routine & health	起居与健康	日常生活/医疗健康；日常起居
+119	猫	māo	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+120	没关系	méiguānxi	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+121	没事	méishì	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+122	没有	méiyǒu	g18	Core grammar words	常用虚词	（语法）
+123	妹妹	mèimei	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+124	们	men	g03	Pronouns	人称代词	基本信息/个人信息
+125	米饭	mǐfàn	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+126	面包	miànbāo	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+127	面条儿	miàntiáor	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+128	明年	míngnián	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+129	明天	míngtiān	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+130	名字	míngzi	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+131	哪	nǎ	g17	Question words	疑问词	（语法）
+132	哪个	nǎge	g17	Question words	疑问词	（语法）
+133	哪里	nǎlǐ	g17	Question words	疑问词	（语法）
+134	哪儿	nǎr	g17	Question words	疑问词	（语法）
+135	哪些	nǎxiē	g17	Question words	疑问词	（语法）
+136	那	nà	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+137	那边	nàbiān	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+138	那个	nàge	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+139	那里	nàlǐ	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+140	那儿	nàr	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+141	那些	nàxiē	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+142	男	nán	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+143	男朋友	nánpéngyou	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+144	呢	ne	g17	Question words	疑问词	（语法）
+145	能	néng	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+146	你	nǐ	g03	Pronouns	人称代词	基本信息/个人信息
+147	你好	nǐhǎo	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+148	你们	nǐmen	g03	Pronouns	人称代词	基本信息/个人信息
+149	年	nián	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+150	您	nín	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+151	牛奶	niúnǎi	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+152	女	nǚ	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+153	女儿	nǚ’ér	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+154	女朋友	nǚpéngyou	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+155	女士	nǚshì	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+156	朋友	péngyou	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+157	便宜	piányi	g11	Shopping & money	购物	日常生活/购物
+158	漂亮	piàoliang	g12	Things & describing them	物品与描述	基本信息/物品信息
+159	苹果	píngguǒ	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+160	七	qī	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+161	起床	qǐchuáng	g07	Daily routine & health	起居与健康	日常生活/医疗健康；日常起居
+162	千	qiān	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+163	前	qián	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+164	钱	qián	g11	Shopping & money	购物	日常生活/购物
+165	请	qǐng	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+166	请问	qǐngwèn	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+167	去	qù	g09	Transport & getting around	交通出行	日常生活/交通出行
+168	去年	qùnián	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+169	热	rè	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+170	人	rén	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+171	认识	rènshi	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+172	日	rì	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+173	三	sān	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+174	商店	shāngdiàn	g11	Shopping & money	购物	日常生活/购物
+175	上	shàng	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+176	上班	shàngbān	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+177	上课	shàngkè	g14	Classroom & language	学习与语言	教育情况/学习情况
+178	上午	shàngwǔ	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+179	上学	shàngxué	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+180	少	shǎo	g12	Things & describing them	物品与描述	基本信息/物品信息
+181	谁	shéi/shuí	g17	Question words	疑问词	（语法）
+182	什么	shénme	g17	Question words	疑问词	（语法）
+183	生病	shēngbìng	g07	Daily routine & health	起居与健康	日常生活/医疗健康；日常起居
+184	十	shí	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+185	时候	shíhou	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+186	时间	shíjiān	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+187	事	shì	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+188	是	shì	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+189	手机	shǒujī	g12	Things & describing them	物品与描述	基本信息/物品信息
+190	书	shū	g12	Things & describing them	物品与描述	基本信息/物品信息
+191	书店	shūdiàn	g11	Shopping & money	购物	日常生活/购物
+192	水	shuǐ	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+193	水果	shuǐguǒ	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+194	睡	shuì	g07	Daily routine & health	起居与健康	日常生活/医疗健康；日常起居
+195	睡觉	shuìjiào	g07	Daily routine & health	起居与健康	日常生活/医疗健康；日常起居
+196	说	shuō	g14	Classroom & language	学习与语言	教育情况/学习情况
+197	说话	shuōhuà	g14	Classroom & language	学习与语言	教育情况/学习情况
+198	四	sì	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+199	岁	suì	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+200	他	tā	g03	Pronouns	人称代词	基本信息/个人信息
+201	它	tā	g03	Pronouns	人称代词	基本信息/个人信息
+202	她	tā	g03	Pronouns	人称代词	基本信息/个人信息
+203	他们	tāmen	g03	Pronouns	人称代词	基本信息/个人信息
+204	它们	tāmen	g03	Pronouns	人称代词	基本信息/个人信息
+205	她们	tāmen	g03	Pronouns	人称代词	基本信息/个人信息
+206	太	tài	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+207	天	tiān	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+208	天气	tiānqì	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+209	听	tīng	g13	Leisure & hobbies	休闲	日常生活/休闲
+210	听见	tīngjiàn	g13	Leisure & hobbies	休闲	日常生活/休闲
+211	同学	tóngxué	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+212	外	wài	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+213	外边	wàibian	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+214	玩	wán	g13	Leisure & hobbies	休闲	日常生活/休闲
+215	晚	wǎn	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+216	晚饭	wǎnfàn	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+217	晚上	wǎnshang	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+218	喂1	wèi	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+219	问	wèn	g14	Classroom & language	学习与语言	教育情况/学习情况
+220	问题	wèntí	g14	Classroom & language	学习与语言	教育情况/学习情况
+221	我	wǒ	g03	Pronouns	人称代词	基本信息/个人信息
+222	我们	wǒmen	g03	Pronouns	人称代词	基本信息/个人信息
+223	五	wǔ	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+224	午饭	wǔfàn	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+225	喜欢	xǐhuan	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+226	下	xià	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+227	下雨	xiàyǔ	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+228	下班	xiàbān	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+229	下课	xiàkè	g14	Classroom & language	学习与语言	教育情况/学习情况
+230	下午	xiàwǔ	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+231	先生	xiānsheng	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+232	现在	xiànzài	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+233	想	xiǎng	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+234	小	xiǎo	g12	Things & describing them	物品与描述	基本信息/物品信息
+235	小朋友	xiǎopéngyǒu	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+236	小时	xiǎoshí	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+237	小学	xiǎoxué	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+238	小学生	xiǎoxuéshēng	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+239	些	xiē	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+240	写	xiě	g14	Classroom & language	学习与语言	教育情况/学习情况
+241	谢谢	xièxie	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+242	新	xīn	g12	Things & describing them	物品与描述	基本信息/物品信息
+243	星期	xīngqī	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+244	星期日	xīngqīrì	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+245	星期天	xīngqītiān	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+246	休息	xiūxi	g07	Daily routine & health	起居与健康	日常生活/医疗健康；日常起居
+247	学	xué	g14	Classroom & language	学习与语言	教育情况/学习情况
+248	学生	xuéshēng	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+249	学习	xuéxí	g14	Classroom & language	学习与语言	教育情况/学习情况
+250	学校	xuéxiào	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+251	雪	xuě	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+252	要	yào	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+253	也	yě	g18	Core grammar words	常用虚词	（语法）
+254	一	yī	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+255	衣服	yīfu	g12	Things & describing them	物品与描述	基本信息/物品信息
+256	医生	yīshēng	g07	Daily routine & health	起居与健康	日常生活/医疗健康；日常起居
+257	医院	yīyuàn	g07	Daily routine & health	起居与健康	日常生活/医疗健康；日常起居
+258	一半	yíbàn	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+259	一下	yíxià	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+260	椅子	yǐzi	g12	Things & describing them	物品与描述	基本信息/物品信息
+261	一点儿	yìdiǎnr	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+262	一些	yìxiē	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+263	有	yǒu	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+264	有的	yǒude	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+265	有点儿	yǒudiǎnr	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+266	有些	yǒuxiē	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+267	雨	yǔ	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+268	元	yuán	g11	Shopping & money	购物	日常生活/购物
+269	月	yuè	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+270	再	zài	g18	Core grammar words	常用虚词	（语法）
+271	在	zài	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+272	再见	zàijiàn	g01	Greetings & courtesy	问候与礼貌	日常生活/交往/基本礼貌行为、简单互动行为
+273	早	zǎo	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+274	早饭	zǎofàn	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
+275	早上	zǎoshang	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+276	怎么	zěnme	g17	Question words	疑问词	（语法）
+277	怎么样	zěnmeyàng	g17	Question words	疑问词	（语法）
+278	找	zhǎo	g09	Transport & getting around	交通出行	日常生活/交通出行
+279	这	zhè	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+280	这边	zhèbiān	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+281	这个	zhège	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+282	这里	zhèlǐ	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+283	这儿	zhèr	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+284	这些	zhèxiē	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+285	真	zhēn	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+286	正在	zhèngzài	g18	Core grammar words	常用虚词	（语法）
+287	只	zhī	g04	Numbers & measure words	数字与量词	基本信息/事件信息（号码）
+288	知道	zhīdào	g16	Feelings & wishes	意愿感受	日常生活/交往/意愿感受
+289	中国	Zhōngguó	g02	Family, people & pets	家人与朋友	基本信息/个人信息
+290	中文	Zhōngwén	g14	Classroom & language	学习与语言	教育情况/学习情况
+291	中午	zhōngwǔ	g06	Clock & times of day	钟点与时段	基本信息/事件信息（时间）
+292	中学	zhōngxué	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+293	中学生	zhōngxuéshēng	g15	School & work	学校与工作	教育情况/校园生活；职场生活
+294	住	zhù	g08	Places & directions	地点与方位	基本信息/事件信息（地点、方位）
+295	桌子	zhuōzi	g12	Things & describing them	物品与描述	基本信息/物品信息
+296	字	zì	g14	Classroom & language	学习与语言	教育情况/学习情况
+297	昨天	zuótiān	g05	Days, dates & weather	日期与天气	基本信息/事件信息（日期）、环境信息/天气
+298	坐	zuò	g09	Transport & getting around	交通出行	日常生活/交通出行
+299	做	zuò	g19	Everyday verbs & amounts	常用动词与数量	（语法）
+300	做饭	zuòfàn	g10	Food & drink	饮食	日常生活/饮食；文化与传统/饮食文化
