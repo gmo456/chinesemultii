@@ -117,6 +117,14 @@
         .bar { flex: 1; height: 8px; border-radius: 4px; background: #e9ecef; overflow: hidden; }
         .bar .fill { height: 100%; width: 0; background: var(--success); border-radius: 4px; transition: width 0.3s ease; }
         .topic-meter .count { min-width: 92px; text-align: right; white-space: nowrap; }
+        .topic-section { border: 2px solid #e9ecef; border-radius: 12px; }
+        .topic-section.on { border-color: var(--primary); background: #f7fbff; }
+        .topic-section > .topic-head { border: none; background: none; grid-template-columns: auto 1fr auto; }
+        .topic-head .topic-name, .topic-head .topic-meter { grid-column: 2; cursor: pointer; }
+        .topic-head .expand { grid-column: 3; grid-row: 1 / span 2; background: none; border: none; color: var(--primary); font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; padding: 4px; }
+        .topic-subs { display: flex; flex-direction: column; gap: 6px; padding: 0 10px 10px 28px; }
+        .topic-subs .topic-row { padding: 7px 10px; background: white; }
+        .topic-subs .topic-name { font-weight: 500; font-size: 0.95rem; }
 
         /* ---------- progress bar during a round ---------- */
         .round-meter { width: 100%; display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text-light); margin: -8px 0 16px; }
@@ -306,6 +314,8 @@
 <script src="../data/hsk_meaning_fixes.js"></script>
 <!-- HSK 1 topic groups, made by scripts/tag_hsk1_topics.py -->
 <script src="../data/hsk1_topics.js"></script>
+<!-- HSK 2–6 topics and subtopics from the official syllabus, made by scripts/build_hsk_topics.py -->
+<script src="../data/hsk_topics.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -415,7 +425,7 @@ function parseTSV(text) {
         labels[lv] = labels[lv] || (m[2] ? `${m[1]}–${m[2]}` : m[1]);
         const posRaw = iPos >= 0 ? (c[iPos] || '').trim() : '';
         const type = posRaw.split('、').filter(Boolean).map(p => POS[p] || p).join(' / ');
-        (db[lv] = db[lv] || []).push({ hanzi, pinyin, english, type });
+        (db[lv] = db[lv] || []).push({ hanzi, raw: rawWord, pinyin, english, type });
     }
     return Object.keys(db).length ? { db, labels } : null;
 }
@@ -527,26 +537,49 @@ $('mode-zh-en').addEventListener('click', () => chooseMode('zh-en'));
 $('mode-sentences').addEventListener('click', () => chooseMode('sentences'));
 $('mode-dragdrop').addEventListener('click', () => chooseMode('dragdrop'));
 
-/* ---------------- HSK 1 topics (data/hsk1_topics.js) ----------------
-   Each topic can be switched on or off for the round. Progress is kept per mode:
+/* ---------------- topics ----------------
+   HSK 1:   data/hsk1_topics.js, 19 groups.
+   HSK 2–6: data/hsk_topics.js, the official syllabus topics, each split into subtopics.
+   Each switch turns a group of words on or off for the round. Progress is kept per mode:
    a word counts as "right" when its last answer in that mode was right. */
-const TOPICS_ON_KEY = 'hskQuiz.topicsOn';
 const progressKey = m => 'hskQuiz.topicProgress.' + m;
-const TOPIC_DATA = window.HSK1_TOPICS && window.HSK1_TOPICS.groups ? window.HSK1_TOPICS : null;
+const topicsOnKey = lv => lv === 1 ? 'hskQuiz.topicsOn' : 'hskQuiz.topicsOn.L' + lv;
+const HSK1_DATA = window.HSK1_TOPICS && window.HSK1_TOPICS.groups ? window.HSK1_TOPICS : null;
+const LEVEL_DATA = window.HSK_TOPICS || {};
 let roundPool = null;        // the words picked on the topic screen, kept for "Try Again"
 let topicMode = 'en-zh';
+const treeCache = new Map();
 
-// [{ id, en, zh, words: [...] }] for a level, or null when it has no topic groups.
-function topicGroups(lv) {
-    if (lv !== 1 || !TOPIC_DATA || !wordsDB[lv]) return null;
-    const groups = TOPIC_DATA.groups.map(g => ({ ...g, words: [] }));
-    const byId = Object.fromEntries(groups.map(g => [g.id, g]));
-    const other = { id: 'other', en: 'Other words', zh: '其他', words: [] };
-    for (const w of wordsDB[lv]) (byId[TOPIC_DATA.words[w.hanzi]] || other).words.push(w);
-    if (other.words.length) groups.push(other);   // a different word list: nothing is left out
-    const used = groups.filter(g => g.words.length);
-    return used.length ? used : null;
+// [{ id, en, zh, words }] or [{ id, en, zh, subs: [{ id, en, zh, words }] }] for a level, or null.
+// A topic with words has one switch; a topic with subs has a switch per subtopic.
+function topicTree(lv) {
+    const list = wordsDB[lv];
+    if (!list) return null;
+    if (treeCache.has(list)) return treeCache.get(list);
+    let tree = null;
+    const other = { id: 'other-' + lv, en: 'Other words', zh: '其他', words: [] };   // a different word list: nothing is left out
+    if (lv === 1 && HSK1_DATA) {
+        tree = HSK1_DATA.groups.map(g => ({ ...g, words: [] }));
+        const byId = Object.fromEntries(tree.map(g => [g.id, g]));
+        for (const w of list) (byId[HSK1_DATA.words[w.hanzi]] || other).words.push(w);
+    } else if (LEVEL_DATA[lv]) {
+        const data = LEVEL_DATA[lv], leaf = {};
+        tree = data.topics.map(t => ({ id: t.id, en: t.en, zh: t.zh, subs: t.subs.map(sub => (leaf[sub.id] = { ...sub, words: [] })) }));
+        for (const w of list) (leaf[data.words[w.raw + '|' + w.pinyin]] || other).words.push(w);   // "花1|huā": see scripts/build_hsk_topics.py
+        tree = tree.map(t => ({ ...t, subs: t.subs.filter(sub => sub.words.length) })).filter(t => t.subs.length)
+                   // a topic with one subtopic needs no second level
+                   .map(t => t.subs.length === 1 ? { id: t.subs[0].id, en: t.en, zh: t.zh, words: t.subs[0].words } : t);
+    }
+    if (tree) {
+        if (other.words.length) tree.push(other);
+        tree = tree.filter(t => t.subs || t.words.length);
+        if (!tree.length) tree = null;
+    }
+    treeCache.set(list, tree);
+    return tree;
 }
+// The groups that have a switch: HSK 1 groups, or subtopics.
+function topicGroups(lv) { const t = topicTree(lv); return t ? t.flatMap(x => x.subs || [x]) : null; }
 
 function readJSON(key, fallback) {
     try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch (e) { return fallback; }
@@ -560,56 +593,105 @@ function recordAnswer(m, word, right) {
     writeJSON(progressKey(m), [...known]);
 }
 
+function meterHTML() { return '<div class="topic-meter"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>'; }
+function setMeter(el, words, known) {
+    const right = words.filter(w => known.has(w.hanzi)).length;
+    el.querySelector('.fill').style.width = (100 * right / words.length) + '%';
+    el.querySelector('.count').textContent = `${right} / ${words.length} right`;
+}
+// One switch row: an HSK 1 group, a subtopic, or a topic without subtopics.
+function leafRow(g, known, onIds) {
+    const row = document.createElement('label');
+    row.className = 'topic-row';
+    row.innerHTML = '<span class="toggle"><input type="checkbox"><span class="track"></span></span>' +
+                    '<div class="topic-name"><span class="en"></span><span class="zh"></span></div>' + meterHTML();
+    const box = row.querySelector('input');
+    box.value = g.id;
+    box.checked = onIds.has(g.id);
+    row.querySelector('.en').textContent = g.en;
+    row.querySelector('.zh').textContent = g.zh;
+    setMeter(row, g.words, known);
+    box.addEventListener('change', topicsChanged);
+    return row;
+}
+// A topic with subtopics: a switch for all of them, and a button to show them.
+function topicSection(t, known, onIds) {
+    const sec = document.createElement('div');
+    sec.className = 'topic-section';
+    const head = document.createElement('div');
+    head.className = 'topic-row topic-head';
+    head.innerHTML = '<label class="toggle" title="All subtopics on or off"><input type="checkbox" class="master"><span class="track"></span></label>' +
+                     '<div class="topic-name"><span class="en"></span><span class="zh"></span></div>' + meterHTML() +
+                     '<button class="expand" aria-expanded="false"></button>';
+    head.querySelector('.en').textContent = t.en;
+    head.querySelector('.zh').textContent = t.zh;
+    setMeter(head, t.subs.flatMap(sub => sub.words), known);
+    const body = document.createElement('div');
+    body.className = 'topic-subs';
+    body.hidden = true;
+    t.subs.forEach(sub => body.appendChild(leafRow(sub, known, onIds)));
+    const expand = head.querySelector('.expand');
+    const label = open => `${open ? '▾' : '▸'} ${t.subs.length} subtopics`;
+    expand.textContent = label(false);
+    const toggleOpen = () => {
+        body.hidden = !body.hidden;
+        expand.setAttribute('aria-expanded', String(!body.hidden));
+        expand.textContent = label(!body.hidden);
+    };
+    expand.addEventListener('click', toggleOpen);
+    head.querySelector('.topic-name').addEventListener('click', toggleOpen);
+    head.querySelector('.topic-meter').addEventListener('click', toggleOpen);
+    head.querySelector('.master').addEventListener('change', e => {
+        body.querySelectorAll('input[type=checkbox]').forEach(b => { b.checked = e.target.checked; });
+        topicsChanged();
+    });
+    sec.append(head, body);
+    return sec;
+}
+
 function showTopics(m) {
     topicMode = m;
-    const groups = topicGroups(level);
-    const onIds = new Set(readJSON(TOPICS_ON_KEY, groups.map(g => g.id)));
+    const tree = topicTree(level);
+    const onIds = new Set(readJSON(topicsOnKey(level), topicGroups(level).map(g => g.id)));
     const known = loadProgress(m);
     const list = $('topic-list');
     list.innerHTML = '';
-    for (const g of groups) {
-        const right = g.words.filter(w => known.has(w.hanzi)).length;
-        const row = document.createElement('label');
-        row.className = 'topic-row';
-        row.innerHTML =
-            '<span class="toggle"><input type="checkbox"><span class="track"></span></span>' +
-            '<div class="topic-name"><span class="en"></span><span class="zh"></span></div>' +
-            '<div class="topic-meter"><div class="bar"><div class="fill"></div></div><span class="count"></span></div>';
-        const box = row.querySelector('input');
-        box.value = g.id;
-        box.checked = onIds.has(g.id);
-        row.querySelector('.en').textContent = g.en;
-        row.querySelector('.zh').textContent = g.zh;
-        row.querySelector('.fill').style.width = (100 * right / g.words.length) + '%';
-        row.querySelector('.count').textContent = `${right} / ${g.words.length} right`;
-        row.classList.toggle('on', box.checked);
-        box.addEventListener('change', () => { row.classList.toggle('on', box.checked); topicsChanged(); });
-        list.appendChild(row);
-    }
-    const modeText = MODE_NAMES[m];
-    $('topic-summary').textContent = `${levelName(level)} · ${modeText}. Turn on the topics for this round.`;
+    for (const t of tree) list.appendChild(t.subs ? topicSection(t, known, onIds) : leafRow(t, known, onIds));
+    const hasSubs = tree.some(t => t.subs);
+    $('topic-summary').textContent = `${levelName(level)} · ${MODE_NAMES[m]}. Turn on the topics for this round` +
+        (hasSubs ? ', or open a topic to pick its subtopics.' : '.');
     topicsChanged();
     show('topic-screen');
     list.scrollTop = 0;
 }
 
-function topicBoxes() { return [...$('topic-list').querySelectorAll('input[type=checkbox]')]; }
+const topicBoxes = () => [...$('topic-list').querySelectorAll('input[type=checkbox]:not(.master)')];
 function selectedWords() {
     const on = new Set(topicBoxes().filter(b => b.checked).map(b => b.value));
     return topicGroups(level).filter(g => on.has(g.id)).flatMap(g => g.words);
 }
 function topicsChanged() {
     const boxes = topicBoxes();
-    writeJSON(TOPICS_ON_KEY, boxes.filter(b => b.checked).map(b => b.value));
+    writeJSON(topicsOnKey(level), boxes.filter(b => b.checked).map(b => b.value));
+    boxes.forEach(b => b.closest('.topic-row').classList.toggle('on', b.checked));
+    // A topic's own switch: on when all its subtopics are, half-way when some are.
+    $('topic-list').querySelectorAll('.topic-section').forEach(sec => {
+        const subs = [...sec.querySelectorAll('.topic-subs input')];
+        const n = subs.filter(b => b.checked).length;
+        const master = sec.querySelector('.master');
+        master.checked = n === subs.length;
+        master.indeterminate = n > 0 && n < subs.length;
+        sec.classList.toggle('on', n > 0);
+    });
     const n = selectedWords().length;
     const start = $('topic-start');
-    start.textContent = n ? `Start (${n} words)` : 'Start';
+    start.textContent = n ? `Start (${n.toLocaleString()} words)` : 'Start';
     // Four answer choices need at least four words.
     start.disabled = n < NUM_OPTIONS;
     start.style.opacity = start.disabled ? 0.5 : '';
     $('topic-error').textContent = n === 0 ? 'Turn on at least one topic.' : n < NUM_OPTIONS ? `Pick topics with at least ${NUM_OPTIONS} words.` : '';
 }
-function setAllTopics(on) { topicBoxes().forEach(b => { b.checked = on; b.closest('.topic-row').classList.toggle('on', on); }); topicsChanged(); }
+function setAllTopics(on) { topicBoxes().forEach(b => { b.checked = on; }); topicsChanged(); }
 $('topics-all').addEventListener('click', () => setAllTopics(true));
 $('topics-none').addEventListener('click', () => setAllTopics(false));
 $('topic-back').addEventListener('click', () => showModes(level));
@@ -620,9 +702,10 @@ $('topic-start').addEventListener('click', () => {
     beginQuiz(topicMode);
 });
 $('topics-reset').addEventListener('click', () => {
-    const modeText = MODE_NAMES[topicMode];
-    if (!confirm(`Clear your ${modeText} progress for every HSK 1 topic?`)) return;
-    try { localStorage.removeItem(progressKey(topicMode)); } catch (e) {}
+    if (!confirm(`Clear your ${MODE_NAMES[topicMode]} progress for every ${levelName(level)} topic?`)) return;
+    const known = loadProgress(topicMode);
+    (wordsDB[level] || []).forEach(w => known.delete(w.hanzi));   // only this level
+    writeJSON(progressKey(topicMode), [...known]);
     showTopics(topicMode);
 });
 

@@ -1,0 +1,2813 @@
+{
+ "_about": "HSK 3.0 (2025) syllabus topics (话题大纲) for HSK 2-6, from chinesetest.cn/syllabus via github.com/ofou/hsk (MIT), with English names and a General words topic per level. Used by scripts/build_hsk_topics.py.",
+ "2": {
+  "topics": [
+   {
+    "id": "L2-t01",
+    "en": "Personal information",
+    "zh": "个人信息",
+    "category_zh": "基本信息",
+    "subtopics": [
+     {
+      "id": "L2-t01-s1",
+      "en": "Appearance, clothes & birthdays",
+      "zh": "外貌、穿着、生日等"
+     },
+     {
+      "id": "L2-t01-s2",
+      "en": "Identity, habits, hobbies & origin",
+      "zh": "身份、习惯、爱好、来处等"
+     }
+    ]
+   },
+   {
+    "id": "L2-t02",
+    "en": "Events",
+    "zh": "事件信息",
+    "category_zh": "基本信息",
+    "subtopics": [
+     {
+      "id": "L2-t02-s1",
+      "en": "Who, what, when, where & why",
+      "zh": "事件、人物、时间、方式、地址、原因、变化、状态等"
+     }
+    ]
+   },
+   {
+    "id": "L2-t03",
+    "en": "Things & objects",
+    "zh": "物品信息",
+    "category_zh": "基本信息",
+    "subtopics": [
+     {
+      "id": "L2-t03-s1",
+      "en": "Names, colours, amounts & features",
+      "zh": "名称、颜色、差别、数量、所在、特点等"
+     }
+    ]
+   },
+   {
+    "id": "L2-t04",
+    "en": "Surroundings",
+    "zh": "环境信息",
+    "category_zh": "基本信息",
+    "subtopics": [
+     {
+      "id": "L2-t04-s1",
+      "en": "Weather",
+      "zh": "天气"
+     },
+     {
+      "id": "L2-t04-s2",
+      "en": "Describing surroundings",
+      "zh": "环境特征"
+     }
+    ]
+   },
+   {
+    "id": "L2-t05",
+    "en": "Socialising",
+    "zh": "交往",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L2-t05-s1",
+      "en": "Basic courtesy",
+      "zh": "基本礼貌行为"
+     },
+     {
+      "id": "L2-t05-s2",
+      "en": "Simple interactions",
+      "zh": "简单互动行为"
+     },
+     {
+      "id": "L2-t05-s3",
+      "en": "Wishes & feelings",
+      "zh": "意愿感受"
+     }
+    ]
+   },
+   {
+    "id": "L2-t06",
+    "en": "Food & drink",
+    "zh": "饮食",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L2-t06-s1",
+      "en": "Food & drinks",
+      "zh": "食物饮品"
+     },
+     {
+      "id": "L2-t06-s2",
+      "en": "Eating habits",
+      "zh": "饮食习惯"
+     },
+     {
+      "id": "L2-t06-s3",
+      "en": "Eating out",
+      "zh": "就餐"
+     }
+    ]
+   },
+   {
+    "id": "L2-t07",
+    "en": "Getting around",
+    "zh": "交通出行",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L2-t07-s1",
+      "en": "Asking the way",
+      "zh": "问路"
+     },
+     {
+      "id": "L2-t07-s2",
+      "en": "Ways to travel",
+      "zh": "出行方式"
+     },
+     {
+      "id": "L2-t07-s3",
+      "en": "Travel plans",
+      "zh": "出行安排"
+     },
+     {
+      "id": "L2-t07-s4",
+      "en": "Travel impressions",
+      "zh": "出行感受"
+     }
+    ]
+   },
+   {
+    "id": "L2-t08",
+    "en": "Shopping",
+    "zh": "购物",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L2-t08-s1",
+      "en": "Choosing what to buy",
+      "zh": "商品选购"
+     },
+     {
+      "id": "L2-t08-s2",
+      "en": "Describing products",
+      "zh": "商品描述"
+     }
+    ]
+   },
+   {
+    "id": "L2-t09",
+    "en": "Health & medicine",
+    "zh": "医疗健康",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L2-t09-s1",
+      "en": "Getting sick",
+      "zh": "生病"
+     },
+     {
+      "id": "L2-t09-s2",
+      "en": "Seeing a doctor",
+      "zh": "就医"
+     }
+    ]
+   },
+   {
+    "id": "L2-t10",
+    "en": "Leisure",
+    "zh": "休闲",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L2-t10-s1",
+      "en": "Leisure activities",
+      "zh": "休闲活动"
+     },
+     {
+      "id": "L2-t10-s2",
+      "en": "Leisure plans",
+      "zh": "休闲安排"
+     }
+    ]
+   },
+   {
+    "id": "L2-t11",
+    "en": "Family life",
+    "zh": "家庭生活",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L2-t11-s1",
+      "en": "Family relationships",
+      "zh": "家庭关系"
+     },
+     {
+      "id": "L2-t11-s2",
+      "en": "Family activities",
+      "zh": "家庭活动"
+     }
+    ]
+   },
+   {
+    "id": "L2-t12",
+    "en": "Studying",
+    "zh": "学习情况",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L2-t12-s1",
+      "en": "Study basics",
+      "zh": "基本情况"
+     },
+     {
+      "id": "L2-t12-s2",
+      "en": "Learning experiences",
+      "zh": "学习经历"
+     }
+    ]
+   },
+   {
+    "id": "L2-t13",
+    "en": "Campus life",
+    "zh": "校园生活",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L2-t13-s1",
+      "en": "About the school",
+      "zh": "学校情况"
+     },
+     {
+      "id": "L2-t13-s2",
+      "en": "After-class activities",
+      "zh": "课后活动"
+     }
+    ]
+   },
+   {
+    "id": "L2-t14",
+    "en": "Work",
+    "zh": "工作情况",
+    "category_zh": "职场生活",
+    "subtopics": [
+     {
+      "id": "L2-t14-s1",
+      "en": "Job details",
+      "zh": "工作信息"
+     },
+     {
+      "id": "L2-t14-s2",
+      "en": "Work experience & feelings",
+      "zh": "工作经历、工作感受"
+     }
+    ]
+   },
+   {
+    "id": "L2-t15",
+    "en": "Jobs",
+    "zh": "职业",
+    "category_zh": "职场生活",
+    "subtopics": [
+     {
+      "id": "L2-t15-s1",
+      "en": "Jobs & occupations",
+      "zh": "职业状况"
+     }
+    ]
+   },
+   {
+    "id": "L2-t16",
+    "en": "Traditions & customs",
+    "zh": "传统习俗",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L2-t16-s1",
+      "en": "Festivals",
+      "zh": "节日"
+     }
+    ]
+   },
+   {
+    "id": "L2-t17",
+    "en": "Food culture",
+    "zh": "饮食文化",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L2-t17-s1",
+      "en": "Impressions of Chinese food",
+      "zh": "中餐印象"
+     }
+    ]
+   },
+   {
+    "id": "L2-t18",
+    "en": "Chinese surnames",
+    "zh": "姓氏文化",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L2-t18-s1",
+      "en": "Common surnames & titles",
+      "zh": "主要姓氏、正式称谓等"
+     }
+    ]
+   },
+   {
+    "id": "L2-gen",
+    "en": "General words",
+    "zh": "通用词语",
+    "category_zh": "通用",
+    "subtopics": [
+     {
+      "id": "L2-gen-pron",
+      "en": "Question words & pronouns",
+      "zh": "疑问与指代"
+     },
+     {
+      "id": "L2-gen-conn",
+      "en": "Linking words & prepositions",
+      "zh": "关联词与介词"
+     },
+     {
+      "id": "L2-gen-adv",
+      "en": "Adverbs",
+      "zh": "副词"
+     },
+     {
+      "id": "L2-gen-part",
+      "en": "Particles & measure words",
+      "zh": "助词与量词"
+     },
+     {
+      "id": "L2-gen-num",
+      "en": "Numbers, amounts & time",
+      "zh": "数量与时间"
+     },
+     {
+      "id": "L2-gen-verb",
+      "en": "General verbs",
+      "zh": "通用动词"
+     },
+     {
+      "id": "L2-gen-adj",
+      "en": "General adjectives",
+      "zh": "通用形容词"
+     },
+     {
+      "id": "L2-gen-noun",
+      "en": "General nouns",
+      "zh": "通用名词"
+     },
+     {
+      "id": "L2-gen-idiom",
+      "en": "Idioms & set phrases",
+      "zh": "成语与固定说法"
+     }
+    ]
+   }
+  ]
+ },
+ "3": {
+  "topics": [
+   {
+    "id": "L3-t01",
+    "en": "About yourself",
+    "zh": "个人情况",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L3-t01-s1",
+      "en": "Personal information",
+      "zh": "个人信息"
+     },
+     {
+      "id": "L3-t01-s2",
+      "en": "Personal traits",
+      "zh": "个人特征"
+     }
+    ]
+   },
+   {
+    "id": "L3-t02",
+    "en": "Daily errands",
+    "zh": "日常事务",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L3-t02-s1",
+      "en": "Handling errands",
+      "zh": "事务处理"
+     },
+     {
+      "id": "L3-t02-s2",
+      "en": "Services & paperwork",
+      "zh": "业务办理"
+     }
+    ]
+   },
+   {
+    "id": "L3-t03",
+    "en": "Socialising",
+    "zh": "交往",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L3-t03-s1",
+      "en": "Polite behaviour",
+      "zh": "礼貌行为"
+     },
+     {
+      "id": "L3-t03-s2",
+      "en": "Wishes & feelings",
+      "zh": "意愿感受"
+     }
+    ]
+   },
+   {
+    "id": "L3-t04",
+    "en": "Food & drink",
+    "zh": "饮食",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L3-t04-s1",
+      "en": "Food & drinks",
+      "zh": "食物饮品"
+     },
+     {
+      "id": "L3-t04-s2",
+      "en": "Eating habits",
+      "zh": "饮食习惯"
+     },
+     {
+      "id": "L3-t04-s3",
+      "en": "Eating out",
+      "zh": "就餐"
+     }
+    ]
+   },
+   {
+    "id": "L3-t05",
+    "en": "Getting around",
+    "zh": "交通出行",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L3-t05-s1",
+      "en": "Ways to travel",
+      "zh": "出行方式"
+     },
+     {
+      "id": "L3-t05-s2",
+      "en": "Travel plans",
+      "zh": "出行安排"
+     },
+     {
+      "id": "L3-t05-s3",
+      "en": "Travel experiences",
+      "zh": "出行经历"
+     },
+     {
+      "id": "L3-t05-s4",
+      "en": "Traffic rules",
+      "zh": "交通规则"
+     }
+    ]
+   },
+   {
+    "id": "L3-t06",
+    "en": "Shopping",
+    "zh": "购物",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L3-t06-s1",
+      "en": "Choosing what to buy",
+      "zh": "商品选购"
+     },
+     {
+      "id": "L3-t06-s2",
+      "en": "Shopping stories",
+      "zh": "购物经历"
+     }
+    ]
+   },
+   {
+    "id": "L3-t07",
+    "en": "Health & medicine",
+    "zh": "医疗健康",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L3-t07-s1",
+      "en": "Getting sick",
+      "zh": "生病"
+     },
+     {
+      "id": "L3-t07-s2",
+      "en": "Seeing a doctor",
+      "zh": "就医"
+     },
+     {
+      "id": "L3-t07-s3",
+      "en": "Visiting the sick",
+      "zh": "探病"
+     },
+     {
+      "id": "L3-t07-s4",
+      "en": "Views on health",
+      "zh": "健康观念"
+     }
+    ]
+   },
+   {
+    "id": "L3-t08",
+    "en": "Leisure",
+    "zh": "休闲",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L3-t08-s1",
+      "en": "Leisure activities",
+      "zh": "休闲活动"
+     },
+     {
+      "id": "L3-t08-s2",
+      "en": "Activity experiences",
+      "zh": "活动体验"
+     }
+    ]
+   },
+   {
+    "id": "L3-t09",
+    "en": "Community",
+    "zh": "社区",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L3-t09-s1",
+      "en": "Housing",
+      "zh": "居住情况"
+     }
+    ]
+   },
+   {
+    "id": "L3-t10",
+    "en": "Family life",
+    "zh": "家庭生活",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L3-t10-s1",
+      "en": "Daily habits",
+      "zh": "生活习惯"
+     },
+     {
+      "id": "L3-t10-s2",
+      "en": "Family relationships",
+      "zh": "家庭关系"
+     },
+     {
+      "id": "L3-t10-s3",
+      "en": "Household matters",
+      "zh": "家庭事务"
+     },
+     {
+      "id": "L3-t10-s4",
+      "en": "Life at home",
+      "zh": "居家生活"
+     }
+    ]
+   },
+   {
+    "id": "L3-t11",
+    "en": "Studying",
+    "zh": "学习情况",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L3-t11-s1",
+      "en": "Courses & classes",
+      "zh": "课程情况"
+     },
+     {
+      "id": "L3-t11-s2",
+      "en": "Study activities",
+      "zh": "学习活动"
+     },
+     {
+      "id": "L3-t11-s3",
+      "en": "Study environment",
+      "zh": "学习环境"
+     },
+     {
+      "id": "L3-t11-s4",
+      "en": "Learning experiences",
+      "zh": "学习经历"
+     }
+    ]
+   },
+   {
+    "id": "L3-t12",
+    "en": "Campus life",
+    "zh": "校园生活",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L3-t12-s1",
+      "en": "Campus activities",
+      "zh": "校园活动"
+     },
+     {
+      "id": "L3-t12-s2",
+      "en": "About the school",
+      "zh": "学校情况"
+     }
+    ]
+   },
+   {
+    "id": "L3-t13",
+    "en": "Education issues",
+    "zh": "教育问题",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L3-t13-s1",
+      "en": "Education at home",
+      "zh": "家庭教育"
+     }
+    ]
+   },
+   {
+    "id": "L3-t14",
+    "en": "Office life",
+    "zh": "日常办公",
+    "category_zh": "职场生活",
+    "subtopics": [
+     {
+      "id": "L3-t14-s1",
+      "en": "Office tasks",
+      "zh": "办公事务"
+     },
+     {
+      "id": "L3-t14-s2",
+      "en": "Work performance",
+      "zh": "工作表现"
+     },
+     {
+      "id": "L3-t14-s3",
+      "en": "Work environment",
+      "zh": "工作环境"
+     },
+     {
+      "id": "L3-t14-s4",
+      "en": "Getting along with colleagues",
+      "zh": "同事相处"
+     }
+    ]
+   },
+   {
+    "id": "L3-t15",
+    "en": "Careers & experience",
+    "zh": "职业与经历",
+    "category_zh": "职场生活",
+    "subtopics": [
+     {
+      "id": "L3-t15-s1",
+      "en": "Work experience",
+      "zh": "工作经历"
+     },
+     {
+      "id": "L3-t15-s2",
+      "en": "Views on jobs",
+      "zh": "职业评价"
+     }
+    ]
+   },
+   {
+    "id": "L3-t16",
+    "en": "Nature",
+    "zh": "自然",
+    "category_zh": "自然与环境",
+    "subtopics": [
+     {
+      "id": "L3-t16-s1",
+      "en": "Climate",
+      "zh": "气候"
+     },
+     {
+      "id": "L3-t16-s2",
+      "en": "Seasons",
+      "zh": "季节"
+     },
+     {
+      "id": "L3-t16-s3",
+      "en": "Plants & animals",
+      "zh": "动植物"
+     },
+     {
+      "id": "L3-t16-s4",
+      "en": "Natural scenery",
+      "zh": "自然风景"
+     }
+    ]
+   },
+   {
+    "id": "L3-t17",
+    "en": "Environment",
+    "zh": "环境",
+    "category_zh": "自然与环境",
+    "subtopics": [
+     {
+      "id": "L3-t17-s1",
+      "en": "State of the environment",
+      "zh": "环境状况"
+     },
+     {
+      "id": "L3-t17-s2",
+      "en": "Environmental protection",
+      "zh": "环境保护"
+     }
+    ]
+   },
+   {
+    "id": "L3-t18",
+    "en": "Society today",
+    "zh": "社会情况",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L3-t18-s1",
+      "en": "Modern life",
+      "zh": "现代生活"
+     },
+     {
+      "id": "L3-t18-s2",
+      "en": "Urban development",
+      "zh": "城市发展"
+     }
+    ]
+   },
+   {
+    "id": "L3-t19",
+    "en": "Arts & entertainment",
+    "zh": "文艺",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L3-t19-s1",
+      "en": "Arts events",
+      "zh": "文艺活动"
+     }
+    ]
+   },
+   {
+    "id": "L3-t20",
+    "en": "Sports",
+    "zh": "体育",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L3-t20-s1",
+      "en": "Types of sport",
+      "zh": "运动项目"
+     },
+     {
+      "id": "L3-t20-s2",
+      "en": "Sports matches",
+      "zh": "体育比赛"
+     }
+    ]
+   },
+   {
+    "id": "L3-t21",
+    "en": "Food culture",
+    "zh": "饮食文化",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L3-t21-s1",
+      "en": "Local specialities",
+      "zh": "特色饮食"
+     },
+     {
+      "id": "L3-t21-s2",
+      "en": "Tableware",
+      "zh": "餐具"
+     }
+    ]
+   },
+   {
+    "id": "L3-t22",
+    "en": "Customs & traditions",
+    "zh": "风俗传统",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L3-t22-s1",
+      "en": "Traditional festivals & customs",
+      "zh": "传统节日与习俗"
+     },
+     {
+      "id": "L3-t22-s2",
+      "en": "Regional differences",
+      "zh": "地区差异"
+     }
+    ]
+   },
+   {
+    "id": "L3-gen",
+    "en": "General words",
+    "zh": "通用词语",
+    "category_zh": "通用",
+    "subtopics": [
+     {
+      "id": "L3-gen-pron",
+      "en": "Question words & pronouns",
+      "zh": "疑问与指代"
+     },
+     {
+      "id": "L3-gen-conn",
+      "en": "Linking words & prepositions",
+      "zh": "关联词与介词"
+     },
+     {
+      "id": "L3-gen-adv",
+      "en": "Adverbs",
+      "zh": "副词"
+     },
+     {
+      "id": "L3-gen-part",
+      "en": "Particles & measure words",
+      "zh": "助词与量词"
+     },
+     {
+      "id": "L3-gen-num",
+      "en": "Numbers, amounts & time",
+      "zh": "数量与时间"
+     },
+     {
+      "id": "L3-gen-verb",
+      "en": "General verbs",
+      "zh": "通用动词"
+     },
+     {
+      "id": "L3-gen-adj",
+      "en": "General adjectives",
+      "zh": "通用形容词"
+     },
+     {
+      "id": "L3-gen-noun",
+      "en": "General nouns",
+      "zh": "通用名词"
+     },
+     {
+      "id": "L3-gen-idiom",
+      "en": "Idioms & set phrases",
+      "zh": "成语与固定说法"
+     }
+    ]
+   }
+  ]
+ },
+ "4": {
+  "topics": [
+   {
+    "id": "L4-t01",
+    "en": "About yourself",
+    "zh": "个人情况",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L4-t01-s1",
+      "en": "Personal information",
+      "zh": "个人信息"
+     },
+     {
+      "id": "L4-t01-s2",
+      "en": "Personal traits",
+      "zh": "个人特征"
+     }
+    ]
+   },
+   {
+    "id": "L4-t02",
+    "en": "Daily errands",
+    "zh": "日常事务",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L4-t02-s1",
+      "en": "Services & paperwork",
+      "zh": "业务办理"
+     },
+     {
+      "id": "L4-t02-s2",
+      "en": "Asking for help",
+      "zh": "困难求助"
+     }
+    ]
+   },
+   {
+    "id": "L4-t03",
+    "en": "Socialising",
+    "zh": "交往",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L4-t03-s1",
+      "en": "Polite behaviour",
+      "zh": "礼貌行为"
+     },
+     {
+      "id": "L4-t03-s2",
+      "en": "Emotions",
+      "zh": "情感"
+     },
+     {
+      "id": "L4-t03-s3",
+      "en": "Reflections",
+      "zh": "感悟"
+     }
+    ]
+   },
+   {
+    "id": "L4-t04",
+    "en": "Food & drink",
+    "zh": "饮食",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L4-t04-s1",
+      "en": "Food & drinks",
+      "zh": "食物饮品"
+     },
+     {
+      "id": "L4-t04-s2",
+      "en": "Eating out",
+      "zh": "就餐"
+     },
+     {
+      "id": "L4-t04-s3",
+      "en": "Cooking",
+      "zh": "做菜"
+     }
+    ]
+   },
+   {
+    "id": "L4-t05",
+    "en": "Getting around",
+    "zh": "交通出行",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L4-t05-s1",
+      "en": "Travel experiences",
+      "zh": "出行经历"
+     },
+     {
+      "id": "L4-t05-s2",
+      "en": "Transport",
+      "zh": "交通"
+     }
+    ]
+   },
+   {
+    "id": "L4-t06",
+    "en": "Shopping",
+    "zh": "购物",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L4-t06-s1",
+      "en": "Choosing what to buy",
+      "zh": "商品选购"
+     },
+     {
+      "id": "L4-t06-s2",
+      "en": "Shopping experiences",
+      "zh": "购物体验"
+     },
+     {
+      "id": "L4-t06-s3",
+      "en": "Sales & promotions",
+      "zh": "商家活动"
+     }
+    ]
+   },
+   {
+    "id": "L4-t07",
+    "en": "Health & medicine",
+    "zh": "医疗健康",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L4-t07-s1",
+      "en": "Seeing a doctor",
+      "zh": "就医"
+     },
+     {
+      "id": "L4-t07-s2",
+      "en": "Healthy living",
+      "zh": "健康生活"
+     }
+    ]
+   },
+   {
+    "id": "L4-t08",
+    "en": "Leisure",
+    "zh": "休闲",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L4-t08-s1",
+      "en": "Leisure activities",
+      "zh": "休闲活动"
+     },
+     {
+      "id": "L4-t08-s2",
+      "en": "Impressions & opinions",
+      "zh": "活动感受、看法等"
+     }
+    ]
+   },
+   {
+    "id": "L4-t09",
+    "en": "Community",
+    "zh": "社区",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L4-t09-s1",
+      "en": "Housing",
+      "zh": "居住情况"
+     },
+     {
+      "id": "L4-t09-s2",
+      "en": "Community life",
+      "zh": "社区生活"
+     },
+     {
+      "id": "L4-t09-s3",
+      "en": "Renting & buying homes",
+      "zh": "房屋租赁与买卖"
+     }
+    ]
+   },
+   {
+    "id": "L4-t10",
+    "en": "Family life",
+    "zh": "家庭生活",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L4-t10-s1",
+      "en": "Life at home",
+      "zh": "居家生活"
+     },
+     {
+      "id": "L4-t10-s2",
+      "en": "Family relationships",
+      "zh": "家庭关系"
+     },
+     {
+      "id": "L4-t10-s3",
+      "en": "Growing up",
+      "zh": "成长过程"
+     },
+     {
+      "id": "L4-t10-s4",
+      "en": "Daily habits",
+      "zh": "生活习惯"
+     },
+     {
+      "id": "L4-t10-s5",
+      "en": "Household matters",
+      "zh": "家庭事务"
+     }
+    ]
+   },
+   {
+    "id": "L4-t11",
+    "en": "Studying",
+    "zh": "学习情况",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L4-t11-s1",
+      "en": "Courses & classes",
+      "zh": "课程情况"
+     },
+     {
+      "id": "L4-t11-s2",
+      "en": "Teaching",
+      "zh": "教学情况"
+     },
+     {
+      "id": "L4-t11-s3",
+      "en": "Learning experiences",
+      "zh": "学习经历"
+     },
+     {
+      "id": "L4-t11-s4",
+      "en": "Learning insights",
+      "zh": "学习心得"
+     }
+    ]
+   },
+   {
+    "id": "L4-t12",
+    "en": "Campus life",
+    "zh": "校园生活",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L4-t12-s1",
+      "en": "Campus activities",
+      "zh": "校园活动"
+     },
+     {
+      "id": "L4-t12-s2",
+      "en": "About the school",
+      "zh": "学校情况"
+     }
+    ]
+   },
+   {
+    "id": "L4-t13",
+    "en": "Education issues",
+    "zh": "教育问题",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L4-t13-s1",
+      "en": "Education at home",
+      "zh": "家庭教育"
+     },
+     {
+      "id": "L4-t13-s2",
+      "en": "Education in society",
+      "zh": "社会教育"
+     }
+    ]
+   },
+   {
+    "id": "L4-t14",
+    "en": "Office life",
+    "zh": "日常办公",
+    "category_zh": "职场生活",
+    "subtopics": [
+     {
+      "id": "L4-t14-s1",
+      "en": "Office tasks",
+      "zh": "办公事务"
+     },
+     {
+      "id": "L4-t14-s2",
+      "en": "Work performance",
+      "zh": "工作表现"
+     },
+     {
+      "id": "L4-t14-s3",
+      "en": "Workplace relationships",
+      "zh": "职场交往"
+     }
+    ]
+   },
+   {
+    "id": "L4-t15",
+    "en": "Careers & experience",
+    "zh": "职业与经历",
+    "category_zh": "职场生活",
+    "subtopics": [
+     {
+      "id": "L4-t15-s1",
+      "en": "Work experience",
+      "zh": "工作经历"
+     },
+     {
+      "id": "L4-t15-s2",
+      "en": "Jobs today & views on jobs",
+      "zh": "职业现状、职业评价"
+     }
+    ]
+   },
+   {
+    "id": "L4-t16",
+    "en": "The workplace",
+    "zh": "单位情况",
+    "category_zh": "职场生活",
+    "subtopics": [
+     {
+      "id": "L4-t16-s1",
+      "en": "HR & staffing",
+      "zh": "人事管理"
+     },
+     {
+      "id": "L4-t16-s2",
+      "en": "Conditions & pay",
+      "zh": "工作环境与待遇"
+     }
+    ]
+   },
+   {
+    "id": "L4-t17",
+    "en": "Nature",
+    "zh": "自然",
+    "category_zh": "自然与环境",
+    "subtopics": [
+     {
+      "id": "L4-t17-s1",
+      "en": "Geography",
+      "zh": "地理"
+     },
+     {
+      "id": "L4-t17-s2",
+      "en": "Climate",
+      "zh": "气候"
+     },
+     {
+      "id": "L4-t17-s3",
+      "en": "Plants & animals",
+      "zh": "动植物"
+     },
+     {
+      "id": "L4-t17-s4",
+      "en": "Natural landscapes",
+      "zh": "自然景观"
+     },
+     {
+      "id": "L4-t17-s5",
+      "en": "Natural phenomena",
+      "zh": "自然现象"
+     }
+    ]
+   },
+   {
+    "id": "L4-t18",
+    "en": "Environment",
+    "zh": "环境",
+    "category_zh": "自然与环境",
+    "subtopics": [
+     {
+      "id": "L4-t18-s1",
+      "en": "State of the environment",
+      "zh": "环境状况"
+     },
+     {
+      "id": "L4-t18-s2",
+      "en": "Environmental protection",
+      "zh": "环境保护"
+     }
+    ]
+   },
+   {
+    "id": "L4-t19",
+    "en": "Technology",
+    "zh": "科技发展",
+    "category_zh": "科学技术",
+    "subtopics": [
+     {
+      "id": "L4-t19-s1",
+      "en": "Using new technology",
+      "zh": "新技术运用"
+     }
+    ]
+   },
+   {
+    "id": "L4-t20",
+    "en": "Science",
+    "zh": "科学知识",
+    "category_zh": "科学技术",
+    "subtopics": [
+     {
+      "id": "L4-t20-s1",
+      "en": "Popular science",
+      "zh": "科普知识"
+     },
+     {
+      "id": "L4-t20-s2",
+      "en": "Research results",
+      "zh": "科研成果"
+     }
+    ]
+   },
+   {
+    "id": "L4-t21",
+    "en": "China at a glance",
+    "zh": "概况",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L4-t21-s1",
+      "en": "Capital & major provinces",
+      "zh": "首都、主要省市"
+     },
+     {
+      "id": "L4-t21-s2",
+      "en": "Ethnic minorities",
+      "zh": "少数民族"
+     }
+    ]
+   },
+   {
+    "id": "L4-t22",
+    "en": "Economy",
+    "zh": "经济现象",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L4-t22-s1",
+      "en": "Popular products",
+      "zh": "流行产品"
+     },
+     {
+      "id": "L4-t22-s2",
+      "en": "New business models",
+      "zh": "新商业形态"
+     },
+     {
+      "id": "L4-t22-s3",
+      "en": "Economic conditions",
+      "zh": "经济状况"
+     }
+    ]
+   },
+   {
+    "id": "L4-t23",
+    "en": "Social trends",
+    "zh": "社会现象",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L4-t23-s1",
+      "en": "Lifestyle attitudes",
+      "zh": "生活观念"
+     },
+     {
+      "id": "L4-t23-s2",
+      "en": "Online life",
+      "zh": "网络生活"
+     },
+     {
+      "id": "L4-t23-s3",
+      "en": "Infrastructure",
+      "zh": "基础设施"
+     },
+     {
+      "id": "L4-t23-s4",
+      "en": "Trends & fads",
+      "zh": "流行事物"
+     }
+    ]
+   },
+   {
+    "id": "L4-t24",
+    "en": "Arts & entertainment",
+    "zh": "文艺",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L4-t24-s1",
+      "en": "Art forms",
+      "zh": "文艺形式"
+     },
+     {
+      "id": "L4-t24-s2",
+      "en": "Arts events",
+      "zh": "文艺活动"
+     },
+     {
+      "id": "L4-t24-s3",
+      "en": "Artists & their works",
+      "zh": "创作者及其作品"
+     }
+    ]
+   },
+   {
+    "id": "L4-t25",
+    "en": "Sports",
+    "zh": "体育",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L4-t25-s1",
+      "en": "Types of sport",
+      "zh": "运动项目"
+     },
+     {
+      "id": "L4-t25-s2",
+      "en": "Sports matches",
+      "zh": "体育比赛"
+     },
+     {
+      "id": "L4-t25-s3",
+      "en": "Sports stars & stories",
+      "zh": "体育名人、体育故事"
+     }
+    ]
+   },
+   {
+    "id": "L4-t26",
+    "en": "China & the world",
+    "zh": "中外交流",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L4-t26-s1",
+      "en": "Friendly exchanges",
+      "zh": "友好往来"
+     }
+    ]
+   },
+   {
+    "id": "L4-t27",
+    "en": "Language & writing",
+    "zh": "语言文字",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L4-t27-s1",
+      "en": "Sayings & famous quotes",
+      "zh": "俗语、名言等"
+     }
+    ]
+   },
+   {
+    "id": "L4-t28",
+    "en": "Food culture",
+    "zh": "饮食文化",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L4-t28-s1",
+      "en": "Traditional food beliefs",
+      "zh": "传统饮食观念"
+     },
+     {
+      "id": "L4-t28-s2",
+      "en": "Regional food & old brands",
+      "zh": "各地饮食、传统店铺、品牌等"
+     }
+    ]
+   },
+   {
+    "id": "L4-t29",
+    "en": "Folk traditions",
+    "zh": "民俗传统",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L4-t29-s1",
+      "en": "Traditional festivals & customs",
+      "zh": "传统节日与习俗"
+     },
+     {
+      "id": "L4-t29-s2",
+      "en": "National arts & treasures",
+      "zh": "国粹"
+     },
+     {
+      "id": "L4-t29-s3",
+      "en": "Local traditions",
+      "zh": "各地传统"
+     },
+     {
+      "id": "L4-t29-s4",
+      "en": "Social etiquette",
+      "zh": "人际交往礼仪"
+     }
+    ]
+   },
+   {
+    "id": "L4-t30",
+    "en": "Landmarks & heritage",
+    "zh": "人文景观",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L4-t30-s1",
+      "en": "Famous historic sites",
+      "zh": "名胜古迹等"
+     }
+    ]
+   },
+   {
+    "id": "L4-t31",
+    "en": "History",
+    "zh": "历史",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L4-t31-s1",
+      "en": "Historical figures & events",
+      "zh": "历史人物、历史事件"
+     }
+    ]
+   },
+   {
+    "id": "L4-gen",
+    "en": "General words",
+    "zh": "通用词语",
+    "category_zh": "通用",
+    "subtopics": [
+     {
+      "id": "L4-gen-pron",
+      "en": "Question words & pronouns",
+      "zh": "疑问与指代"
+     },
+     {
+      "id": "L4-gen-conn",
+      "en": "Linking words & prepositions",
+      "zh": "关联词与介词"
+     },
+     {
+      "id": "L4-gen-adv",
+      "en": "Adverbs",
+      "zh": "副词"
+     },
+     {
+      "id": "L4-gen-part",
+      "en": "Particles & measure words",
+      "zh": "助词与量词"
+     },
+     {
+      "id": "L4-gen-num",
+      "en": "Numbers, amounts & time",
+      "zh": "数量与时间"
+     },
+     {
+      "id": "L4-gen-verb",
+      "en": "General verbs",
+      "zh": "通用动词"
+     },
+     {
+      "id": "L4-gen-adj",
+      "en": "General adjectives",
+      "zh": "通用形容词"
+     },
+     {
+      "id": "L4-gen-noun",
+      "en": "General nouns",
+      "zh": "通用名词"
+     },
+     {
+      "id": "L4-gen-idiom",
+      "en": "Idioms & set phrases",
+      "zh": "成语与固定说法"
+     }
+    ]
+   }
+  ]
+ },
+ "5": {
+  "topics": [
+   {
+    "id": "L5-t01",
+    "en": "Daily errands",
+    "zh": "日常事务",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L5-t01-s1",
+      "en": "Services & paperwork",
+      "zh": "业务办理"
+     },
+     {
+      "id": "L5-t01-s2",
+      "en": "Asking for help",
+      "zh": "困难求助"
+     }
+    ]
+   },
+   {
+    "id": "L5-t02",
+    "en": "Food & drink",
+    "zh": "饮食",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L5-t02-s1",
+      "en": "Eating out",
+      "zh": "就餐"
+     },
+     {
+      "id": "L5-t02-s2",
+      "en": "Dining experiences",
+      "zh": "餐饮体验"
+     }
+    ]
+   },
+   {
+    "id": "L5-t03",
+    "en": "Getting around",
+    "zh": "交通出行",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L5-t03-s1",
+      "en": "Transport & logistics",
+      "zh": "交通运输"
+     },
+     {
+      "id": "L5-t03-s2",
+      "en": "Trip experiences",
+      "zh": "出行体验"
+     }
+    ]
+   },
+   {
+    "id": "L5-t04",
+    "en": "Shopping",
+    "zh": "购物",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L5-t04-s1",
+      "en": "Choosing what to buy",
+      "zh": "商品选购"
+     },
+     {
+      "id": "L5-t04-s2",
+      "en": "Consumer spending",
+      "zh": "消费活动"
+     }
+    ]
+   },
+   {
+    "id": "L5-t05",
+    "en": "Health & medicine",
+    "zh": "医疗健康",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L5-t05-s1",
+      "en": "Seeing a doctor",
+      "zh": "就医"
+     },
+     {
+      "id": "L5-t05-s2",
+      "en": "Mental health",
+      "zh": "心理健康"
+     },
+     {
+      "id": "L5-t05-s3",
+      "en": "Healthy living",
+      "zh": "健康生活"
+     }
+    ]
+   },
+   {
+    "id": "L5-t06",
+    "en": "Leisure",
+    "zh": "休闲",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L5-t06-s1",
+      "en": "Leisure activities",
+      "zh": "休闲活动"
+     },
+     {
+      "id": "L5-t06-s2",
+      "en": "Reflections on life",
+      "zh": "活动感受、生活随感、人生感悟等"
+     }
+    ]
+   },
+   {
+    "id": "L5-t07",
+    "en": "Community",
+    "zh": "社区",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L5-t07-s1",
+      "en": "Housing",
+      "zh": "居住情况"
+     },
+     {
+      "id": "L5-t07-s2",
+      "en": "Community management",
+      "zh": "社区管理"
+     },
+     {
+      "id": "L5-t07-s3",
+      "en": "Community life",
+      "zh": "社区生活"
+     }
+    ]
+   },
+   {
+    "id": "L5-t08",
+    "en": "Family life",
+    "zh": "家庭生活",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L5-t08-s1",
+      "en": "Life at home",
+      "zh": "居家生活"
+     },
+     {
+      "id": "L5-t08-s2",
+      "en": "Family activities",
+      "zh": "家庭活动"
+     },
+     {
+      "id": "L5-t08-s3",
+      "en": "Family problems",
+      "zh": "家庭问题"
+     }
+    ]
+   },
+   {
+    "id": "L5-t09",
+    "en": "Studying",
+    "zh": "学习情况",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L5-t09-s1",
+      "en": "Courses & classes",
+      "zh": "课程情况"
+     },
+     {
+      "id": "L5-t09-s2",
+      "en": "Teaching",
+      "zh": "教学情况"
+     },
+     {
+      "id": "L5-t09-s3",
+      "en": "Learning experiences",
+      "zh": "学习经历"
+     },
+     {
+      "id": "L5-t09-s4",
+      "en": "Learning insights",
+      "zh": "学习心得"
+     }
+    ]
+   },
+   {
+    "id": "L5-t10",
+    "en": "Campus life",
+    "zh": "校园生活",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L5-t10-s1",
+      "en": "Campus activities",
+      "zh": "校园活动"
+     },
+     {
+      "id": "L5-t10-s2",
+      "en": "About the school",
+      "zh": "学校情况"
+     }
+    ]
+   },
+   {
+    "id": "L5-t11",
+    "en": "Education issues",
+    "zh": "教育问题",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L5-t11-s1",
+      "en": "Education at home",
+      "zh": "家庭教育"
+     },
+     {
+      "id": "L5-t11-s2",
+      "en": "School, social & vocational education",
+      "zh": "学校教育、社会教育、职业教育等"
+     }
+    ]
+   },
+   {
+    "id": "L5-t12",
+    "en": "Careers & experience",
+    "zh": "职业与经历",
+    "category_zh": "职场生活",
+    "subtopics": [
+     {
+      "id": "L5-t12-s1",
+      "en": "Job duties",
+      "zh": "工作内容"
+     },
+     {
+      "id": "L5-t12-s2",
+      "en": "Work experience",
+      "zh": "工作经历"
+     }
+    ]
+   },
+   {
+    "id": "L5-t13",
+    "en": "Business & management",
+    "zh": "经营与管理",
+    "category_zh": "职场生活",
+    "subtopics": [
+     {
+      "id": "L5-t13-s1",
+      "en": "Teamwork",
+      "zh": "团队合作"
+     },
+     {
+      "id": "L5-t13-s2",
+      "en": "Managing people",
+      "zh": "人员管理"
+     },
+     {
+      "id": "L5-t13-s3",
+      "en": "Company growth",
+      "zh": "企业发展"
+     }
+    ]
+   },
+   {
+    "id": "L5-t14",
+    "en": "Nature",
+    "zh": "自然",
+    "category_zh": "自然与环境",
+    "subtopics": [
+     {
+      "id": "L5-t14-s1",
+      "en": "Natural resources",
+      "zh": "自然资源"
+     },
+     {
+      "id": "L5-t14-s2",
+      "en": "Landforms & terrain",
+      "zh": "地形地貌"
+     },
+     {
+      "id": "L5-t14-s3",
+      "en": "Natural phenomena & laws",
+      "zh": "自然现象、自然规律"
+     },
+     {
+      "id": "L5-t14-s4",
+      "en": "Plants & animals",
+      "zh": "动植物"
+     }
+    ]
+   },
+   {
+    "id": "L5-t15",
+    "en": "Environment",
+    "zh": "环境",
+    "category_zh": "自然与环境",
+    "subtopics": [
+     {
+      "id": "L5-t15-s1",
+      "en": "Ecological balance",
+      "zh": "生态平衡"
+     },
+     {
+      "id": "L5-t15-s2",
+      "en": "Town & country",
+      "zh": "城市与乡村"
+     },
+     {
+      "id": "L5-t15-s3",
+      "en": "Environmental protection",
+      "zh": "环境保护"
+     }
+    ]
+   },
+   {
+    "id": "L5-t16",
+    "en": "Technology",
+    "zh": "科技发展",
+    "category_zh": "科学技术",
+    "subtopics": [
+     {
+      "id": "L5-t16-s1",
+      "en": "Products & their uses",
+      "zh": "产品介绍与应用"
+     }
+    ]
+   },
+   {
+    "id": "L5-t17",
+    "en": "Science",
+    "zh": "科学知识",
+    "category_zh": "科学技术",
+    "subtopics": [
+     {
+      "id": "L5-t17-s1",
+      "en": "Popular science",
+      "zh": "科普知识"
+     },
+     {
+      "id": "L5-t17-s2",
+      "en": "Research results",
+      "zh": "科研成果"
+     }
+    ]
+   },
+   {
+    "id": "L5-t18",
+    "en": "China at a glance",
+    "zh": "概况",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L5-t18-s1",
+      "en": "Administrative divisions",
+      "zh": "行政区划"
+     },
+     {
+      "id": "L5-t18-s2",
+      "en": "Population",
+      "zh": "人口情况"
+     },
+     {
+      "id": "L5-t18-s3",
+      "en": "Signs of the times",
+      "zh": "时代特征"
+     }
+    ]
+   },
+   {
+    "id": "L5-t19",
+    "en": "Economy",
+    "zh": "经济现象",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L5-t19-s1",
+      "en": "Import & export",
+      "zh": "进出口贸易"
+     },
+     {
+      "id": "L5-t19-s2",
+      "en": "Business activities",
+      "zh": "商业活动"
+     },
+     {
+      "id": "L5-t19-s3",
+      "en": "Economic development",
+      "zh": "经济发展"
+     }
+    ]
+   },
+   {
+    "id": "L5-t20",
+    "en": "Social trends",
+    "zh": "社会现象",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L5-t20-s1",
+      "en": "Welfare & living standards",
+      "zh": "民生发展"
+     },
+     {
+      "id": "L5-t20-s2",
+      "en": "New & emerging things",
+      "zh": "新兴事物"
+     },
+     {
+      "id": "L5-t20-s3",
+      "en": "Social attitudes",
+      "zh": "社会观念"
+     },
+     {
+      "id": "L5-t20-s4",
+      "en": "Infrastructure",
+      "zh": "基础设施"
+     }
+    ]
+   },
+   {
+    "id": "L5-t21",
+    "en": "Arts & entertainment",
+    "zh": "文艺",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L5-t21-s1",
+      "en": "Art forms",
+      "zh": "文艺形式"
+     },
+     {
+      "id": "L5-t21-s2",
+      "en": "Arts basics",
+      "zh": "文艺常识"
+     },
+     {
+      "id": "L5-t21-s3",
+      "en": "Artists & their works",
+      "zh": "创作者及其作品"
+     },
+     {
+      "id": "L5-t21-s4",
+      "en": "Arts events",
+      "zh": "文艺活动"
+     }
+    ]
+   },
+   {
+    "id": "L5-t22",
+    "en": "Sports",
+    "zh": "体育",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L5-t22-s1",
+      "en": "Types of sport",
+      "zh": "运动项目"
+     },
+     {
+      "id": "L5-t22-s2",
+      "en": "Sports events",
+      "zh": "体育赛事"
+     },
+     {
+      "id": "L5-t22-s3",
+      "en": "Sports stars & stories",
+      "zh": "体育名人、体育故事"
+     }
+    ]
+   },
+   {
+    "id": "L5-t23",
+    "en": "China & the world",
+    "zh": "中外交流",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L5-t23-s1",
+      "en": "Visits & international cooperation",
+      "zh": "交往故事、友好访问、国际合作等"
+     }
+    ]
+   },
+   {
+    "id": "L5-t24",
+    "en": "Language & writing",
+    "zh": "语言文字",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L5-t24-s1",
+      "en": "Sayings, idioms & quotes",
+      "zh": "俗语、成语、名言名句等"
+     },
+     {
+      "id": "L5-t24-s2",
+      "en": "Language in use",
+      "zh": "语言现象"
+     }
+    ]
+   },
+   {
+    "id": "L5-t25",
+    "en": "Folk traditions",
+    "zh": "民俗传统",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L5-t25-s1",
+      "en": "Regional food differences",
+      "zh": "地方饮食及差异等"
+     },
+     {
+      "id": "L5-t25-s2",
+      "en": "Traditional festivals & customs",
+      "zh": "传统节日与习俗"
+     },
+     {
+      "id": "L5-t25-s3",
+      "en": "Folk legends",
+      "zh": "民间传说"
+     },
+     {
+      "id": "L5-t25-s4",
+      "en": "Life in ancient times",
+      "zh": "古代生活"
+     }
+    ]
+   },
+   {
+    "id": "L5-t26",
+    "en": "Landmarks & heritage",
+    "zh": "人文景观",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L5-t26-s1",
+      "en": "Historic sites & architecture",
+      "zh": "名胜古迹、传统民居、建筑等"
+     }
+    ]
+   },
+   {
+    "id": "L5-t27",
+    "en": "Traditional thought & art",
+    "zh": "传统思想与艺术",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L5-t27-s1",
+      "en": "Philosophy",
+      "zh": "哲学思想"
+     },
+     {
+      "id": "L5-t27-s2",
+      "en": "Traditional arts",
+      "zh": "传统艺术"
+     }
+    ]
+   },
+   {
+    "id": "L5-t28",
+    "en": "History",
+    "zh": "历史",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L5-t28-s1",
+      "en": "Historical figures & events",
+      "zh": "历史人物、历史事件"
+     }
+    ]
+   },
+   {
+    "id": "L5-t29",
+    "en": "Ancient science & tech",
+    "zh": "古代科技",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L5-t29-s1",
+      "en": "Ancient inventions",
+      "zh": "古代科技成就"
+     },
+     {
+      "id": "L5-t29-s2",
+      "en": "Ancient scientists & ideas",
+      "zh": "古人科学观念、古代科学家事迹"
+     }
+    ]
+   },
+   {
+    "id": "L5-gen",
+    "en": "General words",
+    "zh": "通用词语",
+    "category_zh": "通用",
+    "subtopics": [
+     {
+      "id": "L5-gen-pron",
+      "en": "Question words & pronouns",
+      "zh": "疑问与指代"
+     },
+     {
+      "id": "L5-gen-conn",
+      "en": "Linking words & prepositions",
+      "zh": "关联词与介词"
+     },
+     {
+      "id": "L5-gen-adv",
+      "en": "Adverbs",
+      "zh": "副词"
+     },
+     {
+      "id": "L5-gen-part",
+      "en": "Particles & measure words",
+      "zh": "助词与量词"
+     },
+     {
+      "id": "L5-gen-num",
+      "en": "Numbers, amounts & time",
+      "zh": "数量与时间"
+     },
+     {
+      "id": "L5-gen-verb",
+      "en": "General verbs",
+      "zh": "通用动词"
+     },
+     {
+      "id": "L5-gen-adj",
+      "en": "General adjectives",
+      "zh": "通用形容词"
+     },
+     {
+      "id": "L5-gen-noun",
+      "en": "General nouns",
+      "zh": "通用名词"
+     },
+     {
+      "id": "L5-gen-idiom",
+      "en": "Idioms & set phrases",
+      "zh": "成语与固定说法"
+     }
+    ]
+   }
+  ]
+ },
+ "6": {
+  "topics": [
+   {
+    "id": "L6-t01",
+    "en": "Daily errands",
+    "zh": "日常事务",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L6-t01-s1",
+      "en": "Services & paperwork",
+      "zh": "业务办理"
+     },
+     {
+      "id": "L6-t01-s2",
+      "en": "Asking for help",
+      "zh": "困难求助"
+     }
+    ]
+   },
+   {
+    "id": "L6-t02",
+    "en": "Food & drink",
+    "zh": "饮食",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L6-t02-s1",
+      "en": "Dining experiences",
+      "zh": "餐饮体验"
+     },
+     {
+      "id": "L6-t02-s2",
+      "en": "Food safety",
+      "zh": "食品安全"
+     }
+    ]
+   },
+   {
+    "id": "L6-t03",
+    "en": "Getting around",
+    "zh": "交通出行",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L6-t03-s1",
+      "en": "Trip experiences",
+      "zh": "出行体验"
+     },
+     {
+      "id": "L6-t03-s2",
+      "en": "Travel tips",
+      "zh": "出行攻略"
+     }
+    ]
+   },
+   {
+    "id": "L6-t04",
+    "en": "Health & medicine",
+    "zh": "医疗健康",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L6-t04-s1",
+      "en": "Seeing a doctor",
+      "zh": "就医"
+     },
+     {
+      "id": "L6-t04-s2",
+      "en": "Healthy living",
+      "zh": "健康生活"
+     }
+    ]
+   },
+   {
+    "id": "L6-t05",
+    "en": "Community",
+    "zh": "社区",
+    "category_zh": "日常生活",
+    "subtopics": [
+     {
+      "id": "L6-t05-s1",
+      "en": "Housing",
+      "zh": "居住情况"
+     },
+     {
+      "id": "L6-t05-s2",
+      "en": "Community services",
+      "zh": "社区服务"
+     },
+     {
+      "id": "L6-t05-s3",
+      "en": "Community management",
+      "zh": "社区管理"
+     },
+     {
+      "id": "L6-t05-s4",
+      "en": "Residents' daily life",
+      "zh": "居民生活"
+     }
+    ]
+   },
+   {
+    "id": "L6-t06",
+    "en": "Studying",
+    "zh": "学习情况",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L6-t06-s1",
+      "en": "Courses & classes",
+      "zh": "课程情况"
+     },
+     {
+      "id": "L6-t06-s2",
+      "en": "Teaching",
+      "zh": "教学情况"
+     },
+     {
+      "id": "L6-t06-s3",
+      "en": "Learners",
+      "zh": "学习者"
+     }
+    ]
+   },
+   {
+    "id": "L6-t07",
+    "en": "Campus life",
+    "zh": "校园生活",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L6-t07-s1",
+      "en": "Campus activities",
+      "zh": "校园活动"
+     },
+     {
+      "id": "L6-t07-s2",
+      "en": "About the school",
+      "zh": "学校情况"
+     }
+    ]
+   },
+   {
+    "id": "L6-t08",
+    "en": "Education issues",
+    "zh": "教育问题",
+    "category_zh": "教育情况",
+    "subtopics": [
+     {
+      "id": "L6-t08-s1",
+      "en": "Education news & ideas",
+      "zh": "教育事件、教育理念、教育热点问题"
+     }
+    ]
+   },
+   {
+    "id": "L6-t09",
+    "en": "Careers & experience",
+    "zh": "职业与经历",
+    "category_zh": "职场生活",
+    "subtopics": [
+     {
+      "id": "L6-t09-s1",
+      "en": "Job duties",
+      "zh": "工作内容"
+     },
+     {
+      "id": "L6-t09-s2",
+      "en": "Career direction",
+      "zh": "职场定位"
+     }
+    ]
+   },
+   {
+    "id": "L6-t10",
+    "en": "Business & management",
+    "zh": "经营与管理",
+    "category_zh": "职场生活",
+    "subtopics": [
+     {
+      "id": "L6-t10-s1",
+      "en": "Managing people",
+      "zh": "人员管理"
+     },
+     {
+      "id": "L6-t10-s2",
+      "en": "Company growth",
+      "zh": "企业发展"
+     }
+    ]
+   },
+   {
+    "id": "L6-t11",
+    "en": "Nature",
+    "zh": "自然",
+    "category_zh": "自然与环境",
+    "subtopics": [
+     {
+      "id": "L6-t11-s1",
+      "en": "Geographic regions",
+      "zh": "地理分区"
+     },
+     {
+      "id": "L6-t11-s2",
+      "en": "Landforms & terrain",
+      "zh": "地形地貌"
+     },
+     {
+      "id": "L6-t11-s3",
+      "en": "Natural phenomena",
+      "zh": "自然现象"
+     },
+     {
+      "id": "L6-t11-s4",
+      "en": "Plants & animals",
+      "zh": "动植物"
+     },
+     {
+      "id": "L6-t11-s5",
+      "en": "Natural resources",
+      "zh": "自然资源"
+     },
+     {
+      "id": "L6-t11-s6",
+      "en": "Laws of nature",
+      "zh": "自然规律"
+     }
+    ]
+   },
+   {
+    "id": "L6-t12",
+    "en": "Environment",
+    "zh": "环境",
+    "category_zh": "自然与环境",
+    "subtopics": [
+     {
+      "id": "L6-t12-s1",
+      "en": "Disasters",
+      "zh": "灾害"
+     },
+     {
+      "id": "L6-t12-s2",
+      "en": "Energy development",
+      "zh": "能源开发"
+     },
+     {
+      "id": "L6-t12-s3",
+      "en": "Environmental protection",
+      "zh": "环境保护"
+     },
+     {
+      "id": "L6-t12-s4",
+      "en": "Infrastructure",
+      "zh": "基础设施"
+     }
+    ]
+   },
+   {
+    "id": "L6-t13",
+    "en": "Technology",
+    "zh": "科技发展",
+    "category_zh": "科学技术",
+    "subtopics": [
+     {
+      "id": "L6-t13-s1",
+      "en": "Everyday tech products",
+      "zh": "生活类科技产品"
+     },
+     {
+      "id": "L6-t13-s2",
+      "en": "IT & digital products",
+      "zh": "信息科技产品"
+     }
+    ]
+   },
+   {
+    "id": "L6-t14",
+    "en": "Science",
+    "zh": "科学知识",
+    "category_zh": "科学技术",
+    "subtopics": [
+     {
+      "id": "L6-t14-s1",
+      "en": "Popular science",
+      "zh": "科普知识"
+     },
+     {
+      "id": "L6-t14-s2",
+      "en": "Research results",
+      "zh": "科研成果"
+     },
+     {
+      "id": "L6-t14-s3",
+      "en": "Science outreach",
+      "zh": "科普工作"
+     }
+    ]
+   },
+   {
+    "id": "L6-t15",
+    "en": "Economy",
+    "zh": "经济现象",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L6-t15-s1",
+      "en": "Trade & commerce",
+      "zh": "商贸活动"
+     },
+     {
+      "id": "L6-t15-s2",
+      "en": "Investing & money management",
+      "zh": "投资理财"
+     },
+     {
+      "id": "L6-t15-s3",
+      "en": "Finance & spending",
+      "zh": "财务与消费"
+     },
+     {
+      "id": "L6-t15-s4",
+      "en": "Economic development",
+      "zh": "经济发展"
+     }
+    ]
+   },
+   {
+    "id": "L6-t16",
+    "en": "Social trends",
+    "zh": "社会现象",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L6-t16-s1",
+      "en": "Welfare, housing & family life",
+      "zh": "民生发展（社会福利、公共卫生事件、住房保障、养老、婚嫁、生育等)"
+     },
+     {
+      "id": "L6-t16-s2",
+      "en": "New & emerging things",
+      "zh": "新兴事物"
+     },
+     {
+      "id": "L6-t16-s3",
+      "en": "Fashions & social trends",
+      "zh": "潮流风气"
+     },
+     {
+      "id": "L6-t16-s4",
+      "en": "Charity & volunteering",
+      "zh": "公益活动"
+     },
+     {
+      "id": "L6-t16-s5",
+      "en": "News headlines",
+      "zh": "新闻热点"
+     }
+    ]
+   },
+   {
+    "id": "L6-t17",
+    "en": "Arts & entertainment",
+    "zh": "文艺",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L6-t17-s1",
+      "en": "Art forms",
+      "zh": "文艺形式"
+     },
+     {
+      "id": "L6-t17-s2",
+      "en": "Arts basics",
+      "zh": "文艺常识"
+     },
+     {
+      "id": "L6-t17-s3",
+      "en": "Artists & their works",
+      "zh": "创作者及其作品"
+     },
+     {
+      "id": "L6-t17-s4",
+      "en": "Arts events",
+      "zh": "文艺活动"
+     }
+    ]
+   },
+   {
+    "id": "L6-t18",
+    "en": "Sports",
+    "zh": "体育",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L6-t18-s1",
+      "en": "Types of sport",
+      "zh": "运动项目"
+     },
+     {
+      "id": "L6-t18-s2",
+      "en": "Sports events",
+      "zh": "体育赛事"
+     },
+     {
+      "id": "L6-t18-s3",
+      "en": "Sports stars & stories",
+      "zh": "体育名人、体育故事等"
+     }
+    ]
+   },
+   {
+    "id": "L6-t19",
+    "en": "China & the world",
+    "zh": "中外交流",
+    "category_zh": "当代社会",
+    "subtopics": [
+     {
+      "id": "L6-t19-s1",
+      "en": "International events",
+      "zh": "国际活动"
+     },
+     {
+      "id": "L6-t19-s2",
+      "en": "Friendly exchange events",
+      "zh": "友好交流事件"
+     }
+    ]
+   },
+   {
+    "id": "L6-t20",
+    "en": "Language & writing",
+    "zh": "语言文字",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L6-t20-s1",
+      "en": "Classical poetry",
+      "zh": "古诗词"
+     },
+     {
+      "id": "L6-t20-s2",
+      "en": "Idioms, sayings & dialects",
+      "zh": "成语、俗语、方言等"
+     }
+    ]
+   },
+   {
+    "id": "L6-t21",
+    "en": "Folk traditions",
+    "zh": "民俗传统",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L6-t21-s1",
+      "en": "Traditional festivals & customs",
+      "zh": "传统节日与习俗"
+     },
+     {
+      "id": "L6-t21-s2",
+      "en": "Folk legends",
+      "zh": "民间传说"
+     },
+     {
+      "id": "L6-t21-s3",
+      "en": "Life in ancient times",
+      "zh": "古代生活"
+     }
+    ]
+   },
+   {
+    "id": "L6-t22",
+    "en": "Landmarks & heritage",
+    "zh": "人文景观",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L6-t22-s1",
+      "en": "Historic sites & architecture",
+      "zh": "名胜古迹、传统民居、建筑等"
+     }
+    ]
+   },
+   {
+    "id": "L6-t23",
+    "en": "Traditional thought & art",
+    "zh": "传统思想与艺术",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L6-t23-s1",
+      "en": "Philosophy",
+      "zh": "哲学思想"
+     },
+     {
+      "id": "L6-t23-s2",
+      "en": "Traditional arts",
+      "zh": "传统艺术"
+     },
+     {
+      "id": "L6-t23-s3",
+      "en": "Traditional aesthetic imagery",
+      "zh": "传统审美意象"
+     }
+    ]
+   },
+   {
+    "id": "L6-t24",
+    "en": "History",
+    "zh": "历史",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L6-t24-s1",
+      "en": "Historical figures, objects & events",
+      "zh": "历史人物、器物与事件"
+     },
+     {
+      "id": "L6-t24-s2",
+      "en": "Chinese dynasties",
+      "zh": "朝代概况"
+     }
+    ]
+   },
+   {
+    "id": "L6-t25",
+    "en": "Ancient science & tech",
+    "zh": "古代科技",
+    "category_zh": "文化与传统",
+    "subtopics": [
+     {
+      "id": "L6-t25-s1",
+      "en": "Ancient inventions",
+      "zh": "古代科技成就"
+     },
+     {
+      "id": "L6-t25-s2",
+      "en": "Ancient scientists & ideas",
+      "zh": "古人科学观念、古代科学家事迹"
+     }
+    ]
+   },
+   {
+    "id": "L6-gen",
+    "en": "General words",
+    "zh": "通用词语",
+    "category_zh": "通用",
+    "subtopics": [
+     {
+      "id": "L6-gen-pron",
+      "en": "Question words & pronouns",
+      "zh": "疑问与指代"
+     },
+     {
+      "id": "L6-gen-conn",
+      "en": "Linking words & prepositions",
+      "zh": "关联词与介词"
+     },
+     {
+      "id": "L6-gen-adv",
+      "en": "Adverbs",
+      "zh": "副词"
+     },
+     {
+      "id": "L6-gen-part",
+      "en": "Particles & measure words",
+      "zh": "助词与量词"
+     },
+     {
+      "id": "L6-gen-num",
+      "en": "Numbers, amounts & time",
+      "zh": "数量与时间"
+     },
+     {
+      "id": "L6-gen-verb",
+      "en": "General verbs",
+      "zh": "通用动词"
+     },
+     {
+      "id": "L6-gen-adj",
+      "en": "General adjectives",
+      "zh": "通用形容词"
+     },
+     {
+      "id": "L6-gen-noun",
+      "en": "General nouns",
+      "zh": "通用名词"
+     },
+     {
+      "id": "L6-gen-idiom",
+      "en": "Idioms & set phrases",
+      "zh": "成语与固定说法"
+     }
+    ]
+   }
+  ]
+ }
+}
