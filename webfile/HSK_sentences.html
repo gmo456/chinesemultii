@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK Sentences</title>
+    <style>
+        :root { --primary: #4a90e2; --success: #2ecc71; --danger: #e74c3c; --bg: #f4f7f6; --card-bg: #ffffff; --text-main: #2c3e50; --text-light: #7f8c8d; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        button { font-family: inherit; color: inherit; }
+        [hidden] { display: none !important; }
+        .container { background: var(--card-bg); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 640px; padding: 40px; text-align: center; display: flex; flex-direction: column; min-height: 80vh; box-sizing: border-box; }
+        .screen { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; flex: 1; }
+        .screen.active { display: flex; }
+        h1 { color: var(--primary); margin: 0; }
+        p { margin: 0; }
+        .muted { color: var(--text-light); }
+        .back-btn { background: none; border: none; color: var(--primary); font-size: 0.95rem; font-weight: 600; cursor: pointer; padding: 0; }
+        .back-btn:hover { text-decoration: underline; }
+        .primary-btn { background: var(--primary); color: white; border: none; padding: 13px 26px; border-radius: 8px; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+        .primary-btn:hover { filter: brightness(0.93); }
+        .secondary-btn { background: transparent; color: var(--primary); border: 2px solid var(--primary); padding: 13px 24px; border-radius: 8px; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+        .secondary-btn:hover { background: #f0f6ff; }
+        code { background: #f1f3f5; padding: 2px 6px; border-radius: 4px; }
+
+        /* ---------- level select ---------- */
+        .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 100%; max-width: 450px; margin-top: 10px; }
+        .level-btn { background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 12px; cursor: pointer; transition: all 0.2s ease; padding: 20px 10px; }
+        .level-btn:hover { border-color: var(--primary); background: #f0f6ff; transform: translateY(-2px); }
+        .level-num { font-size: 1.3rem; font-weight: 700; }
+        .level-count { font-size: 0.9rem; color: var(--text-light); margin-top: 5px; }
+
+        /* ---------- quiz ---------- */
+        #quiz-screen { justify-content: space-between; gap: 0; }
+        .header { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; color: var(--text-light); font-weight: 600; }
+        #lives { font-size: 1.1rem; letter-spacing: 2px; }
+        .feedback { min-height: 1.4em; margin-top: 18px; color: var(--text-light); line-height: 1.5; }
+        .feedback.good { color: #1e7e44; }
+        .feedback.bad { color: #b03a2e; }
+        .feedback .fb-zh { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; font-size: 1.2rem; color: var(--text-main); }
+        .feedback .fb-small { font-size: 0.9rem; color: var(--text-light); }
+        .next-btn { margin-top: 14px; width: 100%; background: var(--primary); color: white; border: none; padding: 15px; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; }
+        .next-btn:hover:not(:disabled) { filter: brightness(0.93); }
+        .next-btn:disabled { opacity: 0.45; cursor: default; }
+        .quiz-footer { width: 100%; display: flex; justify-content: flex-start; margin-top: 18px; }
+        .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text-light); cursor: pointer; user-select: none; }
+        .toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .toggle .track { width: 36px; height: 20px; border-radius: 10px; background: #d5dbe3; position: relative; transition: background 0.2s; flex: 0 0 auto; }
+        .toggle .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: white; box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: left 0.2s; }
+        .toggle input:checked + .track { background: var(--primary); }
+        .toggle input:checked + .track::after { left: 18px; }
+        .toggle input:focus-visible + .track { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+        /* ---------- sentence exercises (tap or drag the tiles) ---------- */
+        .sentence-area { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 16px; }
+        .s-prompt { font-size: 0.95rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.04em; }
+        .s-question { font-size: 1.45rem; font-weight: 600; line-height: 1.45; }
+        .s-question.zh { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; font-size: 1.8rem; font-weight: 500; }
+        .s-sub { color: var(--text-light); font-size: 1.05rem; margin-top: -8px; }
+        .answer-line { min-height: 62px; padding: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; justify-content: center;
+                       background: repeating-linear-gradient(to bottom, transparent 0 60px, #e3e8ee 60px 62px); }
+        .answer-line.over, .blank-slot.over { background-color: #f0f6ff; }
+        .bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding-top: 6px; }
+        .slot { display: inline-flex; border-radius: 12px; }
+        .slot.empty { background: #e9ecef; min-height: 44px; }   /* row height: all gaps match */
+        .tile { touch-action: none; user-select: none; -webkit-user-select: none; background: white; border: 2px solid #e5e8ec; border-bottom-width: 4px; border-radius: 12px;
+                padding: 7px 13px; font-size: 1.1rem; cursor: grab; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2; }
+        .tile:hover { border-color: #c9d6e6; }
+        .tile .t-zh { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; font-size: 1.35rem; }
+        .tile .t-py { font-size: 0.75rem; color: var(--text-light); }
+        .tile.dragging { visibility: hidden; }
+        .tile.ghost { position: fixed; z-index: 1000; pointer-events: none; cursor: grabbing; box-shadow: 0 8px 20px rgba(0,0,0,0.15); transform: scale(1.05); }
+        .locked .tile { cursor: default; pointer-events: none; }
+        .tile.right { border-color: var(--success); background: #d4edda; }
+        .tile.wrong { border-color: var(--danger); background: #f8d7da; }
+        .blank-slot { display: inline-flex; align-items: flex-end; justify-content: center; min-width: 70px; min-height: 52px; margin: 0 4px; vertical-align: middle;
+                      border-bottom: 3px solid #c9d6e6; border-radius: 6px; padding: 2px; }
+        .blank-slot .tile { font-size: 1rem; }
+
+        /* ---------- end screens ---------- */
+        #gameover-screen h1 { color: var(--danger); }
+        #completion-screen h1 { color: var(--success); }
+        .end-buttons { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+        #gameover-screen .primary-btn { background: var(--danger); }
+        #completion-screen .primary-btn { background: var(--success); }
+
+        @media (max-width: 520px) {
+            .container { padding: 24px 16px; }
+            .level-grid { grid-template-columns: repeat(2, 1fr); }
+            .s-question { font-size: 1.2rem; }
+            .s-question.zh { font-size: 1.5rem; }
+            .tile { padding: 6px 10px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Shown only if the sentence file is missing -->
+    <div id="missing-screen" class="screen">
+        <h1>HSK Sentences</h1>
+        <p>The sentence file <code>data/hsk_sentences.js</code> was not found.</p>
+        <p class="muted">Create it by running <code>python scripts/fetch_sentences.py</code> in <code>C:\chinesemulti</code>, then reload this page.</p>
+    </div>
+
+    <!-- 1. Level -->
+    <div id="level-screen" class="screen">
+        <h1>HSK Sentences</h1>
+        <p>Choose a level. Build sentences from word tiles and fill in the blanks.</p>
+        <div class="level-grid" id="level-grid"></div>
+    </div>
+
+    <!-- 2. Quiz -->
+    <div id="quiz-screen" class="screen">
+        <div class="header">
+            <button class="back-btn" data-back>← Quit</button>
+            <span id="progress">Sentence 1 of 1</span>
+            <span id="lives" aria-label="Lives">❤️ ❤️ ❤️</span>
+            <span id="score">Score: 0</span>
+        </div>
+
+        <div class="sentence-area" id="sentence-area">
+            <div class="s-prompt" id="s-prompt"></div>
+            <div class="s-question" id="s-question"></div>
+            <div class="s-sub" id="s-sub"></div>
+            <div class="answer-line" id="answer-line" aria-label="Your answer"></div>
+            <div class="bank" id="bank" aria-label="Word tiles"></div>
+        </div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <button class="next-btn" id="next-btn">Check</button>
+        <div class="quiz-footer">
+            <label class="toggle" title="When on, the quiz waits for you to click Continue after every answer">
+                <input type="checkbox" id="pause-toggle">
+                <span class="track"></span>
+                <span>Pause after each question</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- 3. Level complete -->
+    <div id="completion-screen" class="screen">
+        <h1>🎉 Level complete! 🎉</h1>
+        <p id="final-score"></p>
+        <div class="end-buttons">
+            <button class="primary-btn" id="infinity-btn">Keep going (Infinity Mode)</button>
+            <button class="secondary-btn" data-back>Back to levels</button>
+        </div>
+    </div>
+
+    <!-- 4. Game over -->
+    <div id="gameover-screen" class="screen">
+        <h1>Game Over!</h1>
+        <p>You ran out of lives.</p>
+        <p id="gameover-score"></p>
+        <div class="end-buttons">
+            <button class="primary-btn" id="restart-btn">Try Again</button>
+            <button class="secondary-btn" data-back>Back to levels</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Example sentences, made by scripts/fetch_sentences.py. A script tag still loads when the page is opened as a file. -->
+<script src="../data/hsk_sentences.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const MAX_LIVES = 3;
+// In this dataset, level 7 holds the combined HSK 7–9 band.
+const LEVEL_LABELS = { 7: '7–9' };
+
+let sentencesDB = {};
+let pool = [], deck = [], index = 0, current = null;
+let score = 0, lives = MAX_LIVES, level = 1;
+let infinity = false, answered = false, nextTimer = null;
+
+/* ---------------- screens ---------------- */
+function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+}
+const isShown = id => $(id).classList.contains('active');
+function showLevels() { clearTimeout(nextTimer); answered = false; show('level-screen'); }
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', showLevels));
+
+/* ---------------- sentences (from data/hsk_sentences.js) ---------------- */
+const EN_WORD = /[A-Za-z0-9]+(?:[-'’][A-Za-z0-9]+)*/g;
+const levelName = lv => 'HSK ' + (LEVEL_LABELS[lv] || lv);
+const levels = () => Object.keys(sentencesDB).map(Number).sort((a, b) => a - b);
+
+function loadSentences() {
+    const list = Array.isArray(window.HSK_SENTENCES) ? window.HSK_SENTENCES : [];
+    for (const s of list) {
+        s.words = s.t.map(t => t[0]);
+        s.enWords = s.en.match(EN_WORD) || [];
+        (sentencesDB[s.level] = sentencesDB[s.level] || []).push(s);
+    }
+    return list.length > 0;
+}
+
+function buildLevelGrid() {
+    const grid = $('level-grid');
+    grid.innerHTML = '';
+    for (const lv of levels()) {
+        const btn = document.createElement('button');
+        btn.className = 'level-btn';
+        btn.innerHTML = '<div class="level-num"></div><div class="level-count"></div>';
+        btn.querySelector('.level-num').textContent = levelName(lv);
+        btn.querySelector('.level-count').textContent = sentencesDB[lv].length.toLocaleString() + ' sentences';
+        btn.addEventListener('click', () => { level = lv; beginQuiz(); });
+        grid.appendChild(btn);
+    }
+}
+
+/* ---------------- quiz ---------------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const pickRandom = a => a[Math.floor(Math.random() * a.length)];
+function updateLives() { $('lives').textContent = Array.from({ length: MAX_LIVES }, (_, i) => i < lives ? '❤️' : '🖤').join(' '); }
+function updateScore() { $('score').textContent = 'Score: ' + score; }
+
+// Each level uses only its own sentences.
+function beginQuiz() {
+    pool = sentencesDB[level] || [];
+    if (!pool.length) return;
+    deck = shuffle(pool.slice());
+    index = 0; score = 0; lives = MAX_LIVES; infinity = false;
+    updateLives(); updateScore();
+    show('quiz-screen');
+    loadQuestion();
+}
+
+function loadQuestion() {
+    clearTimeout(nextTimer);
+    answered = false;
+    $('feedback').textContent = '';
+    $('feedback').className = 'feedback';
+    if (!infinity && index >= deck.length) { showCompletion(); return; }
+    current = infinity ? pickRandom(pool) : deck[index];
+    $('progress').textContent = infinity ? '∞ Infinity Mode' : `Sentence ${(index + 1).toLocaleString()} of ${deck.length.toLocaleString()}`;
+    loadSentence();
+}
+
+// Called after every answer, right or wrong.
+function finishAnswer(right, feedbackNodes) {
+    answered = true;
+    const fb = $('feedback');
+    fb.className = 'feedback ' + (right ? 'good' : 'bad');
+    fb.innerHTML = '';
+    fb.append(...feedbackNodes);
+    const next = $('next-btn');
+    next.disabled = false;
+    if (right) {
+        score++; updateScore();
+        next.textContent = 'Continue →';
+        // With "Pause after each question" on, wait for Continue even after a right answer.
+        if (!pauseOn()) nextTimer = setTimeout(nextQuestion, 1800);
+    } else {
+        lives--; updateLives();
+        next.textContent = lives <= 0 ? 'See results →' : 'Continue →';
+    }
+}
+
+function nextQuestion() {
+    if (!answered || !isShown('quiz-screen')) return;
+    clearTimeout(nextTimer);
+    if (lives <= 0) { showGameOver(); return; }
+    index++;
+    loadQuestion();
+}
+$('next-btn').addEventListener('click', () => { if (!answered) checkSentence(); else nextQuestion(); });
+
+/* ---------------- sentence exercises ----------------
+   build-zh : read English, build the Chinese sentence from word tiles
+   build-en : read Chinese, build the English sentence from word tiles
+   blank    : drag the missing Chinese word into the gap
+   ---------------------------------------------------- */
+let exercise = null;     // { type, answerBox, capacity, tiles: [{el, slot, value}], blankIndex }
+
+function exerciseTypes(s) {
+    const types = [];
+    if (s.words.length >= 2 && s.words.length <= 14) types.push('build-zh');
+    if (s.enWords.length >= 2 && s.enWords.length <= 14) types.push('build-en');
+    if (blankCandidates(s).length) types.push('blank');
+    return types.length ? types : ['build-zh'];
+}
+function blankCandidates(s) {
+    // Blank a word that appears once in the sentence, preferring real words (2+ characters) over particles.
+    const once = s.words.map((w, i) => i).filter(i => s.words.indexOf(s.words[i]) === s.words.lastIndexOf(s.words[i]));
+    const longer = once.filter(i => s.words[i].length >= 2);
+    return longer.length ? longer : once;
+}
+
+// Words from other sentences in this level, to mix in as wrong tiles.
+function distractors(n, exclude, getWords, sameLength) {
+    const out = [], seen = new Set([...exclude].map(w => w.toLowerCase()));
+    for (let tries = 0; out.length < n && tries < 400; tries++) {
+        const w = pickRandom(getWords(pickRandom(pool)) || []);
+        if (!w || seen.has(w.toLowerCase())) continue;
+        if (sameLength && tries < 300 && w.length !== sameLength) continue;
+        seen.add(w.toLowerCase());
+        out.push(w);
+    }
+    return out;
+}
+
+function loadSentence() {
+    const s = current;
+    const type = pickRandom(exerciseTypes(s));
+    const q = $('s-question'), sub = $('s-sub'), line = $('answer-line'), bank = $('bank');
+    q.innerHTML = ''; sub.textContent = ''; line.innerHTML = ''; bank.innerHTML = '';
+    $('sentence-area').classList.remove('locked');
+    exercise = { type, tiles: [], capacity: Infinity, answerBox: line };
+    line.hidden = false;
+
+    let values, pinyinOf = null;
+    if (type === 'build-zh') {
+        $('s-prompt').textContent = 'Write this in Chinese';
+        q.className = 's-question';
+        q.textContent = s.en;
+        const extra = distractors(s.words.length <= 4 ? 2 : 3, s.words, x => x.words);
+        // Pinyin for each tile; this sentence's own reading wins (later entries overwrite earlier ones).
+        pinyinOf = new Map(pool.flatMap(x => x === s ? [] : x.t).concat(s.t));
+        values = s.words.concat(extra);
+    } else if (type === 'build-en') {
+        $('s-prompt').textContent = 'Write this in English';
+        q.className = 's-question zh';
+        q.textContent = s.zh;
+        sub.textContent = s.py;
+        const extra = distractors(s.enWords.length <= 4 ? 2 : 3, s.enWords, x => x.enWords);
+        values = s.enWords.concat(extra);
+    } else {
+        $('s-prompt').textContent = 'Fill in the blank';
+        q.className = 's-question zh';
+        const bi = pickRandom(blankCandidates(s));
+        exercise.blankIndex = bi;
+        const answer = s.words[bi];
+        // Put the gap where that word sits in the original sentence (keeps the punctuation).
+        let pos = 0, start = 0;
+        s.words.forEach((w, i) => { const at = s.zh.indexOf(w, pos); if (i === bi) start = at; pos = at + w.length; });
+        const slot = document.createElement('span');
+        slot.className = 'blank-slot';
+        slot.setAttribute('aria-label', 'blank');
+        q.append(s.zh.slice(0, start), slot, s.zh.slice(start + answer.length));
+        sub.textContent = s.en;
+        line.hidden = true;
+        exercise.answerBox = slot;
+        exercise.capacity = 1;
+        // Wrong choices: words from this level's other sentences with the same length, so the gap gives nothing away.
+        values = [answer, ...distractors(3, s.words, x => x.words, answer.length)];
+    }
+
+    shuffle(values).forEach(v => {
+        const slot = document.createElement('span');
+        slot.className = 'slot';
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'tile';
+        if (type === 'build-en') tile.textContent = v;
+        else {
+            const zh = document.createElement('span'); zh.className = 't-zh'; zh.textContent = v;
+            tile.append(zh);
+            // Pinyin under the tile helps with building; for blanks it would give the answer away.
+            if (type === 'build-zh' && pinyinOf && pinyinOf.get(v)) {
+                const py = document.createElement('span'); py.className = 't-py'; py.textContent = pinyinOf.get(v);
+                tile.append(py);
+            }
+        }
+        const t = { el: tile, slot, value: v };
+        exercise.tiles.push(t);
+        slot.appendChild(tile);
+        bank.appendChild(slot);
+        enableTile(t);
+    });
+
+    $('next-btn').textContent = 'Check';
+    updateCheckButton();
+}
+
+const inAnswer = t => t.el.parentElement === exercise.answerBox;
+const answerTiles = () => [...exercise.answerBox.children].map(el => exercise.tiles.find(t => t.el === el)).filter(Boolean);
+function updateCheckButton() { if (!answered) $('next-btn').disabled = answerTiles().length === 0; }
+
+function toAnswer(t, beforeEl) {
+    if (exercise.capacity === 1) {                 // the blank holds one tile: swap out the old one
+        answerTiles().forEach(old => { if (old !== t) toBank(old); });
+    }
+    if (!inAnswer(t)) {
+        t.slot.style.width = t.el.offsetWidth + 'px';    // keep a grey space in the bank, like Duolingo
+        t.slot.classList.add('empty');
+    }
+    exercise.answerBox.insertBefore(t.el, beforeEl || null);
+    updateCheckButton();
+}
+function toBank(t) {
+    t.slot.appendChild(t.el);
+    t.slot.classList.remove('empty');
+    t.slot.style.width = '';
+    updateCheckButton();
+}
+
+/* Tap a tile to move it; or drag it to a spot in the answer (or back to the bank). */
+let drag = null;
+function enableTile(t) {
+    t.el.addEventListener('click', () => {
+        if (answered) return;
+        if (t.el.dataset.dragged) { delete t.el.dataset.dragged; return; }
+        if (inAnswer(t)) toBank(t); else toAnswer(t);
+    });
+    t.el.addEventListener('pointerdown', e => {
+        if (answered || e.button !== 0) return;
+        drag = { t, x: e.clientX, y: e.clientY, ghost: null, id: e.pointerId };
+    });
+}
+window.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.ghost) {
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;   // still a tap
+        const r = drag.t.el.getBoundingClientRect();
+        drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
+        drag.ghost = drag.t.el.cloneNode(true);
+        drag.ghost.classList.add('ghost');
+        drag.ghost.style.width = r.width + 'px';
+        document.body.appendChild(drag.ghost);
+        drag.t.el.classList.add('dragging');
+    }
+    drag.ghost.style.left = (e.clientX - drag.dx) + 'px';
+    drag.ghost.style.top = (e.clientY - drag.dy) + 'px';
+    exercise.answerBox.classList.toggle('over', dropTarget(e.clientX, e.clientY) === 'answer');
+});
+window.addEventListener('pointerup', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { t, ghost } = drag;
+    drag = null;
+    if (!ghost) return;                            // it was a tap: the click handler moves it
+    ghost.remove();
+    t.el.classList.remove('dragging');
+    t.el.dataset.dragged = '1';                    // swallow the click that follows the drag
+    setTimeout(() => delete t.el.dataset.dragged, 0);
+    exercise.answerBox.classList.remove('over');
+    const target = dropTarget(e.clientX, e.clientY);
+    if (target === 'answer') toAnswer(t, insertBefore(e.clientX, e.clientY, t));
+    else if (target === 'bank' || inAnswer(t)) toBank(t);
+});
+window.addEventListener('pointercancel', () => {
+    if (!drag) return;
+    if (drag.ghost) { drag.ghost.remove(); drag.t.el.classList.remove('dragging'); }
+    if (exercise) exercise.answerBox.classList.remove('over');
+    drag = null;
+});
+function dropTarget(x, y) {
+    const el = document.elementFromPoint(x, y);
+    if (!el) return null;
+    if (exercise.answerBox.contains(el) || (exercise.capacity === 1 ? el.closest('.s-question') : el.closest('#answer-line'))) return 'answer';
+    if (el.closest('#bank')) return 'bank';
+    return null;
+}
+function insertBefore(x, y, moving) {
+    if (exercise.capacity === 1) return null;
+    for (const el of exercise.answerBox.children) {
+        if (el === moving.el) continue;
+        const r = el.getBoundingClientRect();
+        if (y < r.top || (y <= r.bottom && x < r.left + r.width / 2)) return el;
+    }
+    return null;
+}
+
+function checkSentence() {
+    if (answered || !exercise) return;
+    const given = answerTiles();
+    if (!given.length) return;
+    const s = current;
+    let right;
+    if (exercise.type === 'build-zh') right = given.map(t => t.value).join('') === s.words.join('');
+    else if (exercise.type === 'build-en') right = given.map(t => t.value.toLowerCase()).join(' ') === s.enWords.map(w => w.toLowerCase()).join(' ');
+    else right = given[0].value === s.words[exercise.blankIndex];
+
+    $('sentence-area').classList.add('locked');
+    given.forEach(t => t.el.classList.add(right ? 'right' : 'wrong'));
+
+    const line1 = document.createElement('div');
+    line1.textContent = right ? '✓ Correct!' : '✗ Correct answer:';
+    const zh = document.createElement('div'); zh.className = 'fb-zh'; zh.textContent = s.zh;
+    const py = document.createElement('div'); py.className = 'fb-small'; py.textContent = s.py;
+    const en = document.createElement('div'); en.className = 'fb-small'; en.textContent = s.en;
+    // Show the full sentence either way. For English answers, lead with the English.
+    if (exercise.type === 'build-en') { en.className = ''; finishAnswer(right, [line1, en, zh, py]); }
+    else finishAnswer(right, [line1, zh, py, en]);
+}
+
+/* ---------------- end screens ---------------- */
+function showCompletion() {
+    $('final-score').textContent = `You completed all ${deck.length.toLocaleString()} sentences in ${levelName(level)} with ${lives} ${lives === 1 ? 'life' : 'lives'} left!`;
+    show('completion-screen');
+}
+$('infinity-btn').addEventListener('click', () => { infinity = true; show('quiz-screen'); loadQuestion(); });
+
+function showGameOver() {
+    $('gameover-score').textContent = `You scored ${score} in ${infinity ? 'Infinity Mode' : levelName(level)}.`;
+    show('gameover-screen');
+}
+$('restart-btn').addEventListener('click', beginQuiz);
+
+/* ---------------- pause toggle (remembered between visits) ---------------- */
+const PAUSE_KEY = 'hskQuiz.pause';
+const pauseToggle = $('pause-toggle');
+const pauseOn = () => pauseToggle.checked;
+try { pauseToggle.checked = localStorage.getItem(PAUSE_KEY) === '1'; } catch (e) {}
+pauseToggle.addEventListener('change', () => {
+    try { localStorage.setItem(PAUSE_KEY, pauseOn() ? '1' : '0'); } catch (e) {}
+    if (pauseOn()) clearTimeout(nextTimer);    // turned on while waiting to move on: stay on this question
+    pauseToggle.blur();                        // so Enter goes to the quiz, not the toggle
+});
+
+/* ---------------- keyboard: Enter checks / continues, Backspace removes the last tile, Esc goes back ---------------- */
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !isShown('level-screen') && !isShown('missing-screen')) { showLevels(); return; }
+    if (!isShown('quiz-screen')) return;
+    if (e.target.closest && e.target.closest('.tile') && (e.key === 'Enter' || e.key === ' ')) return;  // let the tile handle it
+    if (e.key === 'Enter') { e.preventDefault(); $('next-btn').click(); }
+    else if (e.key === 'Backspace' && !answered) {
+        const last = answerTiles().pop();
+        if (last) { e.preventDefault(); toBank(last); }
+    }
+});
+
+/* ---------------- start ---------------- */
+if (loadSentences()) { buildLevelGrid(); show('level-screen'); }
+else show('missing-screen');
+</script>
+</body>
+</html>
