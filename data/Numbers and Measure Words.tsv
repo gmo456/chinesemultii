@@ -1,0 +1,279 @@
+Numbers/Measure Words					Random Number Generator		
+							
+Symbol	Mandarin Pinyin	Description	English Word Type		1, 2, or 3 Digit		
+零	líng	zero	Numeral		六十五		
+一	yī	one	Numeral				
+二	èr	two	Numeral		Paste Number Here	Guess (Number or Written)	Answer
+三	sān	three	Numeral		五十五		
+四	sì	four	Numeral		八十七		
+五	wǔ	five	Numeral		三十六		
+六	liù	six	Numeral		八十八		
+七	qī	seven	Numeral		五十五		
+八	bā	eight	Numeral		十二		
+九	jiǔ	nine	Numeral		三十一		
+十	shí	ten	Numeral		二十二		
+十一	shí yī	eleven	Numeral		八十		
+十二	shí èr	twelve	Numeral		五十七		
+十三	shí sān	thirteen	Numeral		四十九		
+十四	shí sì	fourteen	Numeral				
+十五	shí wǔ	fifteen	Numeral				
+十六	shí liù	sixteen	Numeral				
+十七	shí qī	seventeen	Numeral				
+十八	shí bā	eighteen	Numeral				
+十九	shí jiǔ	nineteen	Numeral				
+二十	èr shí	twenty	Numeral				
+二十一	èr shí yī	twenty-one	Numeral				
+二十二	èr shí èr	twenty-two	Numeral				
+二十三	èr shí sān	twenty-three	Numeral				
+二十四	èr shí sì	twenty-four	Numeral				
+二十五	èr shí wǔ	twenty-five	Numeral				
+二十六	èr shí liù	twenty-six	Numeral				
+二十七	èr shí qī	twenty-seven	Numeral				
+二十八	èr shí bā	twenty-eight	Numeral				
+二十九	èr shí jiǔ	twenty-nine	Numeral				
+三十	sān shí	thirty	Numeral				
+三十一	sān shí yī	thirty-one	Numeral				
+三十二	sān shí èr	thirty-two	Numeral				
+三十三	sān shí sān	thirty-three	Numeral				
+三十四	sān shí sì	thirty-four	Numeral				
+三十五	sān shí wǔ	thirty-five	Numeral				
+三十六	sān shí liù	thirty-six	Numeral				
+三十七	sān shí qī	thirty-seven	Numeral				
+三十八	sān shí bā	thirty-eight	Numeral				
+三十九	sān shí jiǔ	thirty-nine	Numeral				
+四十	sì shí	forty	Numeral				
+四十一	sì shí yī	forty-one	Numeral				
+四十二	sì shí èr	forty-two	Numeral				
+四十三	sì shí sān	forty-three	Numeral				
+四十四	sì shí sì	forty-four	Numeral				
+四十五	sì shí wǔ	forty-five	Numeral				
+四十六	sì shí liù	forty-six	Numeral				
+四十七	sì shí qī	forty-seven	Numeral				
+四十八	sì shí bā	forty-eight	Numeral				
+四十九	sì shí jiǔ	forty-nine	Numeral				
+五十	wǔ shí	fifty	Numeral				
+五十一	wǔ shí yī	fifty-one	Numeral				
+五十二	wǔ shí èr	fifty-two	Numeral				
+五十三	wǔ shí sān	fifty-three	Numeral				
+五十四	wǔ shí sì	fifty-four	Numeral				
+五十五	wǔ shí wǔ	fifty-five	Numeral				
+五十六	wǔ shí liù	fifty-six	Numeral				
+五十七	wǔ shí qī	fifty-seven	Numeral				
+五十八	wǔ shí bā	fifty-eight	Numeral				
+五十九	wǔ shí jiǔ	fifty-nine	Numeral				
+六十	liù shí	sixty	Numeral				
+六十一	liù shí yī	sixty-one	Numeral				
+六十二	liù shí èr	sixty-two	Numeral				
+六十三	liù shí sān	sixty-three	Numeral				
+六十四	liù shí sì	sixty-four	Numeral				
+六十五	liù shí wǔ	sixty-five	Numeral				
+六十六	liù shí liù	sixty-six	Numeral				
+六十七	liù shí qī	sixty-seven	Numeral				
+六十八	liù shí bā	sixty-eight	Numeral				
+六十九	liù shí jiǔ	sixty-nine	Numeral				
+七十	qī shí	seventy	Numeral				
+七十一	qī shí yī	seventy-one	Numeral				
+七十二	qī shí èr	seventy-two	Numeral				
+七十三	qī shí sān	seventy-three	Numeral				
+七十四	qī shí sì	seventy-four	Numeral				
+七十五	qī shí wǔ	seventy-five	Numeral				
+七十六	qī shí liù	seventy-six	Numeral				
+七十七	qī shí qī	seventy-seven	Numeral				
+七十八	qī shí bā	seventy-eight	Numeral				
+七十九	qī shí jiǔ	seventy-nine	Numeral				
+八十	bā shí	eighty	Numeral				
+八十一	bā shí yī	eighty-one	Numeral				
+八十二	bā shí èr	eighty-two	Numeral				
+八十三	bā shí sān	eighty-three	Numeral				
+八十四	bā shí sì	eighty-four	Numeral				
+八十五	bā shí wǔ	eighty-five	Numeral				
+八十六	bā shí liù	eighty-six	Numeral				
+八十七	bā shí qī	eighty-seven	Numeral				
+八十八	bā shí bā	eighty-eight	Numeral				
+八十九	bā shí jiǔ	eighty-nine	Numeral				
+九十	jiǔ shí	ninety	Numeral				
+九十一	jiǔ shí yī	ninety-one	Numeral				
+九十二	jiǔ shí èr	ninety-two	Numeral				
+九十三	jiǔ shí sān	ninety-three	Numeral				
+九十四	jiǔ shí sì	ninety-four	Numeral				
+九十五	jiǔ shí wǔ	ninety-five	Numeral				
+九十六	jiǔ shí liù	ninety-six	Numeral				
+九十七	jiǔ shí qī	ninety-seven	Numeral				
+九十八	jiǔ shí bā	ninety-eight	Numeral				
+九十九	jiǔ shí jiǔ	ninety-nine	Numeral				
+一百	yī bǎi	one hundred	Numeral				
+二百	èr bǎi	two hundred	Numeral				
+三百	sān bǎi	three hundred	Numeral				
+四百	sì bǎi	four hundred	Numeral				
+五百	wǔ bǎi	five hundred	Numeral				
+六百	liù bǎi	six hundred	Numeral				
+七百	qī bǎi	seven hundred	Numeral				
+八百	bā bǎi	eight hundred	Numeral				
+九百	jiǔ bǎi	nine hundred	Numeral				
+一千	yī qiān	one thousand	Numeral				
+二千	èr qiān	two thousand	Numeral				
+三千	sān qiān	three thousand	Numeral				
+四千	sì qiān	four thousand	Numeral				
+五千	wǔ qiān	five thousand	Numeral				
+六千	liù qiān	six thousand	Numeral				
+七千	qī qiān	seven thousand	Numeral				
+八千	bā qiān	eight thousand	Numeral				
+九千	jiǔ qiān	nine thousand	Numeral				
+一万	yī wàn	ten thousand	Numeral				
+二万	èr wàn	twenty thousand	Numeral				
+三万	sān wàn	thirty thousand	Numeral				
+四万	sì wàn	forty thousand	Numeral				
+五万	wǔ wàn	fifty thousand	Numeral				
+六万	liù wàn	sixty thousand	Numeral				
+七万	qī wàn	seventy thousand	Numeral				
+八万	bā wàn	eighty thousand	Numeral				
+九万	jiǔ wàn	ninety thousand	Numeral				
+十万	shí wàn	one hundred thousand	Numeral				
+二十万	èr shí wàn	two hundred thousand	Numeral				
+三十万	sān shí wàn	three hundred thousand	Numeral				
+四十万	sì shí wàn	four hundred thousand	Numeral				
+五十万	wǔ shí wàn	five hundred thousand	Numeral				
+六十万	liù shí wàn	six hundred thousand	Numeral				
+七十万	qī shí wàn	seven hundred thousand	Numeral				
+八十万	bā shí wàn	eight hundred thousand	Numeral				
+九十万	jiǔ shí wàn	nine hundred thousand	Numeral				
+一百万	yī bǎi wàn	one million	Numeral				
+十亿	shí yì	one billion	Numeral				
+一万亿	yī wàn yì	one trillion	Numeral				
+把	bǎ	measure word for objects with handles; handfuls	Measure Word				
+班	bān	classes, groups, shifts	Measure Word				
+瓣	bàn	petals, cloves, segments	Measure Word				
+包	bāo	bags, packs, packets	Measure Word				
+杯	bēi	cups, glasses	Measure Word				
+本	běn	books, magazines, bound volumes	Measure Word				
+笔	bǐ	sums of money, transactions, business deals	Measure Word				
+遍	biàn	complete occurrences of an action from beginning to end	Measure Word				
+柄	bǐng	handled objects; umbrellas, knives	Measure Word				
+部	bù	films, books, machines, vehicles	Measure Word				
+册	cè	volumes, books	Measure Word				
+层	céng	layers, floors, levels	Measure Word				
+场	chǎng	events, performances, games, occurrences	Measure Word				
+串	chuàn	strings, bunches, skewers	Measure Word				
+床	chuáng	quilts, blankets, bedding	Measure Word				
+次	cì	times, occurrences	Measure Word				
+簇	cù	clusters, bunches	Measure Word				
+撮	cuō	pinches, small amounts	Measure Word				
+打	dá	dozen	Measure Word				
+袋	dài	bags, sacks	Measure Word				
+代	dài	generations	Measure Word				
+道	dào	dishes, questions, barriers, procedures	Measure Word				
+滴	dī	drops of liquid	Measure Word				
+点	diǎn	small amounts, points	Measure Word				
+碟	dié	small plates, dishes	Measure Word				
+顶	dǐng	hats, caps, tents	Measure Word				
+栋	dòng	buildings	Measure Word				
+堵	dǔ	walls	Measure Word				
+段	duàn	sections, periods, passages	Measure Word				
+堆	duī	piles, heaps	Measure Word				
+对	duì	pairs, couples	Measure Word				
+队	duì	teams, groups, lines	Measure Word				
+顿	dùn	meals, beatings, scoldings	Measure Word				
+朵	duǒ	flowers, clouds	Measure Word				
+发	fā	shots, rounds, bullets	Measure Word				
+番	fān	occurrences, efforts, experiences	Measure Word				
+方	fāng	square units, prescriptions, parties	Measure Word				
+份	fèn	portions, copies, jobs, documents	Measure Word				
+封	fēng	letters, sealed items	Measure Word				
+峰	fēng	peaks, waves	Measure Word				
+幅	fú	paintings, pictures, cloth	Measure Word				
+服	fù	doses of medicine	Measure Word				
+副	fù	sets, pairs; facial expressions	Measure Word				
+杆	gǎn	long, pole-like objects	Measure Word				
+个	gè	general-purpose measure word	Measure Word				
+根	gēn	long, thin objects	Measure Word				
+股	gǔ	streams, forces, smells, shares	Measure Word				
+挂	guà	strings or sets of hanging objects	Measure Word				
+管	guǎn	tubes, pipes	Measure Word				
+罐	guàn	cans, jars	Measure Word				
+行	háng	rows, lines of text	Measure Word				
+盒	hé	boxes, cases	Measure Word				
+户	hù	households, families	Measure Word				
+壶	hú	pots, kettles	Measure Word				
+伙	huǒ	groups of people	Measure Word				
+级	jí	levels, grades, ranks	Measure Word				
+剂	jì	doses of medicine	Measure Word				
+家	jiā	businesses, institutions, families	Measure Word				
+架	jià	machines, aircraft, large equipment	Measure Word				
+间	jiān	rooms, shops, buildings	Measure Word				
+件	jiàn	items, clothes, matters, events	Measure Word				
+届	jiè	sessions, terms, editions	Measure Word				
+节	jié	sections, lessons, periods, train cars	Measure Word				
+截	jié	sections, pieces	Measure Word				
+斤	jīn	jin; unit of weight (500 g in mainland China)	Measure Word				
+局	jú	games, rounds, situations	Measure Word				
+句	jù	sentences, phrases	Measure Word				
+卷	juǎn	rolls, coils	Measure Word				
+卷	juàn	volumes, examination papers	Measure Word				
+棵	kē	trees, plants	Measure Word				
+颗	kē	small round objects, grains, teeth, stars	Measure Word				
+克	kè	grams	Measure Word				
+课	kè	lessons	Measure Word				
+口	kǒu	people in a family, bites, wells	Measure Word				
+块	kuài	pieces, chunks; colloquially units of money	Measure Word				
+款	kuǎn	types, models, sums of money	Measure Word				
+捆	kǔn	bundles	Measure Word				
+篮	lán	baskets	Measure Word				
+类	lèi	types, categories	Measure Word				
+粒	lì	grains, pills, small particles	Measure Word				
+辆	liàng	wheeled vehicles	Measure Word				
+列	liè	rows, columns, trains	Measure Word				
+轮	lún	rounds, cycles	Measure Word				
+枚	méi	small flat or compact objects; coins, medals, stamps	Measure Word				
+门	mén	courses, subjects, branches of knowledge	Measure Word				
+米	mǐ	meters	Measure Word				
+面	miàn	mirrors, flags, drums	Measure Word				
+名	míng	people, usually in formal contexts	Measure Word				
+排	pái	rows, lines	Measure Word				
+盘	pán	plates, dishes, games	Measure Word				
+批	pī	batches, groups, lots	Measure Word				
+篇	piān	articles, essays, written works	Measure Word				
+片	piàn	slices, pieces, areas	Measure Word				
+瓶	píng	bottles	Measure Word				
+期	qī	issues, installments, periods	Measure Word				
+起	qǐ	cases, incidents, events	Measure Word				
+千克	qiānkè	kilograms	Measure Word				
+群	qún	groups, crowds, flocks, herds	Measure Word				
+扇	shàn	doors, windows	Measure Word				
+身	shēn	sets of clothing	Measure Word				
+声	shēng	sounds, cries, utterances	Measure Word				
+首	shǒu	songs, poems	Measure Word				
+束	shù	bundles, bunches, bouquets	Measure Word				
+双	shuāng	pairs	Measure Word				
+丝	sī	traces, tiny amounts	Measure Word				
+所	suǒ	schools, hospitals, institutions, houses	Measure Word				
+台	tái	machines, computers, televisions, performances	Measure Word				
+套	tào	sets, suites, apartments	Measure Word				
+趟	tàng	trips, journeys	Measure Word				
+堂	táng	classes, sessions	Measure Word				
+条	tiáo	long, narrow objects; fish, roads, rivers	Measure Word				
+头	tóu	livestock, large animals	Measure Word				
+团	tuán	balls, lumps, groups	Measure Word				
+碗	wǎn	bowls	Measure Word				
+位	wèi	people, polite/respectful	Measure Word				
+味	wèi	ingredients in traditional medicine; flavors	Measure Word				
+窝	wō	nests, litters, groups of young animals	Measure Word				
+项	xiàng	items, projects, activities	Measure Word				
+些	xiē	some; an indefinite quantity	Measure Word				
+行	xíng	lines, rows	Measure Word				
+眼	yǎn	wells, springs	Measure Word				
+页	yè	pages	Measure Word				
+盏	zhǎn	lamps, small cups	Measure Word				
+章	zhāng	chapters, sections	Measure Word				
+张	zhāng	flat objects; paper, tables, beds, tickets	Measure Word				
+阵	zhèn	short periods or bursts; wind, rain, sounds	Measure Word				
+支	zhī	long, slender objects; pens, pencils, teams	Measure Word				
+只	zhī	animals, birds, one of a pair, certain objects	Measure Word				
+枝	zhī	branches, flowers with stems	Measure Word				
+种	zhǒng	kinds, types, species	Measure Word				
+株	zhū	plants, trees	Measure Word				
+桩	zhuāng	cases, incidents, deals	Measure Word				
+幢	zhuàng	buildings	Measure Word				
+桌	zhuō	tables of people/food	Measure Word				
+组	zǔ	groups, sets	Measure Word				
+座	zuò	large stationary things; mountains, buildings, bridges	Measure Word				
+尊	zūn	statues, cannons, large revered objects	Measure Word				

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK 1 Vocabulary Quiz</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-light: #7f8c8d;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            min-height: 80vh;
+            justify-content: space-between;
+        }
+
+        /* Upload Screen */
+        #upload-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        #upload-screen h1 { margin: 0; color: var(--primary); }
+
+        .file-label {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .file-label:hover { background-color: #357abd; }
+        #file-input { display: none; }
+
+        /* Quiz Screen */
+        #quiz-screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        #lives {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .infinity-text {
+            color: var(--primary) !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.5px;
+        }
+
+        .question-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .english-word {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .word-type {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .options-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f0f6ff;
+            transform: translateY(-2px);
+        }
+
+        .option-btn:disabled { cursor: not-allowed; }
+
+        .hanzi {
+            font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif;
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .pinyin {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .correct {
+            background-color: #d4edda !important;
+            border-color: var(--success) !important;
+            color: #155724;
+        }
+
+        .incorrect {
+            background-color: #f8d7da !important;
+            border-color: var(--danger) !important;
+            color: #721c24;
+        }
+
+        .skip-btn {
+            margin-top: 30px;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+        .skip-btn:hover {
+            background: #f0f6ff;
+        }
+
+        /* Completion & Game Over Screens */
+        #completion-screen, #gameover-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        #gameover-screen h1 { color: var(--danger); }
+        #completion-screen h1 { color: var(--success); }
+
+        .subtext {
+            color: var(--text-light);
+            font-style: italic;
+            margin: 0;
+        }
+
+        .restart-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        #gameover-screen .restart-btn { background: var(--danger); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Upload Screen -->
+    <div id="upload-screen">
+        <h1>HSK 1 Quiz</h1>
+        <p>Please upload your <strong>HSK 1 Words.tsv</strong> file to begin.</p>
+        <label for="file-input" class="file-label">Choose TSV File</label>
+        <input type="file" id="file-input" accept=".tsv,.txt">
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen">
+        <div class="header">
+            <span id="progress">Word 1 of 150</span>
+            <span id="lives">❤️ ❤️ ❤️</span>
+            <span id="score">Score: 0</span>
+        </div>
+        
+        <div class="question-area">
+            <div class="english-word" id="english-word">Loading...</div>
+            <div class="word-type" id="word-type"></div>
+        </div>
+
+        <div class="options-area" id="options-area"></div>
+    </div>
+
+    <!-- Completion Screen -->
+    <div id="completion-screen">
+        <h1>🎉 Congratulations! 🎉</h1>
+        <p id="final-score">You completed all the words!</p>
+        <p id="completion-subtext" class="subtext">Entering Infinity Mode in 3 seconds...</p>
+        <button class="skip-btn" id="skip-infinity-btn">Start Infinity Mode Now</button>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen">
+        <h1>Game Over!</h1>
+        <p>You ran out of lives.</p>
+        <p id="gameover-score">You scored 0</p>
+        <button class="restart-btn" id="gameover-restart-btn">Try Again</button>
+    </div>
+</div>
+
+<script>
+    let wordsDB = [];
+    let deck = [];
+    let currentIndex = 0;
+    let score = 0;
+    let currentWord = null;
+    
+    let lives = 3;
+    const MAX_LIVES = 3;
+    let isInfinityMode = false;
+    let infinityTimeout;
+
+    const fileInput = document.getElementById('file-input');
+    const uploadScreen = document.getElementById('upload-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const completionScreen = document.getElementById('completion-screen');
+    const gameoverScreen = document.getElementById('gameover-screen');
+    
+    const englishWordEl = document.getElementById('english-word');
+    const wordTypeEl = document.getElementById('word-type');
+    const optionsArea = document.getElementById('options-area');
+    const progressEl = document.getElementById('progress');
+    const scoreEl = document.getElementById('score');
+    const livesEl = document.getElementById('lives');
+    const finalScoreEl = document.getElementById('final-score');
+    const completionSubtext = document.getElementById('completion-subtext');
+    const skipInfinityBtn = document.getElementById('skip-infinity-btn');
+    const gameoverScoreEl = document.getElementById('gameover-score');
+    const gameoverRestartBtn = document.getElementById('gameover-restart-btn');
+
+    // Handle File Upload
+    fileInput.addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            parseTSV(e.target.result);
+            startQuiz();
+        };
+        reader.readAsText(file);
+    });
+
+    // Parse TSV Data
+    function parseTSV(text) {
+        text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        const lines = text.split('\n');
+        wordsDB = [];
+        
+        for (let i = 2; i < lines.length; i++) {
+            const cols = lines[i].split('\t');
+            if (cols.length >= 3 && cols[0].trim() !== '') {
+                wordsDB.push({
+                    hanzi: cols[0].trim(),
+                    pinyin: cols[1].trim(),
+                    english: cols[2].trim(),
+                    type: cols.length >= 4 ? cols[3].trim() : ''
+                });
+            }
+        }
+        
+        if (wordsDB.length < 4) {
+            alert("Error: Could not find enough valid words in the TSV file. Please check the format.");
+            location.reload();
+        }
+    }
+
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function updateLivesUI() {
+        let hearts = '';
+        for (let i = 0; i < MAX_LIVES; i++) {
+            hearts += i < lives ? '❤️ ' : '🖤 ';
+        }
+        livesEl.textContent = hearts.trim();
+    }
+
+    // Start / Restart Quiz
+    function startQuiz() {
+        clearTimeout(infinityTimeout);
+        isInfinityMode = false;
+        
+        uploadScreen.style.display = 'none';
+        completionScreen.style.display = 'none';
+        gameoverScreen.style.display = 'none';
+        quizScreen.style.display = 'flex';
+        
+        lives = MAX_LIVES;
+        updateLivesUI();
+        score = 0;
+        scoreEl.textContent = `Score: ${score}`;
+        
+        deck = shuffle([...wordsDB]);
+        currentIndex = 0;
+        
+        progressEl.classList.remove('infinity-text');
+        
+        loadQuestion();
+    }
+
+    // Start Infinity Mode
+    function startInfinityMode() {
+        clearTimeout(infinityTimeout);
+        isInfinityMode = true;
+        
+        completionScreen.style.display = 'none';
+        quizScreen.style.display = 'flex';
+        
+        progressEl.classList.add('infinity-text');
+        
+        loadQuestion();
+    }
+
+    // Load Question
+    function loadQuestion() {
+        if (!isInfinityMode && currentIndex >= deck.length) {
+            showCompletion();
+            return;
+        }
+
+        if (isInfinityMode) {
+            currentWord = wordsDB[Math.floor(Math.random() * wordsDB.length)];
+            progressEl.textContent = '∞ Infinity Mode';
+        } else {
+            currentWord = deck[currentIndex];
+            progressEl.textContent = `Word ${currentIndex + 1} of ${deck.length}`;
+        }
+
+        englishWordEl.textContent = currentWord.english;
+        wordTypeEl.textContent = currentWord.type ? `(${currentWord.type})` : '';
+        
+        let distractors = wordsDB.filter(w => w.hanzi !== currentWord.hanzi);
+        distractors = shuffle(distractors).slice(0, 3);
+        
+        let options = [currentWord, ...distractors];
+        options = shuffle(options);
+
+        optionsArea.innerHTML = '';
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `
+                <div class="hanzi">${opt.hanzi}</div>
+                <div class="pinyin">${opt.pinyin}</div>
+            `;
+            btn.addEventListener('click', () => handleAnswer(btn, opt));
+            optionsArea.appendChild(btn);
+        });
+    }
+
+    // Handle Answer Click
+    function handleAnswer(btn, selectedWord) {
+        const allBtns = optionsArea.querySelectorAll('.option-btn');
+        allBtns.forEach(b => b.disabled = true);
+
+        let delay = 500; // 0.5 seconds for correct
+
+        if (selectedWord.hanzi === currentWord.hanzi) {
+            btn.classList.add('correct');
+            score++;
+            scoreEl.textContent = `Score: ${score}`;
+        } else {
+            btn.classList.add('incorrect');
+            allBtns.forEach(b => {
+                const hanziText = b.querySelector('.hanzi').textContent;
+                if (hanziText === currentWord.hanzi) {
+                    b.classList.add('correct');
+                }
+            });
+            
+            lives--;
+            updateLivesUI();
+            delay = 1200; // 1.2 seconds for incorrect to see the right answer
+
+            if (lives <= 0) {
+                setTimeout(() => {
+                    showGameOver();
+                }, delay);
+                return;
+            }
+        }
+        
+        // Auto-advance to next question
+        setTimeout(() => {
+            currentIndex++;
+            loadQuestion();
+        }, delay);
+    }
+
+    // Completion
+    function showCompletion() {
+        quizScreen.style.display = 'none';
+        completionScreen.style.display = 'flex';
+        finalScoreEl.textContent = `You completed all ${deck.length} words with ${lives} lives left!`;
+        completionSubtext.textContent = "Entering Infinity Mode in 3 seconds...";
+        
+        infinityTimeout = setTimeout(startInfinityMode, 3000);
+    }
+
+    // Skip to Infinity Mode Button
+    skipInfinityBtn.addEventListener('click', startInfinityMode);
+
+    // Game Over
+    function showGameOver() {
+        quizScreen.style.display = 'none';
+        completionScreen.style.display = 'none';
+        gameoverScreen.style.display = 'flex';
+        
+        let modeText = isInfinityMode ? "Infinity Mode" : "Normal Mode";
+        gameoverScoreEl.textContent = `You scored ${score} in ${modeText} before running out of lives.`;
+    }
+
+    // Event Listeners for Restart Buttons
+    gameoverRestartBtn.addEventListener('click', startQuiz);
+</script>
+
+</body>
+</html>
