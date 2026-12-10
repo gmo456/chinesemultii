@@ -11,6 +11,7 @@ Writes data/hsk1_topics.tsv and data/hsk1_topics.js (used by webfile/HSK_topicso
 """
 import csv
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -73,6 +74,11 @@ WORDS = {
 }
 
 
+def page_word(word):
+    """The word as the quiz pages show it: "本1" -> "本" (the number only tells dictionary senses apart)."""
+    return re.sub(r"\d+$", "", word)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     with SRC.open(encoding="utf-8") as f:
@@ -103,8 +109,10 @@ def main():
     # Same data for the quiz page, which loads it with a <script> tag (works from file://).
     data = {
         "groups": [{"id": gid, "en": en, "zh": zh} for gid, (en, zh, _) in GROUPS.items()],
-        "words": {r["word"]: word_group[r["word"]] for r in rows},
+        "words": {page_word(r["word"]): word_group[r["word"]] for r in rows},
     }
+    if len(data["words"]) != len(rows):
+        sys.exit("two HSK 1 words look the same once their sense number is dropped")
     OUT_JS.write_text(
         "// Made by scripts/tag_hsk1_topics.py from the HSK 1 topic groups. Do not edit by hand.\n"
         "window.HSK1_TOPICS = " + json.dumps(data, ensure_ascii=False) + ";\n",

@@ -335,16 +335,56 @@ const POS = { '名':'noun','动':'verb','形':'adjective','副':'adverb','量':'
               '拟声':'onomatopoeia','前缀':'prefix','后缀':'suffix' };
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
 
+
+// Dictionary senses that only point at another word, or are names, teach nothing.
+const SKIP_SENSE = /^(CL:|see also|see |variant of|erhua (variant|form) of|also pr\.|also written|abbr\. for|old variant|surname |used in |\(?abbr\.)|\(surname\)/i;
+const PLACE_NAME = /\b(Province|County|City|District|Dynasty)\b/;   // capitalised: a proper name
+const skipSense = s => SKIP_SENSE.test(s) || PLACE_NAME.test(s);
+
+// Take Chinese out of a meaning: it would give the answer away (您 = "you (…as opposed to informal 你)").
+function stripChinese(s) {
+    if (!CJK.test(s)) return s;
+    // Notes that only make sense with the Chinese ("(CL:棵)", "(abbr. for 超級市場", "(Note: … 妳 …)") go entirely.
+    s = s.replace(/\((CL:|abbr\.|variant|see|also|Note:?)[^()]*(\)|$)/gi, '');
+    // Otherwise remove the characters, with the quotes or commas around them.
+    s = s.replace(/["“”'‘’]?\s*[㐀-鿿豈-﫿　-〿！-｠]+(\s*[,，、]\s*[㐀-鿿豈-﫿]+)*\s*["“”'‘’]?/g, ' ');
+    s = s.replace(/\s+([,;:)])/g, '$1').replace(/\(\s+/g, '(').replace(/\s+/g, ' ').trim();
+    // Words left dangling where the Chinese was: "as in", "used in", "opposite: new", a trailing comma.
+    s = s.replace(/,?\s*\b(as in|e\.g\.|such as|used in|also written|written|opposite:?\s*\w*)\s*(\)|$)/i, '$2');
+    s = s.replace(/\(\s*\)/g, '').replace(/[,:;]\s*$/, '').replace(/\s+/g, ' ').trim();
+    if ((s.match(/"/g) || []).length % 2) s = s.replace(/"/g, '');   // a quote whose partner was Chinese
+    return s;
+}
+
+// CC-CEDICT style: senses separated by "/" or ";", with [pinyin] and "CL:" notes we don't need.
 function cleanDefinition(raw) {
-    // CC-CEDICT style: senses separated by "/" or ";", with [pinyin] and "CL:" notes we don't need.
-    const senses = String(raw).split(/[\/;]/)
-        .map(s => s.replace(/\[[^\]]*\]/g, '').replace(/\|\S*/g, '').replace(/\s+/g, ' ').trim())
-        .filter(s => s && !/^(CL:|see also|variant of|also pr\.|abbr\. for|old variant)/i.test(s));
+    const senses = [];
+    for (let s of String(raw).split(/[\/;]/)) {
+        s = s.replace(/\[[^\]]*\]/g, '').replace(/\|\S*/g, '').replace(/\(CL:[^)]*\)?/g, '').replace(/\s+/g, ' ').trim();
+        if (!s || skipSense(s)) continue;
+        s = stripChinese(s);
+        if (s.length > 1 && !skipSense(s) && !senses.includes(s)) senses.push(s);
+    }
     let text = senses.slice(0, 2).join('; ');
     if (text.length > 70) text = senses[0] || text;
     if (text.length > 70) text = text.slice(0, 67).replace(/\s+\S*$/, '') + '…';
     return text;
 }
+
+// Words whose dictionary entry only points at another word ("erhua variant of 好玩", "see 血").
+const MEANING_FALLBACK = {
+    '好玩儿': 'fun; amusing', '面条儿': 'noodles', '一点儿': 'a bit; a little',
+    '男孩儿': 'boy', '女孩儿': 'girl', '小孩儿': 'child', '聊天儿': 'to chat', '一块儿': 'together; at the same place',
+    '差点儿': 'almost; nearly', '干活儿': 'to work; to do manual labour', '体检': 'physical examination; check-up', '血': 'blood',
+    '纪录': 'record', '大伙儿': 'everybody; all of us', '下功夫': 'to put in time and effort', '小偷儿': 'thief',
+    '纯朴': 'simple and honest; unspoiled', '打盹儿': 'to doze off; to take a nap', '得意扬扬': 'very pleased with oneself; smug',
+    '老伴儿': '(of an old couple) husband or wife', '离谱儿': 'outrageous; unreasonable', '没准儿': 'maybe; not sure',
+    '磨炼': 'to temper oneself through hardship', '纳闷儿': 'puzzled; bewildered', '人缘儿': 'popularity; relations with others',
+    '泰斗': 'leading authority; master', '玩意儿': 'thing; gadget', '无可厚非': 'beyond reproach; understandable',
+    '效仿': 'to imitate; to follow the example of', '心急如焚': 'burning with impatience; extremely anxious', '星系': 'galaxy',
+    '揠苗助长': 'to spoil things by being too eager', '抑扬顿挫': 'rising and falling cadence', '做证': 'to testify; to bear witness',
+    '做主': 'to decide; to take charge',
+};
 
 function parseTSV(text) {
     const lines = text.split(/\r?\n/).filter(l => l.trim());
@@ -360,13 +400,14 @@ function parseTSV(text) {
     for (const line of lines.slice(1)) {
         const c = line.split('\t');
         const m = (c[iLevel] || '').match(/(\d+)(?:\s*-\s*(\d+))?/);   // "7-9" is one level
-        const hanzi = (c[iWord] || '').trim();
-        const english = cleanDefinition(c[iDef] || '');
+        const rawWord = (c[iWord] || '').trim();
+        const hanzi = rawWord.replace(/\d+$/, '');   // "本1": the number only tells dictionary senses apart
+        const english = cleanDefinition(c[iDef] || '') || MEANING_FALLBACK[hanzi] || '';
         if (!m || !hanzi || !CJK.test(hanzi) || !english) continue;
         const lv = parseInt(m[1], 10);
         const pinyin = (c[iPinyin] || '').trim();
-        if (seen.has(hanzi + pinyin)) continue;
-        seen.add(hanzi + pinyin);
+        if (seen.has(rawWord + pinyin)) continue;
+        seen.add(rawWord + pinyin);
         labels[lv] = labels[lv] || (m[2] ? `${m[1]}–${m[2]}` : m[1]);
         const posRaw = iPos >= 0 ? (c[iPos] || '').trim() : '';
         const type = posRaw.split('、').filter(Boolean).map(p => POS[p] || p).join(' / ');
