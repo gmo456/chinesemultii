@@ -157,6 +157,8 @@
 
 <!-- HSK 1 topic groups, made by scripts/tag_hsk1_topics.py -->
 <script src="../data/hsk1_topics.js"></script>
+<!-- Hand-checked meanings that replace dictionary ones -->
+<script src="../data/hsk_meaning_fixes.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -236,10 +238,12 @@ function parseTSV(text) {
         const m = (c[iLevel] || '').match(/(\d+)(?:\s*-\s*(\d+))?/);
         const rawWord = (c[iWord] || '').trim(), pinyin = (c[iPinyin] || '').trim();
         const hanzi = rawWord.replace(/\d+$/, '');   // "本1": the number only tells dictionary senses apart
-        const english = cleanDefinition(c[iDef] || '') || MEANING_FALLBACK[hanzi] || '';
+        const lv = m ? parseInt(m[1], 10) : 0;
+        // Hand-checked meaning first (data/hsk_meaning_fixes.js), then the cleaned dictionary meaning.
+        const fixed = ((window.HSK_MEANING_FIXES || {})[lv] || {})[hanzi];
+        const english = fixed || cleanDefinition(c[iDef] || '') || MEANING_FALLBACK[hanzi] || '';
         if (!m || !hanzi || !CJK.test(hanzi) || !english || seen.has(rawWord + pinyin)) continue;
         seen.add(rawWord + pinyin);
-        const lv = parseInt(m[1], 10);
         labels[lv] = labels[lv] || (m[2] ? `${m[1]}–${m[2]}` : m[1]);
         (db[lv] = db[lv] || []).push({ hanzi, pinyin, english });
     }

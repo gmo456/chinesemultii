@@ -302,6 +302,8 @@
 
 <!-- Example sentences, made by scripts/fetch_sentences.py. A script tag still loads when the page is opened as a file. -->
 <script src="../data/hsk_sentences.js"></script>
+<!-- Hand-checked meanings that replace dictionary ones -->
+<script src="../data/hsk_meaning_fixes.js"></script>
 <!-- HSK 1 topic groups, made by scripts/tag_hsk1_topics.py -->
 <script src="../data/hsk1_topics.js"></script>
 <script>
@@ -402,9 +404,11 @@ function parseTSV(text) {
         const m = (c[iLevel] || '').match(/(\d+)(?:\s*-\s*(\d+))?/);   // "7-9" is one level
         const rawWord = (c[iWord] || '').trim();
         const hanzi = rawWord.replace(/\d+$/, '');   // "本1": the number only tells dictionary senses apart
-        const english = cleanDefinition(c[iDef] || '') || MEANING_FALLBACK[hanzi] || '';
+        const lv = m ? parseInt(m[1], 10) : 0;
+        // Hand-checked meaning first (data/hsk_meaning_fixes.js), then the cleaned dictionary meaning.
+        const fixed = ((window.HSK_MEANING_FIXES || {})[lv] || {})[hanzi];
+        const english = fixed || cleanDefinition(c[iDef] || '') || MEANING_FALLBACK[hanzi] || '';
         if (!m || !hanzi || !CJK.test(hanzi) || !english) continue;
-        const lv = parseInt(m[1], 10);
         const pinyin = (c[iPinyin] || '').trim();
         if (seen.has(rawWord + pinyin)) continue;
         seen.add(rawWord + pinyin);
