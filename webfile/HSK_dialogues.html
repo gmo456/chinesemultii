@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK Dialogues</title>
+    <style>
+        :root { --primary: #4a90e2; --success: #2ecc71; --bg: #f4f7f6; --card-bg: #ffffff; --text-main: #2c3e50; --text-light: #7f8c8d; --line: #e9ecef; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text-main); margin: 0; padding: 20px; box-sizing: border-box; display: flex; justify-content: center; }
+        button { font-family: inherit; color: inherit; }
+        [hidden] { display: none !important; }
+        .container { background: var(--card-bg); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 640px; padding: 32px; box-sizing: border-box; min-height: 80vh; }
+        h1 { color: var(--primary); margin: 0 0 6px; text-align: center; }
+        .muted { color: var(--text-light); }
+        .center { text-align: center; }
+        .back-btn { background: none; border: none; color: var(--primary); font-size: 0.95rem; font-weight: 600; cursor: pointer; padding: 0; margin-bottom: 12px; }
+        .hanzi { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 18px 0 8px; }
+        .chip { border: 2px solid var(--line); background: #f8f9fa; border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+        .chip.on { border-color: var(--primary); background: var(--primary); color: white; }
+        .chip .n { font-weight: 400; opacity: 0.75; margin-left: 4px; }
+
+        .list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+        .card { text-align: left; background: #f8f9fa; border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: all 0.2s ease; }
+        .card:hover { border-color: var(--primary); background: #f0f6ff; }
+        .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+        .card-title { font-weight: 700; font-size: 1.05rem; }
+        .badge { flex: none; font-size: 0.75rem; font-weight: 700; border-radius: 6px; padding: 2px 7px; background: #e8f1fc; color: var(--primary); }
+        .badge.text { background: #eef7ee; color: #2e8b57; }
+        .card-sub { font-size: 0.85rem; color: var(--text-light); margin-top: 3px; }
+        .card-preview { margin-top: 8px; font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .reader-head { text-align: center; margin-bottom: 14px; }
+        .reader-head h1 { font-size: 1.5rem; line-height: 1.35; }
+        .reader-head .card-sub { font-size: 0.9rem; }
+        .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 6px; }
+        .controls .chip { font-size: 0.85rem; padding: 5px 12px; }
+        .hint { font-size: 0.82rem; text-align: center; margin: 4px 0 14px; }
+
+        .talk { display: flex; flex-direction: column; gap: 10px; }
+        .line { max-width: 86%; align-self: flex-start; background: #f1f4f8; border-radius: 14px 14px 14px 4px; padding: 10px 14px; cursor: pointer; }
+        .line.right { align-self: flex-end; background: #e8f1fc; border-radius: 14px 14px 4px 14px; }
+        .line.note { align-self: center; background: none; font-style: italic; color: var(--text-light); max-width: 100%; text-align: center; padding: 2px 8px; }
+        .talk.text .line { max-width: 100%; align-self: stretch; border-radius: 10px; }
+        .sp { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 2px; }
+        .zh { font-size: 1.3rem; line-height: 1.5; }
+        .py { color: var(--text-light); font-size: 0.95rem; margin-top: 2px; }
+        .en { font-size: 0.95rem; margin-top: 4px; }
+        .line.hide-py .py, .line.hide-en:not(.en-note) .en { display: none; }
+        .line.masked .zh { filter: blur(7px); user-select: none; }
+        .line.masked { outline: 2px dashed #c9d6e6; }
+
+        .above { margin-top: 18px; font-size: 0.9rem; }
+        .above .hanzi { font-size: 1.05rem; }
+        .credit { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--text-light); text-align: center; line-height: 1.5; }
+        .credit a { color: var(--text-light); }
+        .error { color: #e74c3c; text-align: center; margin-top: 30px; }
+
+        @media (max-width: 520px) {
+            body { padding: 10px; }
+            .container { padding: 20px 14px; }
+            .zh { font-size: 1.2rem; }
+            .line { max-width: 92%; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- List of dialogues -->
+    <div id="list-screen">
+        <h1>Dialogues</h1>
+        <p class="muted center">Short dialogues and texts, sorted by HSK level from their words.</p>
+        <div class="chips" id="level-chips"></div>
+        <div class="chips" id="kind-chips" style="margin-top:0"></div>
+        <div class="list" id="list"></div>
+        <p class="error" id="load-error" hidden>data/hsk_dialogues.js was not found. Run "python scripts/fetch_dialogues.py" to make it.</p>
+    </div>
+
+    <!-- One dialogue -->
+    <div id="reader-screen" hidden>
+        <button class="back-btn" id="back">← All dialogues</button>
+        <div class="reader-head">
+            <h1 class="hanzi" id="r-title"></h1>
+            <div class="card-sub" id="r-sub"></div>
+        </div>
+        <div class="controls" id="toggles"></div>
+        <div class="controls" id="roles"></div>
+        <p class="hint muted" id="r-hint"></p>
+        <div class="talk" id="talk"></div>
+        <p class="above" id="r-above" hidden></p>
+        <p class="credit" id="r-credit"></p>
+    </div>
+</div>
+
+<!-- Made by scripts/fetch_dialogues.py. A script tag still loads when the page is opened as a file. -->
+<script src="../data/hsk_dialogues.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const DATA = window.HSK_DIALOGUES || null;
+const SETTINGS_KEY = 'hskDialogues.settings';
+let settings = { level: 'all', kind: 'all', py: true, en: false };
+try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} };
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+function chip(label, on, onClick, count) {
+    const b = el('button', 'chip' + (on ? ' on' : ''), label);
+    if (count != null) b.append(el('span', 'n', count));
+    b.addEventListener('click', onClick);
+    return b;
+}
+
+/* ---------------- list ---------------- */
+function renderList() {
+    const all = DATA.dialogues;
+    const levels = [...new Set(all.map(d => d.level))].sort((a, b) => a - b);
+    if (settings.level !== 'all' && !levels.includes(settings.level)) settings.level = 'all';
+    const lc = $('level-chips'); lc.innerHTML = '';
+    lc.append(chip('All levels', settings.level === 'all', () => { settings.level = 'all'; save(); renderList(); }, all.length));
+    for (const lv of levels)
+        lc.append(chip('HSK ' + lv, settings.level === lv, () => { settings.level = lv; save(); renderList(); }, all.filter(d => d.level === lv).length));
+    const kc = $('kind-chips'); kc.innerHTML = '';
+    for (const [k, label] of [['all', 'Both'], ['dialogue', 'Dialogues'], ['text', 'Texts']])
+        kc.append(chip(label, settings.kind === k, () => { settings.kind = k; save(); renderList(); }));
+
+    const list = $('list'); list.innerHTML = '';
+    const shown = all.filter(d => (settings.level === 'all' || d.level === settings.level) && (settings.kind === 'all' || d.kind === settings.kind))
+                     .sort((a, b) => a.level - b.level || (a.src || '').localeCompare(b.src || '') || a.lesson - b.lesson);
+    for (const d of shown) {
+        const card = el('button', 'card');
+        const top = el('div', 'card-top');
+        top.append(el('span', 'card-title hanzi', titleOf(d)), el('span', 'badge' + (d.kind === 'text' ? ' text' : ''), 'HSK ' + d.level + ' · ' + (d.kind === 'text' ? 'Text' : 'Dialogue')));
+        card.append(top, el('div', 'card-sub', `${(sourceOf(d).short || '')} · Lesson ${d.lesson} · ${d.lines.length} lines` + (hasEnglish(d) ? '' : ' · no English')));
+        card.append(el('div', 'card-preview hanzi', d.lines.map(l => l.zh).join(' ')));
+        card.addEventListener('click', () => openDialogue(d));
+        list.append(card);
+    }
+    if (!shown.length) list.append(el('p', 'muted center', 'Nothing here yet.'));
+}
+// "Lesson 8：她是谁？ Who is she?" -> "她是谁？ Who is she?"
+const titleOf = d => d.title.replace(/^(Lesson\s*\d+|\d+)\s*[:：.]\s*/i, '') + (d.name && /\d/.test(d.name) && d.name !== 'Dialogue 10' ? ' · ' + d.name : '');
+const hasEnglish = d => d.lines.some(l => l.en);
+const sourceOf = d => (DATA.sources || []).find(s => s.id === (d.src || d.id.split('-')[0])) || {};
+const hasPinyin = d => d.lines.some(l => l.py);
+
+/* ---------------- reader ---------------- */
+let current = null, role = '';
+function openDialogue(d) {
+    current = d; role = '';
+    $('r-title').textContent = titleOf(d);
+    $('r-sub').textContent = `HSK ${d.level} · ${d.kind === 'text' ? 'Text' : 'Dialogue'} · ${sourceOf(d).short || ''} lesson ${d.lesson}`;
+    const above = $('r-above');
+    above.hidden = !d.above.length;
+    above.innerHTML = '';
+    above.append('Words above HSK ' + d.level + ': ', el('span', 'hanzi', d.above.join('、')));
+    const src = sourceOf(d);
+    const credit = $('r-credit'); credit.innerHTML = '';
+    const a1 = el('a', '', src.name || 'Source'); a1.href = d.url; a1.target = '_blank'; a1.rel = 'noopener';
+    const a2 = el('a', '', src.license || ''); a2.href = src.licenseUrl || '#'; a2.target = '_blank'; a2.rel = 'noopener';
+    credit.append('From ', a1, ', lesson ' + d.lesson + '. Shared under ', a2, '.');
+    if (src.note) credit.append(el('br'), src.note);
+    renderReader();
+    $('list-screen').hidden = true; $('reader-screen').hidden = false;
+    window.scrollTo(0, 0);
+}
+function renderReader() {
+    const d = current;
+    const tg = $('toggles'); tg.innerHTML = '';
+    if (hasPinyin(d)) tg.append(chip('Pinyin', settings.py, () => { settings.py = !settings.py; save(); renderReader(); }));
+    if (hasEnglish(d)) tg.append(chip('English', settings.en, () => { settings.en = !settings.en; save(); renderReader(); }));
+
+    // Role play: hide one speaker's lines and say them yourself; tap a line to check.
+    const speakers = [...new Set(d.lines.map(l => l.sp).filter(Boolean))];
+    const rl = $('roles'); rl.innerHTML = '';
+    if (d.kind === 'dialogue' && speakers.length >= 2) {
+        rl.append(chip('Read all', role === '', () => { role = ''; renderReader(); }));
+        for (const sp of speakers) rl.append(chip('Be ' + sp, role === sp, () => { role = sp; renderReader(); }));
+    } else if (d.kind === 'text') {
+        rl.append(chip('Read all', role === '', () => { role = ''; renderReader(); }));
+        rl.append(chip('Hide Chinese', role === '*', () => { role = '*'; renderReader(); }));
+    }
+    $('r-hint').textContent = role
+        ? 'Hidden lines are yours: say them from the English or pinyin, then tap to check.'
+        : 'Tap a line to show or hide its pinyin and English.';
+
+    const talk = $('talk'); talk.innerHTML = '';
+    talk.className = 'talk' + (d.kind === 'text' ? ' text' : '');
+    const first = speakers[0];
+    for (const l of d.lines) {
+        const note = (!l.sp && d.kind === 'dialogue') || !l.zh;   // （浓浓开车中…） stage directions
+        const box = el('div', 'line' + (note ? ' note' : l.sp && l.sp !== first ? ' right' : ''));
+        if (l.sp) box.append(el('div', 'sp hanzi', l.sp + (l.spEn && l.spEn !== l.sp ? ' · ' + l.spEn : '')));
+        if (l.zh) box.append(el('div', 'zh hanzi', l.zh));
+        if (l.py) box.append(el('div', 'py', l.py));
+        if (l.en) box.append(el('div', 'en', l.en));
+        const mine = role && !note && (role === '*' || l.sp === role);
+        if (note && !l.zh) box.classList.add('en-note');
+        // Your own lines show their English (and pinyin if on) so you know what to say.
+        if (!settings.py && !mine) box.classList.add('hide-py');
+        if (!settings.en && !mine) box.classList.add('hide-en');
+        if (mine) box.classList.add('masked', 'hide-py');
+        box.addEventListener('click', () => {
+            if (box.classList.contains('masked')) { box.classList.remove('masked'); box.classList.toggle('hide-py', !settings.py); return; }
+            const open = box.classList.contains('hide-en') || box.classList.contains('hide-py');
+            box.classList.toggle('hide-en', !open);
+            box.classList.toggle('hide-py', !open);
+        });
+        talk.append(box);
+    }
+}
+$('back').addEventListener('click', () => { $('reader-screen').hidden = true; $('list-screen').hidden = false; renderList(); });
+
+if (DATA && DATA.dialogues) renderList(); else $('load-error').hidden = false;
+</script>
+</body>
+</html>
