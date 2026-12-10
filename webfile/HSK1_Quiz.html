@@ -42,9 +42,9 @@
             justify-content: space-between;
         }
 
-        /* Upload Screen */
-        #upload-screen {
-            display: flex;
+        /* Shared Screen Styles */
+        .screen-center {
+            display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -52,6 +52,8 @@
             flex: 1;
         }
 
+        /* Upload Screen */
+        #upload-screen { display: flex; }
         #upload-screen h1 { margin: 0; color: var(--primary); }
 
         .file-label {
@@ -66,6 +68,38 @@
         }
         .file-label:hover { background-color: #357abd; }
         #file-input { display: none; }
+
+        /* Mode Selection Screen */
+        #mode-screen h1 { color: var(--primary); margin-bottom: 0; }
+        
+        .mode-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 10px;
+        }
+
+        .mode-btn {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--primary);
+            background: #f0f6ff;
+            transform: translateY(-2px);
+        }
+
+        .mode-icon { font-size: 1.5rem; margin-bottom: 5px; }
+        .mode-title { font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
+        .mode-desc { font-size: 0.9rem; color: var(--text-light); }
 
         /* Quiz Screen */
         #quiz-screen {
@@ -85,10 +119,7 @@
             font-weight: 600;
         }
 
-        #lives {
-            font-size: 1.2rem;
-            letter-spacing: 2px;
-        }
+        #lives { font-size: 1.2rem; letter-spacing: 2px; }
 
         .infinity-text {
             color: var(--primary) !important;
@@ -105,16 +136,21 @@
             margin-bottom: 40px;
         }
 
-        .english-word {
+        .question-main {
             font-size: 2.5rem;
             font-weight: 700;
             color: var(--text-main);
             margin-bottom: 10px;
             line-height: 1.2;
+            transition: font-family 0.2s;
         }
 
-        .word-type {
-            font-size: 1.1rem;
+        .hanzi-font {
+            font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif;
+        }
+
+        .question-sub {
+            font-size: 1.2rem;
             color: var(--text-light);
             font-style: italic;
         }
@@ -146,6 +182,7 @@
 
         .option-btn:disabled { cursor: not-allowed; }
 
+        /* Option Text Styles */
         .hanzi {
             font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif;
             font-size: 2.2rem;
@@ -158,6 +195,23 @@
             color: var(--text-light);
         }
 
+        .english-opt {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            text-align: center;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        .type-opt {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* Feedback Colors */
         .correct {
             background-color: #d4edda !important;
             border-color: var(--success) !important;
@@ -182,20 +236,9 @@
             cursor: pointer;
             width: 100%;
         }
-        .skip-btn:hover {
-            background: #f0f6ff;
-        }
+        .skip-btn:hover { background: #f0f6ff; }
 
         /* Completion & Game Over Screens */
-        #completion-screen, #gameover-screen {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            flex: 1;
-        }
-
         #gameover-screen h1 { color: var(--danger); }
         #completion-screen h1 { color: var(--success); }
 
@@ -224,11 +267,29 @@
 
 <div class="container">
     <!-- Upload Screen -->
-    <div id="upload-screen">
+    <div id="upload-screen" class="screen-center">
         <h1>HSK 1 Quiz</h1>
         <p>Please upload your <strong>HSK 1 Words.tsv</strong> file to begin.</p>
         <label for="file-input" class="file-label">Choose TSV File</label>
         <input type="file" id="file-input" accept=".tsv,.txt">
+    </div>
+
+    <!-- Mode Selection Screen -->
+    <div id="mode-screen" class="screen-center">
+        <h1>Select Quiz Mode</h1>
+        <p>You have loaded <strong><span id="word-count">0</span> words</strong>.</p>
+        <div class="mode-buttons">
+            <button class="mode-btn" id="mode-en-zh">
+                <div class="mode-icon">🇬🇧 ➔ 🇨🇳</div>
+                <div class="mode-title">English to Chinese</div>
+                <div class="mode-desc">See the English word, guess the Hanzi</div>
+            </button>
+            <button class="mode-btn" id="mode-zh-en">
+                <div class="mode-icon">🇨🇳 ➔ 🇬🇧</div>
+                <div class="mode-title">Chinese to English</div>
+                <div class="mode-desc">See the Hanzi, guess the English meaning</div>
+            </button>
+        </div>
     </div>
 
     <!-- Quiz Screen -->
@@ -240,15 +301,15 @@
         </div>
         
         <div class="question-area">
-            <div class="english-word" id="english-word">Loading...</div>
-            <div class="word-type" id="word-type"></div>
+            <div class="question-main" id="question-main">Loading...</div>
+            <div class="question-sub" id="question-sub"></div>
         </div>
 
         <div class="options-area" id="options-area"></div>
     </div>
 
     <!-- Completion Screen -->
-    <div id="completion-screen">
+    <div id="completion-screen" class="screen-center">
         <h1>🎉 Congratulations! 🎉</h1>
         <p id="final-score">You completed all the words!</p>
         <p id="completion-subtext" class="subtext">Entering Infinity Mode in 3 seconds...</p>
@@ -256,7 +317,7 @@
     </div>
 
     <!-- Game Over Screen -->
-    <div id="gameover-screen">
+    <div id="gameover-screen" class="screen-center">
         <h1>Game Over!</h1>
         <p>You ran out of lives.</p>
         <p id="gameover-score">You scored 0</p>
@@ -270,20 +331,23 @@
     let currentIndex = 0;
     let score = 0;
     let currentWord = null;
+    let quizMode = 'en-zh'; // 'en-zh' or 'zh-en'
     
     let lives = 3;
     const MAX_LIVES = 3;
     let isInfinityMode = false;
     let infinityTimeout;
 
+    // DOM Elements
     const fileInput = document.getElementById('file-input');
     const uploadScreen = document.getElementById('upload-screen');
+    const modeScreen = document.getElementById('mode-screen');
     const quizScreen = document.getElementById('quiz-screen');
     const completionScreen = document.getElementById('completion-screen');
     const gameoverScreen = document.getElementById('gameover-screen');
     
-    const englishWordEl = document.getElementById('english-word');
-    const wordTypeEl = document.getElementById('word-type');
+    const questionMainEl = document.getElementById('question-main');
+    const questionSubEl = document.getElementById('question-sub');
     const optionsArea = document.getElementById('options-area');
     const progressEl = document.getElementById('progress');
     const scoreEl = document.getElementById('score');
@@ -293,6 +357,7 @@
     const skipInfinityBtn = document.getElementById('skip-infinity-btn');
     const gameoverScoreEl = document.getElementById('gameover-score');
     const gameoverRestartBtn = document.getElementById('gameover-restart-btn');
+    const wordCountEl = document.getElementById('word-count');
 
     // Handle File Upload
     fileInput.addEventListener('change', function(event) {
@@ -302,7 +367,7 @@
         const reader = new FileReader();
         reader.onload = function(e) {
             parseTSV(e.target.result);
-            startQuiz();
+            showModeSelection();
         };
         reader.readAsText(file);
     });
@@ -331,6 +396,20 @@
         }
     }
 
+    function showModeSelection() {
+        uploadScreen.style.display = 'none';
+        completionScreen.style.display = 'none';
+        gameoverScreen.style.display = 'none';
+        quizScreen.style.display = 'none';
+        modeScreen.style.display = 'flex';
+        
+        wordCountEl.textContent = wordsDB.length;
+    }
+
+    // Mode Button Listeners
+    document.getElementById('mode-en-zh').addEventListener('click', () => beginQuiz('en-zh'));
+    document.getElementById('mode-zh-en').addEventListener('click', () => beginQuiz('zh-en'));
+
     function shuffle(array) {
         for (let i = array.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -347,12 +426,11 @@
         livesEl.textContent = hearts.trim();
     }
 
-    // Start / Restart Quiz
-    function startQuiz() {
-        clearTimeout(infinityTimeout);
-        isInfinityMode = false;
+    // Begin Quiz (Called when a mode is selected)
+    function beginQuiz(mode) {
+        quizMode = mode;
         
-        uploadScreen.style.display = 'none';
+        modeScreen.style.display = 'none';
         completionScreen.style.display = 'none';
         gameoverScreen.style.display = 'none';
         quizScreen.style.display = 'flex';
@@ -364,10 +442,18 @@
         
         deck = shuffle([...wordsDB]);
         currentIndex = 0;
+        isInfinityMode = false;
         
         progressEl.classList.remove('infinity-text');
         
         loadQuestion();
+    }
+
+    // Return to Menu (Called on restart)
+    function startQuiz() {
+        clearTimeout(infinityTimeout);
+        isInfinityMode = false;
+        showModeSelection();
     }
 
     // Start Infinity Mode
@@ -398,23 +484,44 @@
             progressEl.textContent = `Word ${currentIndex + 1} of ${deck.length}`;
         }
 
-        englishWordEl.textContent = currentWord.english;
-        wordTypeEl.textContent = currentWord.type ? `(${currentWord.type})` : '';
+        // Set Question Area based on Mode
+        if (quizMode === 'en-zh') {
+            questionMainEl.textContent = currentWord.english;
+            questionMainEl.classList.remove('hanzi-font');
+            questionSubEl.textContent = currentWord.type ? `(${currentWord.type})` : '';
+            questionSubEl.style.fontStyle = 'italic';
+        } else {
+            questionMainEl.textContent = currentWord.hanzi;
+            questionMainEl.classList.add('hanzi-font');
+            questionSubEl.textContent = currentWord.pinyin;
+            questionSubEl.style.fontStyle = 'normal';
+        }
         
+        // Get distractors
         let distractors = wordsDB.filter(w => w.hanzi !== currentWord.hanzi);
         distractors = shuffle(distractors).slice(0, 3);
         
         let options = [currentWord, ...distractors];
         options = shuffle(options);
 
+        // Render Options based on Mode
         optionsArea.innerHTML = '';
         options.forEach(opt => {
             const btn = document.createElement('button');
             btn.className = 'option-btn';
-            btn.innerHTML = `
-                <div class="hanzi">${opt.hanzi}</div>
-                <div class="pinyin">${opt.pinyin}</div>
-            `;
+            
+            if (quizMode === 'en-zh') {
+                btn.innerHTML = `
+                    <div class="hanzi">${opt.hanzi}</div>
+                    <div class="pinyin">${opt.pinyin}</div>
+                `;
+            } else {
+                btn.innerHTML = `
+                    <div class="english-opt">${opt.english}</div>
+                    <div class="type-opt">${opt.type ? `(${opt.type})` : ''}</div>
+                `;
+            }
+            
             btn.addEventListener('click', () => handleAnswer(btn, opt));
             optionsArea.appendChild(btn);
         });
@@ -433,16 +540,24 @@
             scoreEl.textContent = `Score: ${score}`;
         } else {
             btn.classList.add('incorrect');
+            
+            // Highlight correct answer
             allBtns.forEach(b => {
-                const hanziText = b.querySelector('.hanzi').textContent;
-                if (hanziText === currentWord.hanzi) {
+                let isCorrect = false;
+                if (quizMode === 'en-zh') {
+                    isCorrect = b.querySelector('.hanzi').textContent === currentWord.hanzi;
+                } else {
+                    isCorrect = b.querySelector('.english-opt').textContent === currentWord.english;
+                }
+                
+                if (isCorrect) {
                     b.classList.add('correct');
                 }
             });
             
             lives--;
             updateLivesUI();
-            delay = 1200; // 1.2 seconds for incorrect to see the right answer
+            delay = 1200; // 1.2 seconds for incorrect
 
             if (lives <= 0) {
                 setTimeout(() => {
@@ -479,7 +594,8 @@
         gameoverScreen.style.display = 'flex';
         
         let modeText = isInfinityMode ? "Infinity Mode" : "Normal Mode";
-        gameoverScoreEl.textContent = `You scored ${score} in ${modeText} before running out of lives.`;
+        let modeDirection = quizMode === 'en-zh' ? "English to Chinese" : "Chinese to English";
+        gameoverScoreEl.textContent = `You scored ${score} in ${modeText} (${modeDirection}) before running out of lives.`;
     }
 
     // Event Listeners for Restart Buttons
