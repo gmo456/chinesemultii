@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK Vocabulary Quiz</title>
+    <style>
+        :root { --primary: #4a90e2; --success: #2ecc71; --danger: #e74c3c; --bg: #f4f7f6; --card-bg: #ffffff; --text-main: #2c3e50; --text-light: #7f8c8d; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        .container { background: var(--card-bg); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 600px; padding: 40px; text-align: center; display: flex; flex-direction: column; min-height: 80vh; justify-content: space-between; }
+        .screen-center { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; flex: 1; }
+        #level-screen h1 { color: var(--primary); margin-bottom: 0; }
+        .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 100%; max-width: 450px; margin-top: 10px; }
+        .level-btn { background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 12px; padding: 20px 10px; cursor: pointer; transition: all 0.2s ease; text-align: center; }
+        .level-btn:hover { border-color: var(--primary); background: #f0f6ff; transform: translateY(-2px); }
+        .level-num { font-size: 1.3rem; font-weight: 700; color: var(--text-main); }
+        .level-count { font-size: 0.9rem; color: var(--text-light); margin-top: 5px; }
+        #mode-screen h1 { color: var(--primary); margin-bottom: 0; }
+        .mode-buttons { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 400px; margin-top: 10px; }
+        .mode-btn { background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 12px; padding: 20px; cursor: pointer; transition: all 0.2s ease; text-align: left; }
+        .mode-btn:hover { border-color: var(--primary); background: #f0f6ff; transform: translateY(-2px); }
+        .mode-icon { font-size: 1.5rem; margin-bottom: 5px; }
+        .mode-title { font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
+        .mode-desc { font-size: 0.9rem; color: var(--text-light); }
+        #quiz-screen { display: none; flex-direction: column; height: 100%; justify-content: space-between; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 1rem; color: var(--text-light); font-weight: 600; }
+        #lives { font-size: 1.2rem; letter-spacing: 2px; }
+        .infinity-text { color: var(--primary) !important; font-weight: 800 !important; letter-spacing: 0.5px; }
+        .question-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-bottom: 40px; }
+        .question-main { font-size: 2.5rem; font-weight: 700; color: var(--text-main); margin-bottom: 10px; line-height: 1.2; transition: font-family 0.2s; }
+        .hanzi-font { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; }
+        .question-sub { font-size: 1.2rem; color: var(--text-light); font-style: italic; }
+        .options-area { display: grid; gap: 15px; }
+        .options-2 { grid-template-columns: 1fr 1fr; }
+        .options-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .option-btn { background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 12px; padding: 20px 10px; cursor: pointer; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0f6ff; transform: translateY(-2px); }
+        .option-btn:disabled { cursor: not-allowed; }
+        .hanzi { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; font-size: 2.2rem; font-weight: 500; margin-bottom: 8px; }
+        .pinyin { font-size: 1.1rem; color: var(--text-light); }
+        .english-opt { font-size: 1.1rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px; text-align: center; line-height: 1.3; word-break: break-word; }
+        .type-opt { font-size: 0.85rem; color: var(--text-light); font-style: italic; }
+        .correct { background-color: #d4edda !important; border-color: var(--success) !important; color: #155724; }
+        .incorrect { background-color: #f8d7da !important; border-color: var(--danger) !important; color: #721c24; }
+        .skip-btn { margin-top: 30px; background: transparent; color: var(--primary); border: 2px solid var(--primary); padding: 13px; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; width: 100%; }
+        .skip-btn:hover { background: #f0f6ff; }
+        #gameover-screen h1 { color: var(--danger); }
+        #completion-screen h1 { color: var(--success); }
+        .subtext { color: var(--text-light); font-style: italic; margin: 0; }
+        .restart-btn { background: var(--success); color: white; border: none; padding: 15px 30px; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; margin-top: 10px; }
+        #gameover-screen .restart-btn { background: var(--danger); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="level-screen" class="screen-center">
+        <h1>Select HSK Level</h1>
+        <p>Choose a level to begin your quiz.</p>
+        <div class="level-grid">
+            <button class="level-btn" data-level="1"><div class="level-num">HSK 1</div><div class="level-count" id="count-1">Loading...</div></button>
+            <button class="level-btn" data-level="2"><div class="level-num">HSK 2</div><div class="level-count" id="count-2">Loading...</div></button>
+            <button class="level-btn" data-level="3"><div class="level-num">HSK 3</div><div class="level-count" id="count-3">Loading...</div></button>
+            <button class="level-btn" data-level="4"><div class="level-num">HSK 4</div><div class="level-count" id="count-4">Loading...</div></button>
+            <button class="level-btn" data-level="5"><div class="level-num">HSK 5</div><div class="level-count" id="count-5">Loading...</div></button>
+            <button class="level-btn" data-level="6"><div class="level-num">HSK 6</div><div class="level-count" id="count-6">Loading...</div></button>
+            <button class="level-btn" data-level="7"><div class="level-num">HSK 7</div><div class="level-count" id="count-7">Loading...</div></button>
+            <button class="level-btn" data-level="8"><div class="level-num">HSK 8</div><div class="level-count" id="count-8">Loading...</div></button>
+            <button class="level-btn" data-level="9"><div class="level-num">HSK 9</div><div class="level-count" id="count-9">Loading...</div></button>
+        </div>
+    </div>
+    <div id="mode-screen" class="screen-center">
+        <h1>Select Quiz Mode</h1>
+        <p>You have loaded <strong><span id="word-count">0</span> cumulative words</strong>.</p>
+        <div class="mode-buttons">
+            <button class="mode-btn" id="mode-en-zh"><div class="mode-icon">🇬🇧 ➔ 🇨🇳</div><div class="mode-title">English to Chinese</div><div class="mode-desc">See the English word, guess the Hanzi</div></button>
+            <button class="mode-btn" id="mode-zh-en"><div class="mode-icon">🇨🇳 ➔ 🇬🇧</div><div class="mode-title">Chinese to English</div><div class="mode-desc">See the Hanzi, guess the English meaning</div></button>
+        </div>
+    </div>
+    <div id="quiz-screen">
+        <div class="header">
+            <span id="progress">Word 1 of 150</span>
+            <span id="lives">❤️ ❤️ ❤️</span>
+            <span id="score">Score: 0</span>
+        </div>
+        <div class="question-area">
+            <div class="question-main" id="question-main">Loading...</div>
+            <div class="question-sub" id="question-sub"></div>
+        </div>
+        <div class="options-area" id="options-area"></div>
+    </div>
+    <div id="completion-screen" class="screen-center">
+        <h1>🎉 Congratulations! 🎉</h1>
+        <p id="final-score">You completed all the words!</p>
+        <p id="completion-subtext" class="subtext">Entering Infinity Mode in 3 seconds...</p>
+        <button class="skip-btn" id="skip-infinity-btn">Start Infinity Mode Now</button>
+    </div>
+    <div id="gameover-screen" class="screen-center">
+        <h1>Game Over!</h1>
+        <p>You ran out of lives.</p>
+        <p id="gameover-score">You scored 0</p>
+        <button class="restart-btn" id="gameover-restart-btn">Try Again</button>
+    </div>
+</div>
+
+<script>
+    let wordsDB = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [] };
+    let currentPool = [];
+    let deck = [];
+    let currentIndex = 0;
+    let score = 0;
+    let currentWord = null;
+    let quizMode = 'en-zh';
+    let selectedLevel = 1;
+    let lives = 3;
+    const MAX_LIVES = 3;
+    let isInfinityMode = false;
+    let infinityTimeout;
+
+    const levelScreen = document.getElementById('level-screen');
+    const modeScreen = document.getElementById('mode-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const completionScreen = document.getElementById('completion-screen');
+    const gameoverScreen = document.getElementById('gameover-screen');
+    const questionMainEl = document.getElementById('question-main');
+    const questionSubEl = document.getElementById('question-sub');
+    const optionsArea = document.getElementById('options-area');
+    const progressEl = document.getElementById('progress');
+    const scoreEl = document.getElementById('score');
+    const livesEl = document.getElementById('lives');
+    const finalScoreEl = document.getElementById('final-score');
+    const completionSubtext = document.getElementById('completion-subtext');
+    const skipInfinityBtn = document.getElementById('skip-infinity-btn');
+    const gameoverScoreEl = document.getElementById('gameover-score');
+    const gameoverRestartBtn = document.getElementById('gameover-restart-btn');
+    const wordCountEl = document.getElementById('word-count');
+
+    // THE PYTHON SCRIPT WILL REPLACE THIS PLACEHOLDER WITH YOUR ACTUAL DATABASE
+    const embeddedData = /*__EMBEDDED_DATA__*/ {};
+
+    window.addEventListener('DOMContentLoaded', function() {
+        for (let level in embeddedData) {
+            wordsDB[level] = embeddedData[level];
+        }
+        for (let i = 1; i <= 9; i++) {
+            let countEl = document.getElementById(`count-${i}`);
+            if (countEl) countEl.textContent = `${wordsDB[i].length} words`;
+        }
+        showLevelSelection();
+    });
+
+    document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.addEventListener('click', () => showModeSelection(parseInt(btn.dataset.level)));
+    });
+
+    function showLevelSelection() {
+        modeScreen.style.display = 'none'; completionScreen.style.display = 'none'; gameoverScreen.style.display = 'none'; quizScreen.style.display = 'none'; levelScreen.style.display = 'flex';
+    }
+
+    function showModeSelection(level) {
+        selectedLevel = level; levelScreen.style.display = 'none'; completionScreen.style.display = 'none'; gameoverScreen.style.display = 'none'; quizScreen.style.display = 'none'; modeScreen.style.display = 'flex';
+        let cumulativeCount = 0;
+        for (let i = 1; i <= level; i++) cumulativeCount += wordsDB[i].length;
+        wordCountEl.textContent = cumulativeCount;
+    }
+
+    document.getElementById('mode-en-zh').addEventListener('click', () => beginQuiz('en-zh'));
+    document.getElementById('mode-zh-en').addEventListener('click', () => beginQuiz('zh-en'));
+
+    function shuffle(array) { for (let i = array.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [array[i], array[j]] = [array[j], array[i]]; } return array; }
+    function updateLivesUI() { let hearts = ''; for (let i = 0; i < MAX_LIVES; i++) { hearts += i < lives ? '❤️ ' : '🖤 '; } livesEl.textContent = hearts.trim(); }
+    function buildPool(level) { let pool = []; for (let i = 1; i <= level; i++) { pool = pool.concat(wordsDB[i]); } return pool; }
+
+    function beginQuiz(mode) {
+        quizMode = mode; currentPool = buildPool(selectedLevel);
+        let numOptions = (selectedLevel === 1) ? 2 : 3;
+        if (currentPool.length < numOptions) { alert("Not enough words in this level pool!"); showLevelSelection(); return; }
+        modeScreen.style.display = 'none'; completionScreen.style.display = 'none'; gameoverScreen.style.display = 'none'; quizScreen.style.display = 'flex';
+        lives = MAX_LIVES; updateLivesUI(); score = 0; scoreEl.textContent = `Score: ${score}`;
+        deck = shuffle([...currentPool]); currentIndex = 0; isInfinityMode = false; progressEl.classList.remove('infinity-text'); loadQuestion();
+    }
+
+    function startQuiz() { clearTimeout(infinityTimeout); isInfinityMode = false; showLevelSelection(); }
+    function startInfinityMode() { clearTimeout(infinityTimeout); isInfinityMode = true; completionScreen.style.display = 'none'; quizScreen.style.display = 'flex'; progressEl.classList.add('infinity-text'); loadQuestion(); }
+
+    function loadQuestion() {
+        if (!isInfinityMode && currentIndex >= deck.length) { showCompletion(); return; }
+        if (isInfinityMode) { currentWord = currentPool[Math.floor(Math.random() * currentPool.length)]; progressEl.textContent = '∞ Infinity Mode'; } 
+        else { currentWord = deck[currentIndex]; progressEl.textContent = `Word ${currentIndex + 1} of ${deck.length}`; }
+
+        if (quizMode === 'en-zh') { questionMainEl.textContent = currentWord.english; questionMainEl.classList.remove('hanzi-font'); questionSubEl.textContent = currentWord.type ? `(${currentWord.type})` : ''; questionSubEl.style.fontStyle = 'italic'; } 
+        else { questionMainEl.textContent = currentWord.hanzi; questionMainEl.classList.add('hanzi-font'); questionSubEl.textContent = currentWord.pinyin; questionSubEl.style.fontStyle = 'normal'; }
+        
+        let numOptions = (selectedLevel === 1) ? 2 : 3;
+        let distractors = currentPool.filter(w => w.hanzi !== currentWord.hanzi);
+        distractors = shuffle(distractors).slice(0, numOptions - 1);
+        let options = [currentWord, ...distractors]; options = shuffle(options);
+        optionsArea.className = `options-area options-${numOptions}`; optionsArea.innerHTML = '';
+        options.forEach(opt => {
+            const btn = document.createElement('button'); btn.className = 'option-btn';
+            if (quizMode === 'en-zh') { btn.innerHTML = `<div class="hanzi">${opt.hanzi}</div><div class="pinyin">${opt.pinyin}</div>`; } 
+            else { btn.innerHTML = `<div class="english-opt">${opt.english}</div><div class="type-opt">${opt.type ? `(${opt.type})` : ''}</div>`; }
+            btn.addEventListener('click', () => handleAnswer(btn, opt)); optionsArea.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(btn, selectedWord) {
+        const allBtns = optionsArea.querySelectorAll('.option-btn'); allBtns.forEach(b => b.disabled = true);
+        let delay = 500;
+        if (selectedWord.hanzi === currentWord.hanzi) { btn.classList.add('correct'); score++; scoreEl.textContent = `Score: ${score}`; } 
+        else {
+            btn.classList.add('incorrect');
+            allBtns.forEach(b => { let isCorrect = false; if (quizMode === 'en-zh') { isCorrect = b.querySelector('.hanzi').textContent === currentWord.hanzi; } else { isCorrect = b.querySelector('.english-opt').textContent === currentWord.english; } if (isCorrect) b.classList.add('correct'); });
+            lives--; updateLivesUI(); delay = 1200;
+            if (lives <= 0) { setTimeout(() => showGameOver(), delay); return; }
+        }
+        setTimeout(() => { currentIndex++; loadQuestion(); }, delay);
+    }
+
+    function showCompletion() { quizScreen.style.display = 'none'; completionScreen.style.display = 'flex'; finalScoreEl.textContent = `You completed all ${deck.length} words with ${lives} lives left!`; completionSubtext.textContent = "Entering Infinity Mode in 3 seconds..."; infinityTimeout = setTimeout(startInfinityMode, 3000); }
+    skipInfinityBtn.addEventListener('click', startInfinityMode);
+    function showGameOver() { quizScreen.style.display = 'none'; completionScreen.style.display = 'none'; gameoverScreen.style.display = 'flex'; let modeText = isInfinityMode ? "Infinity Mode" : "Normal Mode"; let modeDirection = quizMode === 'en-zh' ? "English to Chinese" : "Chinese to English"; gameoverScoreEl.textContent = `You scored ${score} in ${modeText} (${modeDirection}) before running out of lives.`; }
+    gameoverRestartBtn.addEventListener('click', startQuiz);
+</script>
+</body>
+</html>

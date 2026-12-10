@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK Vocabulary Quiz</title>
+    <style>
+        :root { --primary: #4a90e2; --success: #2ecc71; --danger: #e74c3c; --bg: #f4f7f6; --card-bg: #ffffff; --text-main: #2c3e50; --text-light: #7f8c8d; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        button { font-family: inherit; color: inherit; }
+        .container { background: var(--card-bg); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 600px; padding: 40px; text-align: center; display: flex; flex-direction: column; min-height: 80vh; box-sizing: border-box; }
+        .screen { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; flex: 1; }
+        .screen.active { display: flex; }
+        h1 { color: var(--primary); margin: 0; }
+        p { margin: 0; }
+        .muted { color: var(--text-light); }
+        .back-btn { align-self: flex-start; background: none; border: none; color: var(--primary); font-size: 0.95rem; font-weight: 600; cursor: pointer; padding: 0; }
+        .back-btn:hover { text-decoration: underline; }
+
+        .load-box { width: 100%; max-width: 420px; border: 2px dashed #cfd8e3; border-radius: 12px; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; box-sizing: border-box; }
+        .load-box.hot { border-color: var(--primary); background: #f0f6ff; }
+        .primary-btn { background: var(--primary); color: white; border: none; padding: 13px 26px; border-radius: 8px; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+        .primary-btn:hover { filter: brightness(0.93); }
+        .error { color: var(--danger); min-height: 1.2em; font-size: 0.95rem; }
+
+        .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 100%; max-width: 450px; margin-top: 10px; }
+        .level-btn, .mode-btn { background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 12px; cursor: pointer; transition: all 0.2s ease; }
+        .level-btn { padding: 20px 10px; }
+        .level-btn:hover, .mode-btn:hover { border-color: var(--primary); background: #f0f6ff; transform: translateY(-2px); }
+        .level-num { font-size: 1.3rem; font-weight: 700; }
+        .level-count { font-size: 0.9rem; color: var(--text-light); margin-top: 5px; }
+        .small-link { background: none; border: none; color: var(--text-light); font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
+
+        .mode-buttons { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 400px; margin-top: 10px; }
+        .mode-btn { padding: 20px; text-align: left; }
+        .mode-title { font-size: 1.2rem; font-weight: 700; }
+        .mode-desc { font-size: 0.9rem; color: var(--text-light); margin-top: 4px; }
+
+        #quiz-screen { justify-content: space-between; gap: 0; }
+        .header { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; color: var(--text-light); font-weight: 600; }
+        .header .back-btn { align-self: auto; }
+        #lives { font-size: 1.1rem; letter-spacing: 2px; }
+        .question-area { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; margin-bottom: 30px; }
+        .question-main { font-size: 2.2rem; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+        .question-main.hanzi-font { font-size: 3.2rem; }
+        .hanzi-font, .hanzi { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; }
+        .question-sub { font-size: 1.2rem; color: var(--text-light); }
+        .options-area { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .option-btn { background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 12px; padding: 18px 10px; cursor: pointer; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 90px; }
+        .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0f6ff; transform: translateY(-2px); }
+        .option-btn:disabled { cursor: default; }
+        .hanzi { font-size: 2rem; font-weight: 500; margin-bottom: 6px; }
+        .pinyin { font-size: 1.05rem; color: var(--text-light); }
+        .english-opt { font-size: 1.05rem; font-weight: 600; line-height: 1.3; word-break: break-word; }
+        .type-opt { font-size: 0.85rem; color: var(--text-light); font-style: italic; margin-top: 4px; }
+        .correct { background-color: #d4edda !important; border-color: var(--success) !important; color: #155724; }
+        .incorrect { background-color: #f8d7da !important; border-color: var(--danger) !important; color: #721c24; }
+        .feedback { min-height: 1.4em; margin-top: 18px; color: var(--text-light); }
+        .next-btn { margin-top: 14px; width: 100%; background: transparent; color: var(--primary); border: 2px solid var(--primary); padding: 13px; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; visibility: hidden; }
+        .next-btn.show { visibility: visible; }
+        .next-btn:hover { background: #f0f6ff; }
+
+        #gameover-screen h1 { color: var(--danger); }
+        #completion-screen h1 { color: var(--success); }
+        .end-buttons { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+        .secondary-btn { background: transparent; color: var(--primary); border: 2px solid var(--primary); padding: 13px 24px; border-radius: 8px; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+        .secondary-btn:hover { background: #f0f6ff; }
+        #gameover-screen .primary-btn { background: var(--danger); }
+        #completion-screen .primary-btn { background: var(--success); }
+
+        @media (max-width: 520px) {
+            .container { padding: 24px 18px; }
+            .level-grid { grid-template-columns: repeat(2, 1fr); }
+            .question-main { font-size: 1.7rem; }
+            .question-main.hanzi-font { font-size: 2.6rem; }
+            .options-area { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 1. Load the word list (only needed the first time) -->
+    <div id="load-screen" class="screen">
+        <h1>HSK Vocabulary Quiz</h1>
+        <p class="muted">Choose the word list to get started. The quiz remembers it for next time.</p>
+        <div class="load-box" id="drop">
+            <button class="primary-btn" id="pick-btn">Choose word list file</button>
+            <p class="muted">or drag <strong>hsk_word_list2025.tsv</strong> here</p>
+        </div>
+        <p class="muted" style="font-size:0.85rem">The file is in <code>C:\chinesemulti\data\</code></p>
+        <p class="error" id="load-error"></p>
+    </div>
+
+    <!-- 2. Level -->
+    <div id="level-screen" class="screen">
+        <h1>Select HSK Level</h1>
+        <p>Choose a level to begin your quiz.</p>
+        <div class="level-grid" id="level-grid"></div>
+        <button class="small-link" id="change-file-btn">Use a different word list</button>
+    </div>
+
+    <!-- 3. Mode -->
+    <div id="mode-screen" class="screen">
+        <button class="back-btn" data-back>← Levels</button>
+        <h1>Select Quiz Mode</h1>
+        <p>This quiz has <strong><span id="word-count">0</span> words</strong> (<span id="level-range"></span>).</p>
+        <div class="mode-buttons">
+            <button class="mode-btn" id="mode-en-zh"><div class="mode-title">English to Chinese</div><div class="mode-desc">See the English meaning, pick the Chinese word</div></button>
+            <button class="mode-btn" id="mode-zh-en"><div class="mode-title">Chinese to English</div><div class="mode-desc">See the Chinese word, pick the English meaning</div></button>
+        </div>
+    </div>
+
+    <!-- 4. Quiz -->
+    <div id="quiz-screen" class="screen">
+        <div class="header">
+            <button class="back-btn" data-back>← Quit</button>
+            <span id="progress">Word 1 of 1</span>
+            <span id="lives" aria-label="Lives">❤️ ❤️ ❤️</span>
+            <span id="score">Score: 0</span>
+        </div>
+        <div class="question-area">
+            <div class="question-main" id="question-main"></div>
+            <div class="question-sub" id="question-sub"></div>
+        </div>
+        <div class="options-area" id="options-area"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <button class="next-btn" id="next-btn">Next →</button>
+    </div>
+
+    <!-- 5. Level complete -->
+    <div id="completion-screen" class="screen">
+        <h1>🎉 Level complete! 🎉</h1>
+        <p id="final-score"></p>
+        <div class="end-buttons">
+            <button class="primary-btn" id="infinity-btn">Keep going (Infinity Mode)</button>
+            <button class="secondary-btn" data-back>Back to levels</button>
+        </div>
+    </div>
+
+    <!-- 6. Game over -->
+    <div id="gameover-screen" class="screen">
+        <h1>Game Over!</h1>
+        <p>You ran out of lives.</p>
+        <p id="gameover-score"></p>
+        <div class="end-buttons">
+            <button class="primary-btn" id="restart-btn">Try Again</button>
+            <button class="secondary-btn" data-back>Back to levels</button>
+        </div>
+    </div>
+
+</div>
+<input type="file" id="file-input" accept=".tsv,.txt,.tab" hidden>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const MAX_LIVES = 3;
+const NUM_OPTIONS = 4;
+const STORAGE_KEY = 'hskQuiz.wordList';
+const DATA_URLS = ['../data/hsk_word_list2025.tsv', 'data/hsk_word_list2025.tsv'];
+
+let wordsDB = {}, levelLabels = {};
+let pool = [], deck = [], index = 0, current = null;
+let score = 0, lives = MAX_LIVES, mode = 'en-zh', level = 1;
+let infinity = false, answered = false, nextTimer = null;
+
+/* ---------------- screens ---------------- */
+function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+}
+const isShown = id => $(id).classList.contains('active');
+function showLevels() { clearTimeout(nextTimer); answered = false; show('level-screen'); }
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', showLevels));
+
+/* ---------------- reading the TSV ---------------- */
+// The dataset uses Chinese part-of-speech labels; show them in English.
+const POS = { '名':'noun','动':'verb','形':'adjective','副':'adverb','量':'measure word','数':'number','数量':'number',
+              '代':'pronoun','介':'preposition','连':'conjunction','助':'particle','叹':'interjection',
+              '拟声':'onomatopoeia','前缀':'prefix','后缀':'suffix' };
+const CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
+
+function cleanDefinition(raw) {
+    // CC-CEDICT style: senses separated by "/" or ";", with [pinyin] and "CL:" notes we don't need.
+    const senses = String(raw).split(/[\/;]/)
+        .map(s => s.replace(/\[[^\]]*\]/g, '').replace(/\|\S*/g, '').replace(/\s+/g, ' ').trim())
+        .filter(s => s && !/^(CL:|see also|variant of|also pr\.|abbr\. for|old variant)/i.test(s));
+    let text = senses.slice(0, 2).join('; ');
+    if (text.length > 70) text = senses[0] || text;
+    if (text.length > 70) text = text.slice(0, 67).replace(/\s+\S*$/, '') + '…';
+    return text;
+}
+
+function parseTSV(text) {
+    const lines = text.split(/\r?\n/).filter(l => l.trim());
+    if (!lines.length) return null;
+    const head = lines[0].replace(/^\ufeff/, '').split('\t').map(h => h.trim().toLowerCase());
+    const col = name => head.indexOf(name);
+    const iLevel = col('level'), iWord = col('word'), iPinyin = col('pinyin'), iPos = col('part_of_speech');
+    let iDef = col('definition_cc-cedict');
+    if (iDef < 0) iDef = head.findIndex(h => ['definition', 'english', 'meaning'].includes(h));
+    if (iLevel < 0 || iWord < 0 || iPinyin < 0 || iDef < 0) return null;
+
+    const db = {}, labels = {}, seen = new Set();
+    for (const line of lines.slice(1)) {
+        const c = line.split('\t');
+        const m = (c[iLevel] || '').match(/(\d+)(?:\s*-\s*(\d+))?/);   // "7-9" is one level
+        const hanzi = (c[iWord] || '').trim();
+        const english = cleanDefinition(c[iDef] || '');
+        if (!m || !hanzi || !CJK.test(hanzi) || !english) continue;
+        const lv = parseInt(m[1], 10);
+        const pinyin = (c[iPinyin] || '').trim();
+        if (seen.has(hanzi + pinyin)) continue;
+        seen.add(hanzi + pinyin);
+        labels[lv] = labels[lv] || (m[2] ? `${m[1]}–${m[2]}` : m[1]);
+        const posRaw = iPos >= 0 ? (c[iPos] || '').trim() : '';
+        const type = posRaw.split('、').filter(Boolean).map(p => POS[p] || p).join(' / ');
+        (db[lv] = db[lv] || []).push({ hanzi, pinyin, english, type });
+    }
+    return Object.keys(db).length ? { db, labels } : null;
+}
+
+function useData(text, save) {
+    const parsed = parseTSV(text);
+    if (!parsed) {
+        $('load-error').textContent = 'That file does not look like the HSK word list. It needs level, word, pinyin and definition columns.';
+        return false;
+    }
+    wordsDB = parsed.db; levelLabels = parsed.labels;
+    if (save) { try { localStorage.setItem(STORAGE_KEY, text); } catch (e) { /* too big to remember: it still works this session */ } }
+    buildLevelGrid();
+    $('load-error').textContent = '';
+    show('level-screen');
+    return true;
+}
+
+/* ---------------- loading the file ---------------- */
+const fileInput = $('file-input');
+function readFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => useData(String(reader.result), true);
+    reader.onerror = () => { $('load-error').textContent = 'Could not read that file.'; };
+    reader.readAsText(file, 'UTF-8');
+}
+$('pick-btn').addEventListener('click', () => fileInput.click());
+$('change-file-btn').addEventListener('click', () => { show('load-screen'); fileInput.click(); });
+fileInput.addEventListener('change', () => { readFile(fileInput.files[0]); fileInput.value = ''; });
+const drop = $('drop');
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('hot'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('hot'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('hot'); readFile(e.dataTransfer.files[0]); });
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => e.preventDefault());
+
+async function start() {
+    // 1. The list remembered from last time
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    if (saved && useData(saved, false)) return;
+    // 2. When opened through a local web server, read the file from data/
+    if (location.protocol.startsWith('http')) {
+        for (const url of DATA_URLS) {
+            try { const r = await fetch(url); if (r.ok && useData(await r.text(), false)) return; } catch (e) {}
+        }
+    }
+    // 3. Otherwise ask for the file
+    show('load-screen');
+}
+
+/* ---------------- level & mode ---------------- */
+const levelName = lv => 'HSK ' + (levelLabels[lv] || lv);
+const levels = () => Object.keys(wordsDB).map(Number).sort((a, b) => a - b);
+
+function buildLevelGrid() {
+    const grid = $('level-grid');
+    grid.innerHTML = '';
+    for (const lv of levels()) {
+        const btn = document.createElement('button');
+        btn.className = 'level-btn';
+        btn.innerHTML = '<div class="level-num"></div><div class="level-count"></div>';
+        btn.querySelector('.level-num').textContent = levelName(lv);
+        btn.querySelector('.level-count').textContent = wordsDB[lv].length.toLocaleString() + ' words';
+        btn.addEventListener('click', () => showModes(lv));
+        grid.appendChild(btn);
+    }
+}
+// Each level quizzes only its own new words (wrong options come from the same level too).
+function buildPool(lv) { return wordsDB[lv] || []; }
+
+function showModes(lv) {
+    level = lv;
+    $('word-count').textContent = buildPool(lv).length.toLocaleString();
+    $('level-range').textContent = 'new words in ' + levelName(lv) + ' only';
+    show('mode-screen');
+}
+$('mode-en-zh').addEventListener('click', () => beginQuiz('en-zh'));
+$('mode-zh-en').addEventListener('click', () => beginQuiz('zh-en'));
+
+/* ---------------- quiz ---------------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function updateLives() { $('lives').textContent = Array.from({ length: MAX_LIVES }, (_, i) => i < lives ? '❤️' : '🖤').join(' '); }
+function updateScore() { $('score').textContent = 'Score: ' + score; }
+
+function beginQuiz(m) {
+    mode = m;
+    pool = buildPool(level);
+    deck = shuffle(pool.slice());
+    index = 0; score = 0; lives = MAX_LIVES; infinity = false;
+    updateLives(); updateScore();
+    show('quiz-screen');
+    loadQuestion();
+}
+
+function pickWrongOptions() {
+    // Different word and different meaning, so there is only one right answer.
+    const out = [], used = new Set([current.hanzi, current.english]);
+    for (let tries = 0; out.length < NUM_OPTIONS - 1 && tries < 200; tries++) {
+        const w = pool[Math.floor(Math.random() * pool.length)];
+        if (used.has(w.hanzi) || used.has(w.english)) continue;
+        used.add(w.hanzi); used.add(w.english);
+        out.push(w);
+    }
+    return out;
+}
+
+function loadQuestion() {
+    clearTimeout(nextTimer);
+    answered = false;
+    $('next-btn').classList.remove('show');
+    $('feedback').textContent = '';
+    if (!infinity && index >= deck.length) { showCompletion(); return; }
+
+    current = infinity ? pool[Math.floor(Math.random() * pool.length)] : deck[index];
+    $('progress').textContent = infinity ? '∞ Infinity Mode' : `Word ${(index + 1).toLocaleString()} of ${deck.length.toLocaleString()}`;
+
+    const main = $('question-main'), sub = $('question-sub');
+    if (mode === 'en-zh') {
+        main.textContent = current.english; main.classList.remove('hanzi-font');
+        sub.textContent = current.type ? `(${current.type})` : '';
+    } else {
+        main.textContent = current.hanzi; main.classList.add('hanzi-font');
+        sub.textContent = current.pinyin;
+    }
+
+    const area = $('options-area');
+    area.innerHTML = '';
+    shuffle([current, ...pickWrongOptions()]).forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.dataset.correct = opt === current ? '1' : '';
+        if (mode === 'en-zh') {
+            btn.innerHTML = '<div class="hanzi"></div><div class="pinyin"></div>';
+            btn.querySelector('.hanzi').textContent = opt.hanzi;
+            btn.querySelector('.pinyin').textContent = opt.pinyin;
+        } else {
+            btn.innerHTML = '<div class="english-opt"></div><div class="type-opt"></div>';
+            btn.querySelector('.english-opt').textContent = opt.english;
+            btn.querySelector('.type-opt').textContent = opt.type ? `(${opt.type})` : '';
+        }
+        btn.addEventListener('click', () => handleAnswer(btn));
+        area.appendChild(btn);
+    });
+}
+
+function handleAnswer(btn) {
+    if (answered) return;
+    answered = true;
+    const buttons = $('options-area').querySelectorAll('.option-btn');
+    buttons.forEach(b => b.disabled = true);
+    const answerText = `${current.hanzi} (${current.pinyin}): ${current.english}`;
+
+    if (btn.dataset.correct) {
+        btn.classList.add('correct');
+        score++; updateScore();
+        $('feedback').textContent = '✓ ' + answerText;
+        $('next-btn').textContent = 'Next →';
+        nextTimer = setTimeout(nextQuestion, 900);
+    } else {
+        btn.classList.add('incorrect');
+        buttons.forEach(b => { if (b.dataset.correct) b.classList.add('correct'); });
+        lives--; updateLives();
+        $('feedback').textContent = '✗ The answer is ' + answerText;
+        // Wait for the learner to read the right answer before moving on.
+        $('next-btn').textContent = lives <= 0 ? 'See results →' : 'Next →';
+    }
+    $('next-btn').classList.add('show');
+}
+
+function nextQuestion() {
+    if (!answered || !isShown('quiz-screen')) return;
+    clearTimeout(nextTimer);
+    if (lives <= 0) { showGameOver(); return; }
+    index++;
+    loadQuestion();
+}
+$('next-btn').addEventListener('click', nextQuestion);
+
+/* ---------------- end screens ---------------- */
+function showCompletion() {
+    $('final-score').textContent = `You completed all ${deck.length.toLocaleString()} words in ${levelName(level)} with ${lives} ${lives === 1 ? 'life' : 'lives'} left!`;
+    show('completion-screen');
+}
+$('infinity-btn').addEventListener('click', () => { infinity = true; show('quiz-screen'); loadQuestion(); });
+
+function showGameOver() {
+    const direction = mode === 'en-zh' ? 'English to Chinese' : 'Chinese to English';
+    $('gameover-score').textContent = `You scored ${score} in ${infinity ? 'Infinity Mode' : levelName(level)} (${direction}).`;
+    show('gameover-screen');
+}
+$('restart-btn').addEventListener('click', () => beginQuiz(mode));
+
+/* ---------------- keyboard: 1-4 to answer, Enter for next, Esc to go back ---------------- */
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !isShown('level-screen') && !isShown('load-screen')) { showLevels(); return; }
+    if (!isShown('quiz-screen')) return;
+    if (!answered && /^[1-4]$/.test(e.key)) {
+        const btn = $('options-area').children[Number(e.key) - 1];
+        if (btn) btn.click();
+    } else if (answered && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        nextQuestion();
+    }
+});
+
+start();
+</script>
+</body>
+</html>
