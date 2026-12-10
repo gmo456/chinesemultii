@@ -37,6 +37,18 @@
         .mode-title { font-size: 1.2rem; font-weight: 700; }
         .mode-desc { font-size: 0.9rem; color: var(--text-light); margin-top: 4px; }
 
+        .word-table-box { width: 100%; margin-top: 24px; border-top: 1px solid #e9ecef; padding-top: 20px; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+        .word-table-box h2 { margin: 0; font-size: 1.2rem; }
+        .word-search { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 1rem; font-family: inherit; }
+        .word-search:focus { outline: none; border-color: var(--primary); }
+        .word-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .word-table th, .word-table td { padding: 7px 8px; border-bottom: 1px solid #eef1f4; vertical-align: top; }
+        .word-table thead th { position: sticky; top: 0; background: var(--card-bg); color: var(--text-light); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 2px solid #e9ecef; }
+        .word-table .wt-zh { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; font-size: 1.25rem; white-space: nowrap; }
+        .word-table .wt-py { color: var(--text-light); white-space: nowrap; }
+        .word-table .wt-group td { background: #f4f8fd; color: var(--primary); font-weight: 700; font-size: 0.85rem; padding-top: 10px; }
+        .word-table .wt-group .wt-zh-name { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; font-weight: 500; margin-left: 6px; color: var(--text-light); }
+        .word-table .wt-group .wt-n { float: right; font-weight: 500; color: var(--text-light); }
         #quiz-screen { justify-content: space-between; gap: 0; }
         .header { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; color: var(--text-light); font-weight: 600; }
         .header .back-btn { align-self: auto; }
@@ -217,6 +229,15 @@
             <button class="mode-btn" id="mode-sentences"><div class="mode-title">Sentences</div><div class="mode-desc">Build sentences from word tiles and fill in the blanks, in both directions</div></button>
         </div>
         <p class="muted" id="sentence-note" style="font-size:0.85rem" hidden></p>
+        <div class="word-table-box">
+            <h2>All words</h2>
+            <input class="word-search" id="word-search" type="search" placeholder="Search hanzi, pinyin or meaning" autocomplete="off">
+            <p class="muted" id="word-table-count" style="font-size:0.85rem"></p>
+            <table class="word-table">
+                <thead><tr><th>Word</th><th>Pinyin</th><th>Meaning</th></tr></thead>
+                <tbody id="word-table-body"></tbody>
+            </table>
+        </div>
     </div>
 
     <!-- 3b. Topics (HSK 1 word quizzes) -->
@@ -526,8 +547,63 @@ function showModes(lv) {
     note.textContent = window.HSK_SENTENCES
         ? 'There are no example sentences for this level yet.'
         : 'Sentences are not available: data/hsk_sentences.js was not found. Run "python scripts/fetch_sentences.py" to create it.';
+    $('word-search').value = '';
+    buildWordTable(lv);
     show('mode-screen');
 }
+
+/* ---------------- word table (bottom of the mode screen) ----------------
+   Every word of the level with its pinyin and meaning, grouped by topic when the level has topics. */
+function buildWordTable(lv) {
+    const body = $('word-table-body');
+    body.innerHTML = '';
+    const tree = topicTree(lv);
+    const groups = tree
+        ? tree.flatMap(t => t.subs ? t.subs.map(s => ({ en: t.en + ': ' + s.en, zh: s.zh || t.zh, words: s.words })) : [t])
+        : [{ en: '', words: buildPool(lv, 'words') }];
+    const cell = (cls, text) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; return td; };
+    for (const g of groups) {
+        let head = null;
+        if (g.en) {
+            head = document.createElement('tr');
+            head.className = 'wt-group';
+            const td = document.createElement('td');
+            td.colSpan = 3;
+            td.append(g.en);
+            if (g.zh) { const zh = document.createElement('span'); zh.className = 'wt-zh-name'; zh.textContent = g.zh; td.append(zh); }
+            const n = document.createElement('span'); n.className = 'wt-n'; n.textContent = g.words.length; td.append(n);
+            head.append(td);
+            body.append(head);
+        }
+        for (const w of g.words) {
+            const tr = document.createElement('tr');
+            tr.append(cell('wt-zh', w.hanzi), cell('wt-py', w.pinyin), cell('', w.english));
+            tr.dataset.search = (w.hanzi + ' ' + w.pinyin + ' ' + toneless(w.pinyin) + ' ' + w.english).toLowerCase();
+            tr.groupHead = head;
+            body.append(tr);
+        }
+    }
+    filterWordTable();
+}
+// "nǚ'ér" -> "nu'er", so a search can be typed without tone marks.
+function toneless(py) { return py.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ü/g, 'u'); }
+function filterWordTable() {
+    const q = $('word-search').value.trim().toLowerCase();
+    const qs = [q, toneless(q)];
+    const rows = [...$('word-table-body').rows];
+    const shownHeads = new Set();
+    let shown = 0, total = 0;
+    for (const tr of rows) {
+        if (tr.classList.contains('wt-group')) continue;
+        total++;
+        const hit = !q || qs.some(x => tr.dataset.search.includes(x));
+        tr.hidden = !hit;
+        if (hit) { shown++; if (tr.groupHead) shownHeads.add(tr.groupHead); }
+    }
+    for (const tr of rows) if (tr.classList.contains('wt-group')) tr.hidden = !shownHeads.has(tr);
+    $('word-table-count').textContent = q ? shown + ' of ' + total + ' words match' : total + ' words';
+}
+$('word-search').addEventListener('input', filterWordTable);
 function strong(text) { const b = document.createElement('strong'); b.textContent = text; return b; }
 // Word quizzes on a level with topic groups go through the topic picker first.
 function chooseMode(m) {
