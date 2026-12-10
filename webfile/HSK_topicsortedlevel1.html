@@ -37,8 +37,8 @@
         .mode-title { font-size: 1.2rem; font-weight: 700; }
         .mode-desc { font-size: 0.9rem; color: var(--text-light); margin-top: 4px; }
 
-        .word-table-box { width: 100%; margin-top: 24px; border-top: 1px solid #e9ecef; padding-top: 20px; display: flex; flex-direction: column; gap: 12px; text-align: left; }
-        .word-table-box h2 { margin: 0; font-size: 1.2rem; }
+        .word-table-box { width: 100%; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+        #words-screen { justify-content: flex-start; }
         .word-search { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 1rem; font-family: inherit; }
         .word-search:focus { outline: none; border-color: var(--primary); }
         .word-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
@@ -227,10 +227,17 @@
             <button class="mode-btn" id="mode-zh-en"><div class="mode-title">Chinese to English</div><div class="mode-desc">See the Chinese word, pick the English meaning</div></button>
             <button class="mode-btn" id="mode-dragdrop"><div class="mode-title">Drag and Drop</div><div class="mode-desc">Match four words at once: drag each answer onto its Chinese or English square</div></button>
             <button class="mode-btn" id="mode-sentences"><div class="mode-title">Sentences</div><div class="mode-desc">Build sentences from word tiles and fill in the blanks, in both directions</div></button>
+            <button class="mode-btn" id="mode-words"><div class="mode-title">Word List</div><div class="mode-desc">See every word of this level with its pinyin and meaning, by topic</div></button>
         </div>
         <p class="muted" id="sentence-note" style="font-size:0.85rem" hidden></p>
+    </div>
+
+    <!-- 3a. Word list -->
+    <div id="words-screen" class="screen">
+        <button class="back-btn" id="words-back">← Modes</button>
+        <h1>Word List</h1>
+        <p id="words-summary"></p>
         <div class="word-table-box">
-            <h2>All words</h2>
             <input class="word-search" id="word-search" type="search" placeholder="Search hanzi, pinyin or meaning" autocomplete="off">
             <p class="muted" id="word-table-count" style="font-size:0.85rem"></p>
             <table class="word-table">
@@ -547,8 +554,6 @@ function showModes(lv) {
     note.textContent = window.HSK_SENTENCES
         ? 'There are no example sentences for this level yet.'
         : 'Sentences are not available: data/hsk_sentences.js was not found. Run "python scripts/fetch_sentences.py" to create it.';
-    $('word-search').value = '';
-    buildWordTable(lv);
     show('mode-screen');
 }
 
@@ -604,6 +609,14 @@ function filterWordTable() {
     $('word-table-count').textContent = q ? shown + ' of ' + total + ' words match' : total + ' words';
 }
 $('word-search').addEventListener('input', filterWordTable);
+$('mode-words').addEventListener('click', () => {
+    $('words-summary').textContent = levelName(level);
+    $('word-search').value = '';
+    buildWordTable(level);
+    show('words-screen');
+    window.scrollTo(0, 0);
+});
+$('words-back').addEventListener('click', () => { show('mode-screen'); window.scrollTo(0, 0); });
 function strong(text) { const b = document.createElement('strong'); b.textContent = text; return b; }
 // Word quizzes on a level with topic groups go through the topic picker first.
 function chooseMode(m) {
