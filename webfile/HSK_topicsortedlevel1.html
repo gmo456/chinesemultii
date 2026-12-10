@@ -30,6 +30,7 @@
         .level-btn:hover, .mode-btn:hover { border-color: var(--primary); background: #f0f6ff; transform: translateY(-2px); }
         .level-num { font-size: 1.3rem; font-weight: 700; }
         .level-count { font-size: 0.9rem; color: var(--text-light); margin-top: 5px; }
+        .level-btn.extras-btn { border-style: dashed; }
         .small-link { background: none; border: none; color: var(--text-light); font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
 
         .mode-buttons { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 400px; margin-top: 10px; }
@@ -217,6 +218,15 @@
         <button class="small-link" id="change-file-btn">Use a different word list</button>
     </div>
 
+    <!-- 2b. Extras: word sets from the spreadsheets in data/ -->
+    <div id="extras-screen" class="screen">
+        <button class="back-btn" id="extras-back">← Levels</button>
+        <h1>Extras</h1>
+        <p>Word sets from the spreadsheets in the data folder.</p>
+        <div class="mode-buttons" id="extras-list"></div>
+        <p class="error" id="extras-error"></p>
+    </div>
+
     <!-- 3. Mode -->
     <div id="mode-screen" class="screen">
         <button class="back-btn" data-back>← Levels</button>
@@ -365,7 +375,7 @@ function show(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
 }
 const isShown = id => $(id).classList.contains('active');
-function showLevels() { clearTimeout(nextTimer); answered = false; show('level-screen'); }
+function showLevels() { clearTimeout(nextTimer); answered = false; show(isExtra(level) ? 'extras-screen' : 'level-screen'); }
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', showLevels));
 
 /* ---------------- reading the TSV ---------------- */
@@ -478,7 +488,7 @@ function useData(text, save) {
         $('load-error').textContent = 'That file does not look like the HSK word list. It needs level, word, pinyin and definition columns.';
         return false;
     }
-    wordsDB = parsed.db; levelLabels = parsed.labels;
+    wordsDB = Object.assign(parsed.db, extrasDB); levelLabels = parsed.labels;
     if (save) { try { localStorage.setItem(STORAGE_KEY, text); } catch (e) { /* too big to remember: it still works this session */ } }
     buildLevelGrid();
     $('load-error').textContent = '';
@@ -521,8 +531,8 @@ async function start() {
 }
 
 /* ---------------- level & mode ---------------- */
-const levelName = lv => 'HSK ' + (levelLabels[lv] || lv);
-const levels = () => Object.keys(wordsDB).map(Number).sort((a, b) => a - b);
+const levelName = lv => isExtra(lv) ? EXTRA_SETS.find(x => x.id === lv).name : 'HSK ' + (levelLabels[lv] || lv);
+const levels = () => Object.keys(wordsDB).filter(k => /^\d+$/.test(k)).map(Number).sort((a, b) => a - b);
 
 function buildLevelGrid() {
     const grid = $('level-grid');
@@ -536,7 +546,224 @@ function buildLevelGrid() {
         btn.addEventListener('click', () => showModes(lv));
         grid.appendChild(btn);
     }
+    const ex = document.createElement('button');
+    ex.className = 'level-btn extras-btn';
+    ex.innerHTML = '<div class="level-num">EXTRAS</div><div class="level-count"></div>';
+    ex.querySelector('.level-count').textContent = EXTRA_SETS.length + ' word sets';
+    ex.addEventListener('click', showExtras);
+    grid.appendChild(ex);
 }
+
+/* ---------------- extras ----------------
+   Word sets read from the spreadsheets in data/ (exported as .tsv) when Extras is opened.
+   The page fetches them, so they load on the web (GitHub Pages) but not from a file:// page.
+   Each set works like a level: the same quiz modes, topic switches and word list. */
+const EXTRA_SETS = [
+    { id: 'x-types', name: 'Word types', desc: 'Nouns, verbs, adverbs, adjectives, idioms, phrases and more, one switch per type',
+      files: ['Nouns Verbs Adverbs.tsv', 'Pronouns Adjective Particle.tsv', 'Prepositions Idioms Conjunc.tsv', 'Phrases Express Demonstration.tsv'], build: buildTypesSet },
+    { id: 'x-numbers', name: 'Numbers & measure words', desc: 'Numbers and the measure words that go with nouns',
+      files: ['Numbers and Measure Words.tsv'], build: buildNumbersSet },
+    { id: 'x-radicals', name: 'Radicals', desc: 'The 214 Kangxi radicals and what they mean, by stroke count',
+      files: ['Raw Radical File.tsv'], build: buildRadicalsSet },
+    { id: 'x-byradical', name: 'Words by radical', desc: 'HSK words grouped by the radical of their first character',
+      files: ['Order HSK By Radicals.tsv', 'Raw Radical File.tsv'], build: buildByRadicalSet },
+];
+const isExtra = lv => typeof lv === 'string' && lv.startsWith('x-');
+const extrasDB = {}, extraTrees = {}, fileCache = new Map();
+const EXTRA_ZH = { 'Nouns': '名词', 'Verbs': '动词', 'Adverbs': '副词', 'Pronouns/Demonstratives': '代词', 'Adjectives': '形容词',
+    'Particles': '助词', 'Prepositions': '介词', 'Idioms': '成语', 'Conjunctions': '连词', 'Phrases': '短语', 'Expressions': '惯用语',
+    'Demonstratives': '指示词', 'Numbers': '数词', 'Measure words': '量词' };
+
+function fetchData(name) {
+    if (!fileCache.has(name)) {
+        const job = fetch('../data/' + encodeURIComponent(name)).then(r => {
+            if (!r.ok) throw new Error(name + ' could not be found (' + r.status + ').');
+            return r.text();
+        });
+        job.catch(() => fileCache.delete(name));   // try again next time
+        fileCache.set(name, job);
+    }
+    return fileCache.get(name);
+}
+const tsvRows = text => text.replace(/^\ufeff/, '').split(/\r?\n/).map(l => l.split('\t').map(c => c.trim()));
+
+// "ā lā bó yǔ" -> "ālābóyǔ", the way the HSK list writes it ("xī ān" -> "xī’ān").
+function joinPinyin(py) {
+    return String(py || '').trim().split(/\s+/).filter(Boolean)
+        .map((syl, i) => i && /^[aoeāáǎàōóǒòēéěè]/i.test(syl) ? '’' + syl : syl).join('');
+}
+const extraMeaning = d => cleanDefinition(d) || String(d || '').trim();
+
+// Sheets with blocks side by side: a title row ("Nouns", "Verbs", ...), then a header row
+// with "Symbol | Mandarin Pinyin | Description | English Word Type" for each block.
+function parseBlocks(text) {
+    const rows = tsvRows(text);
+    const h = rows.findIndex(r => r.some(c => c.toLowerCase() === 'symbol'));
+    if (h < 0) return [];
+    const starts = rows[h].map((c, i) => c.toLowerCase() === 'symbol' ? i : -1).filter(i => i >= 0);
+    return starts.map(at => {
+        const title = rows.slice(0, h).map(r => r[at] || '').find(Boolean) || 'Words';
+        const items = [];
+        for (const r of rows.slice(h + 1)) {
+            const w = r[at] || '';
+            if (!w || !CJK.test(w) || !r[at + 2]) continue;
+            items.push({ hanzi: w, raw: w, pinyin: joinPinyin(r[at + 1]), english: extraMeaning(r[at + 2]), type: r[at + 3] || '' });
+        }
+        return { title, items };
+    });
+}
+
+// The same word twice in one group (a repeated row) is kept once.
+function uniqueWords(words) {
+    const seen = new Set();
+    return words.filter(w => { const k = w.hanzi + '|' + w.pinyin; if (seen.has(k)) return false; seen.add(k); return true; });
+}
+// A group of up to 40 words gets one switch; a bigger one gets a switch per part of about 30,
+// in pinyin order and named by the letters they cover ("B–C").
+function splitTopic(id, en, zh, words) {
+    words = uniqueWords(words);
+    if (words.length <= 40) return { id, en, zh, words };
+    const sorted = words.slice().sort((a, b) => toneless(a.pinyin).localeCompare(toneless(b.pinyin)));
+    const n = Math.ceil(sorted.length / 30), size = Math.ceil(sorted.length / n);
+    const letter = w => (toneless(w.pinyin)[0] || '?').toUpperCase();
+    const subs = [];
+    for (let i = 0; i < n; i++) {
+        const part = sorted.slice(i * size, (i + 1) * size);
+        const a = letter(part[0]), b = letter(part[part.length - 1]);
+        subs.push({ id: id + '-' + (i + 1), en: (a === b ? a : a + '–' + b) + ' · part ' + (i + 1) + ' of ' + n, zh: '', words: part });
+    }
+    return { id, en, zh, subs };
+}
+// A very big group (5,000 nouns) becomes a topic per first letter of the pinyin ("Nouns · B"),
+// each split as above, so no topic has more than a screenful of parts.
+function splitByLetter(id, en, zh, words) {
+    words = uniqueWords(words);
+    if (words.length <= 300) return [splitTopic(id, en, zh, words)];
+    const byLetter = new Map();
+    for (const w of words) {
+        const k = (toneless(w.pinyin)[0] || '?').toUpperCase();
+        byLetter.set(k, (byLetter.get(k) || []).concat(w));
+    }
+    const out = [];
+    let batch = [], keys = [];
+    const flush = () => {
+        if (!batch.length) return;
+        const first = keys[0], lastKey = keys[keys.length - 1], label = first === lastKey ? first : first + '–' + lastKey;
+        out.push(splitTopic(id + '-' + keys[0], en + ' · ' + label, '', batch));   // no Chinese name: too long for a phone row
+        batch = []; keys = [];
+    };
+    for (const [k, ws] of [...byLetter].sort((a, b) => a[0].localeCompare(b[0]))) {
+        batch.push(...ws); keys.push(k);
+        if (batch.length >= 20) flush();   // a letter with a handful of words joins the next one
+    }
+    if (batch.length && out.length && batch.length < 20) {   // a small tail joins the last topic
+        const last = out.pop(), lastWords = last.subs ? last.subs.flatMap(x => x.words) : last.words;
+        keys.unshift(last.en.split(' · ').pop().split('–')[0]);
+        batch = lastWords.concat(batch);
+    }
+    flush();
+    return out;
+}
+// The set's own list (one entry per word) for buildPool and the level summary.
+const treeWords = tree => uniqueWords(tree.flatMap(t => t.subs ? t.subs.flatMap(x => x.words) : t.words));
+
+function buildTypesSet(texts) {
+    const blocks = texts.flatMap(parseBlocks);
+    const byTitle = new Map();   // "Idioms" is in two sheets: one topic
+    for (const b of blocks) byTitle.set(b.title, (byTitle.get(b.title) || []).concat(b.items));
+    return [...byTitle].filter(([, items]) => items.length >= 4)
+        .flatMap(([title, items], i) => splitByLetter('xt' + i, title, EXTRA_ZH[title] || '', items));
+}
+function buildNumbersSet([text]) {
+    const items = parseBlocks(text).flatMap(b => b.items);
+    const nums = items.filter(w => /numer/i.test(w.type)), rest = items.filter(w => !/numer/i.test(w.type));
+    return [splitTopic('xn-num', 'Numbers', EXTRA_ZH['Numbers'], nums), splitTopic('xn-mw', 'Measure words', EXTRA_ZH['Measure words'], rest)]
+        .filter(t => (t.subs || t.words).length);
+}
+// Raw Radical File: number, radical, variants, simplifiedradical, pinyin, english, strokecount.
+function readRadicals(text) {
+    const rows = tsvRows(text), head = rows[0].map(h => h.toLowerCase()), col = n => head.indexOf(n);
+    const [iNo, iRad, iSimp, iPy, iEn, iStrokes] = ['number', 'radical', 'simplifiedradical', 'pinyin', 'english', 'strokecount'].map(col);
+    return rows.slice(1).filter(r => r[iRad] && r[iEn]).map(r => ({
+        no: parseInt(r[iNo], 10), strokes: parseInt(r[iStrokes], 10) || 0,
+        hanzi: r[iSimp] && r[iSimp] !== r[iRad] ? r[iRad] + ' ' + r[iSimp] : r[iRad],   // 言 讠: the simplified form too
+        raw: r[iRad], pinyin: r[iPy] || '', english: r[iEn], type: '',
+    }));
+}
+function buildRadicalsSet([text]) {
+    const byStrokes = new Map();
+    for (const r of readRadicals(text)) {
+        const k = Math.min(r.strokes, 12);   // 12-17 strokes: only 14 radicals between them
+        byStrokes.set(k, (byStrokes.get(k) || []).concat(r));
+    }
+    return [...byStrokes].sort((a, b) => a[0] - b[0]).map(([k, words]) =>
+        ({ id: 'xr' + k, en: k === 12 ? '12–17 strokes' : k + (k === 1 ? ' stroke' : ' strokes'), zh: (k === 12 ? '12画以上' : k + '画'), words }));
+}
+// Order HSK By Radicals: Symbol, Associated Radical(s), Kangxi Radical No. ("87, 38": one per character),
+// Mandarin Pinyin, Description, English Word Type. Words go under their first character's radical.
+function buildByRadicalSet([text, radText]) {
+    const names = new Map(readRadicals(radText).map(r => [r.no, r]));
+    const rows = tsvRows(text), head = rows[0].map(h => h.toLowerCase());
+    const iW = head.indexOf('symbol'), iNo = head.findIndex(h => h.startsWith('kangxi')), iPy = head.indexOf('mandarin pinyin'),
+          iD = head.indexOf('description'), iT = head.indexOf('english word type');
+    const byRad = new Map();
+    for (const r of rows.slice(1)) {
+        if (!r[iW] || !CJK.test(r[iW]) || !r[iD]) continue;
+        const no = parseInt((r[iNo] || '').split(',')[0], 10) || 0;
+        const w = { hanzi: r[iW], raw: r[iW], pinyin: joinPinyin(r[iPy]), english: extraMeaning(r[iD]), type: r[iT] || '' };
+        byRad.set(no, (byRad.get(no) || []).concat(w));
+    }
+    const tree = [], other = [];
+    for (const [no, words] of [...byRad].sort((a, b) => a[0] - b[0])) {
+        const rad = names.get(no);
+        if (!rad || uniqueWords(words).length < 4) { other.push(...words); continue; }
+        tree.push(splitTopic('xb' + no, rad.hanzi + '  ' + rad.english, '', words));
+    }
+    if (other.length >= 4) tree.push(splitTopic('xb-other', 'Other radicals', '其他', other));
+    return tree;
+}
+
+async function loadExtra(set) {
+    if (extrasDB[set.id]) return;
+    const texts = await Promise.all(set.files.map(fetchData));
+    const tree = set.build(texts).filter(t => (t.subs || t.words).length);
+    if (!tree.length) throw new Error(set.name + ': no words found in ' + set.files.join(', ') + '.');
+    extraTrees[set.id] = tree;
+    extrasDB[set.id] = wordsDB[set.id] = treeWords(tree);
+}
+
+const FILE_PAGE_NOTE = 'Extras are read from the data folder, which a page opened as a file cannot do. Open the GitHub Pages link, '
+    + 'or run "python -m http.server" in the project folder and open http://localhost:8000/webfile/HSK_topicsortedlevel1.html.';
+function showExtras() {
+    const list = $('extras-list');
+    list.innerHTML = '';
+    $('extras-error').textContent = location.protocol.startsWith('http') ? '' : FILE_PAGE_NOTE;
+    for (const set of EXTRA_SETS) {
+        const btn = document.createElement('button');
+        btn.className = 'mode-btn';
+        btn.innerHTML = '<div class="mode-title"></div><div class="mode-desc"></div>';
+        btn.querySelector('.mode-title').textContent = set.name + (extrasDB[set.id] ? ' · ' + extrasDB[set.id].length.toLocaleString() + ' words' : '');
+        btn.querySelector('.mode-desc').textContent = set.desc;
+        btn.addEventListener('click', async () => {
+            const title = btn.querySelector('.mode-title');
+            title.textContent = set.name + ' · loading…';
+            try {
+                await loadExtra(set);
+                $('extras-error').textContent = '';
+                showModes(set.id);
+            } catch (e) {
+                title.textContent = set.name;
+                $('extras-error').textContent = location.protocol.startsWith('http')
+                    ? 'Could not load ' + set.name + '. ' + (e.message || e) : FILE_PAGE_NOTE;
+            }
+        });
+        list.appendChild(btn);
+    }
+    level = EXTRA_SETS[0].id;   // "Back" from a quiz in a set returns here
+    show('extras-screen');
+    window.scrollTo(0, 0);
+}
+$('extras-back').addEventListener('click', () => { level = 1; show('level-screen'); });
 // Each level quizzes only its own new words and sentences (wrong options come from the same level too).
 function buildPool(lv, m) { return (m === 'sentences' ? sentencesDB[lv] : wordsDB[lv]) || []; }
 
@@ -545,12 +772,13 @@ function showModes(lv) {
     const nWords = buildPool(lv, 'words').length, nSentences = buildPool(lv, 'sentences').length;
     const summary = $('level-summary');
     summary.innerHTML = '';
-    summary.append(levelName(lv) + ' has ', strong(nWords.toLocaleString() + ' new words'));
+    summary.append(levelName(lv) + ' has ', strong(nWords.toLocaleString() + (isExtra(lv) ? ' words' : ' new words')));
+    document.querySelector('#mode-screen [data-back]').textContent = isExtra(lv) ? '← Extras' : '← Levels';
     if (nSentences) summary.append(' and ', strong(nSentences.toLocaleString() + ' sentences'));
     summary.append('.');
     $('mode-sentences').hidden = !nSentences;
     const note = $('sentence-note');
-    note.hidden = !!nSentences;
+    note.hidden = !!nSentences || isExtra(lv);
     note.textContent = window.HSK_SENTENCES
         ? 'There are no example sentences for this level yet.'
         : 'Sentences are not available: data/hsk_sentences.js was not found. Run "python scripts/fetch_sentences.py" to create it.';
@@ -647,6 +875,7 @@ function topicTree(lv) {
     const list = wordsDB[lv];
     if (!list) return null;
     if (treeCache.has(list)) return treeCache.get(list);
+    if (isExtra(lv)) return extraTrees[lv] || null;
     let tree = null;
     const other = { id: 'other-' + lv, en: 'Other words', zh: '其他', words: [] };   // a different word list: nothing is left out
     if (lv === 1 && HSK1_DATA) {
@@ -759,7 +988,7 @@ function showTopics(m) {
 const topicBoxes = () => [...$('topic-list').querySelectorAll('input[type=checkbox]:not(.master)')];
 function selectedWords() {
     const on = new Set(topicBoxes().filter(b => b.checked).map(b => b.value));
-    return topicGroups(level).filter(g => on.has(g.id)).flatMap(g => g.words);
+    return uniqueWords(topicGroups(level).filter(g => on.has(g.id)).flatMap(g => g.words));   // an Extras word can be in two groups
 }
 function topicsChanged() {
     const boxes = topicBoxes();
