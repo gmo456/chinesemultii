@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK Sentence Games (test)</title>
+    <style>
+        :root { --primary: #4a90e2; --success: #2ecc71; --danger: #e74c3c; --bg: #f4f7f6; --card-bg: #ffffff; --text-main: #2c3e50; --text-light: #7f8c8d; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        button, select { font-family: inherit; color: inherit; }
+        [hidden] { display: none !important; }
+        .container { background: var(--card-bg); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 720px; padding: 32px; text-align: center; display: flex; flex-direction: column; gap: 18px; min-height: 80vh; box-sizing: border-box; }
+        h1 { color: var(--primary); margin: 0; font-size: 1.6rem; }
+        p { margin: 0; }
+        a { color: var(--primary); }
+        .muted { color: var(--text-light); }
+        .zh { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; }
+        .primary-btn { background: var(--primary); color: white; border: none; padding: 13px 26px; border-radius: 8px; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+        .primary-btn:hover:not(:disabled) { filter: brightness(0.93); }
+        .primary-btn:disabled { opacity: 0.45; cursor: default; }
+        .error { color: var(--danger); min-height: 1.2em; font-size: 0.95rem; }
+        .back-btn { background: none; border: none; color: var(--primary); font-size: 0.95rem; font-weight: 600; cursor: pointer; padding: 0; }
+        .back-btn:hover { text-decoration: underline; }
+        .credit { font-size: 0.75rem; color: var(--text-light); margin-top: auto; }
+
+        /* setup */
+        .screen-col { display: flex; flex-direction: column; gap: 16px; align-items: stretch; }
+        .setup-row { display: flex; justify-content: center; align-items: center; gap: 10px; font-weight: 600; color: var(--text-light); }
+        .setup-row label { min-width: 70px; text-align: right; }
+        .setup-row select { font-size: 1rem; padding: 6px 8px; border-radius: 6px; border: 1px solid #cfd8e3; background: white; min-width: 260px; }
+
+        /* header */
+        .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--text-light); font-weight: 600; font-size: 0.95rem; }
+        .meter { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text-light); }
+        .bar { flex: 1; height: 10px; border-radius: 5px; background: #e9ecef; overflow: hidden; }
+        .bar .fill { height: 100%; width: 0; background: var(--success); border-radius: 5px; transition: width 0.3s ease; }
+
+        /* tiles (both games) */
+        .py { font-size: 0.95rem; color: var(--text-light); }
+        .no-pinyin .py { display: none; }
+        .tile { touch-action: none; user-select: none; -webkit-user-select: none; background: white; border: 2px solid #e5e8ec; border-bottom-width: 4px; border-radius: 12px;
+                padding: 8px 14px; cursor: grab; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25; max-width: 300px; }
+        .tile:hover { border-color: #c9d6e6; }
+        .tile .zh { font-size: 1.5rem; }
+        .tile .en { font-size: 1rem; font-weight: 600; }
+        .tile .py { font-size: 0.8rem; }
+        .tile.selected { border-color: var(--primary); background: #f0f6ff; }
+        .tile.dragging { visibility: hidden; }
+        .tile.ghost { position: fixed; z-index: 1000; pointer-events: none; cursor: grabbing; box-shadow: 0 8px 20px rgba(0,0,0,0.15); transform: scale(1.05); margin: 0; }
+        .locked .tile { cursor: default; pointer-events: none; }
+        .bank-label { font-size: 0.85rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.04em; }
+        .bank { min-height: 76px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; padding: 8px; border: 2px dashed transparent; border-radius: 12px; }
+        .over { background: #f0f6ff !important; border-color: var(--primary) !important; }
+
+        /* sentence order */
+        .order-prompt { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+        .pattern { font-size: 0.9rem; }
+        .line { min-height: 84px; border: 2px dashed #c9d6e6; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box; }
+        .line:empty::before { content: "Tap or drag the words here, in order"; color: #b4bfcc; font-size: 0.9rem; }
+        .line.right { border-style: solid; border-color: var(--success); background: #eefaf2; }
+        .line.wrong { border-style: solid; border-color: var(--danger); background: #fdf0ef; }
+        .result { min-height: 1.2em; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+        .result .zh { font-size: 1.4rem; color: #1e7e44; }
+        .result .note { font-size: 0.85rem; }
+
+        /* matching: four squares */
+        .squares { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .square { border: 2px solid #e9ecef; border-radius: 14px; padding: 14px 12px 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; background: #fbfcfd; }
+        .prompt { min-height: 72px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .prompt .zh { font-size: 2.2rem; font-weight: 600; line-height: 1.2; }
+        .prompt .en { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+        .long .prompt .zh { font-size: 1.3rem; }
+        .long .prompt .en, .long .tile .en { font-size: 0.95rem; }
+        .long .tile .zh { font-size: 1.15rem; }
+        .drop { width: 100%; min-height: 64px; border: 2px dashed #c9d6e6; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 4px; box-sizing: border-box; }
+        .drop.target-ready { cursor: pointer; border-color: var(--primary); }
+        .drop .tile { width: 100%; box-sizing: border-box; max-width: none; }
+        .square.right { border-color: var(--success); background: #eefaf2; }
+        .square.wrong { border-color: var(--danger); background: #fdf0ef; }
+        .answer-note { font-size: 0.9rem; color: #1e7e44; min-height: 1.2em; }
+
+        .footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .toggle { position: relative; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text-light); cursor: pointer; user-select: none; }
+        .toggle input { position: absolute; top: 0; left: 0; opacity: 0; width: 1px; height: 1px; }
+        .toggle .track { width: 36px; height: 20px; border-radius: 10px; background: #d5dbe3; position: relative; transition: background 0.2s; flex: 0 0 auto; }
+        .toggle .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: white; box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: left 0.2s; }
+        .toggle input:checked + .track { background: var(--primary); }
+        .toggle input:checked + .track::after { left: 18px; }
+
+        @media (max-width: 520px) {
+            .container { padding: 20px 14px; }
+            .squares { gap: 10px; }
+            .prompt .zh { font-size: 1.8rem; }
+            .setup-row { flex-direction: column; gap: 4px; }
+            .setup-row label { min-width: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Setup -->
+    <div id="setup" class="screen-col">
+        <h1>Sentence Games (test)</h1>
+        <div class="setup-row"><label for="mode-select">Game</label>
+            <select id="mode-select">
+                <option value="order">Sentence order</option>
+                <option value="match-sentences">Match sentences</option>
+                <option value="match-words">Match words (textbook)</option>
+            </select></div>
+        <div class="setup-row" id="source-row"><label for="source-select">Sentences</label>
+            <select id="source-select">
+                <option value="grammar">Chinese Grammar Wiki</option>
+                <option value="hsk">HSK sentence set</option>
+                <option value="both">Both</option>
+            </select></div>
+        <div class="setup-row"><label for="level-select">Level</label> <select id="level-select"></select></div>
+        <p class="error" id="setup-error"></p>
+        <button class="primary-btn" id="start-btn">Start</button>
+        <p class="credit" id="setup-credit"></p>
+    </div>
+
+    <!-- Game -->
+    <div id="game" hidden class="screen-col" style="gap:18px;flex:1">
+        <div class="header">
+            <button class="back-btn" id="back-btn">← Setup</button>
+            <span id="round-label">Round 1</span>
+            <span id="score-label">All right: 0</span>
+        </div>
+        <div class="meter">
+            <div class="bar"><div class="fill" id="meter-fill"></div></div>
+            <span id="meter-count">0 / 0 right</span>
+        </div>
+
+        <!-- Sentence order -->
+        <div id="order-area" class="screen-col" hidden>
+            <p class="order-prompt" id="order-en"></p>
+            <p class="pattern muted" id="order-pattern"></p>
+            <div class="line" id="line" aria-label="Your sentence"></div>
+            <div class="bank-label">Words</div>
+            <div class="bank" id="order-bank" aria-label="Word tiles"></div>
+            <div class="result" id="order-result"></div>
+        </div>
+
+        <!-- Matching -->
+        <div id="match-area" class="screen-col" hidden>
+            <p class="muted" style="font-size:0.95rem">Drag each answer onto its square, or tap an answer and then a square.</p>
+            <div class="squares" id="squares"></div>
+            <div class="bank-label">Answers</div>
+            <div class="bank" id="match-bank" aria-label="Answer tiles"></div>
+        </div>
+
+        <button class="primary-btn" id="action-btn" disabled>Check</button>
+
+        <div class="footer">
+            <label class="toggle"><input type="checkbox" id="pinyin-toggle"><span class="track"></span><span>Show pinyin</span></label>
+            <span class="muted" style="font-size:0.8rem">Enter: check / next</span>
+        </div>
+        <p class="credit" id="game-credit"></p>
+    </div>
+
+</div>
+
+<!-- Chinese Grammar Wiki sentences, made by scripts/build_grammar_sentences.py -->
+<script src="../data/grammar_sentences.js"></script>
+<!-- Textbook vocabulary, made by scripts/extract_book_glossary.py -->
+<script src="../data/book_glossary.js"></script>
+<!-- data/hsk_sentences.js (3.6 MB) is loaded only when the HSK sentence set is chosen -->
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const NUM = 4;                      // squares in a matching round
+const ORDER_MIN = 3, ORDER_MAX = 10; // words in a sentence-order round
+const SETTINGS_KEY = 'hskSentenceGames.settings';
+const PINYIN_KEY = 'hskSentenceGames.pinyin';
+
+const CREDITS = {
+    grammar: 'Sentences: <a href="https://resources.allsetlearning.com/chinese/grammar/" target="_blank" rel="noopener">Chinese Grammar Wiki</a> (AllSet Learning), via the ' +
+             '<a href="https://github.com/UniversalDependencies/UD_Chinese-Beginner" target="_blank" rel="noopener">UD_Chinese-Beginner</a> treebank. CC BY-NC-SA 3.0.',
+    hsk: 'Sentences: <a href="https://huggingface.co/datasets/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a>.',
+    book: 'Words: <i>Elementary Chinese I</i> and <i>II</i> by Wenying Zhou, Michigan State University Libraries. CC BY-NC 4.0.',
+};
+
+/* ---------------- data ---------------- */
+const GRAMMAR = (window.GRAMMAR_SENTENCES || []).map(s => ({ ...s, src: 'grammar' }));
+const BOOK = (window.BOOK_GLOSSARY || []).filter(e => e.kind === 'word');
+let HSK = null;                     // filled when data/hsk_sentences.js has loaded
+
+function loadHskSentences() {
+    if (HSK) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = '../data/hsk_sentences.js';
+        s.onload = () => { HSK = (window.HSK_SENTENCES || []).map(x => ({ ...x, src: 'hsk' })); resolve(); };
+        s.onerror = () => reject(new Error('Could not load data/hsk_sentences.js'));
+        document.head.appendChild(s);
+    });
+}
+
+const levelName = lv => lv >= 7 ? 'HSK 7–9' : 'HSK ' + lv;
+
+function sentencePool(source, level) {
+    const all = source === 'grammar' ? GRAMMAR : source === 'hsk' ? (HSK || []) : GRAMMAR.concat(HSK || []);
+    return all.filter(s => s.level === level && s.t && s.t.length && s.en);
+}
+
+/* ---------------- setup ---------------- */
+const modeSel = $('mode-select'), sourceSel = $('source-select'), levelSel = $('level-select');
+let mode = 'order', pool = [];
+
+function saved() { try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch (e) { return {}; } }
+function save() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ mode: modeSel.value, source: sourceSel.value, level: levelSel.value })); } catch (e) {} }
+
+// Level menu: HSK levels for sentences; for textbook words also "not in HSK" and the lessons.
+function fillLevels() {
+    const keep = levelSel.value || saved().level;
+    levelSel.innerHTML = '';
+    const add = (parent, value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; parent.appendChild(o); };
+    if (modeSel.value === 'match-words') {
+        const g1 = document.createElement('optgroup'); g1.label = 'By HSK level';
+        for (const lv of [...new Set(BOOK.map(e => e.level).filter(Boolean))].sort((a, b) => a - b)) add(g1, 'hsk:' + lv, levelName(lv));
+        add(g1, 'hsk:none', 'Not in the HSK list');
+        const g2 = document.createElement('optgroup'); g2.label = 'By textbook lesson';
+        for (const n of [...new Set(BOOK.map(e => e.lesson))].sort((a, b) => a - b)) add(g2, 'lesson:' + n, 'Lesson ' + n + (n <= 7 ? ' (Book I)' : ' (Book II)'));
+        levelSel.append(g1, g2);
+    } else {
+        for (let lv = 1; lv <= 7; lv++) add(levelSel, 'hsk:' + lv, levelName(lv));
+    }
+    if ([...levelSel.options].some(o => o.value === keep)) levelSel.value = keep;
+}
+
+function bookPool(value) {
+    const [kind, v] = value.split(':');
+    if (kind === 'lesson') return BOOK.filter(e => e.lesson === Number(v));
+    return BOOK.filter(e => v === 'none' ? !e.level : e.level === Number(v));
+}
+
+async function refreshSetup() {
+    mode = modeSel.value;
+    $('source-row').hidden = mode === 'match-words';
+    const err = $('setup-error'), start = $('start-btn');
+    err.textContent = '';
+    if (mode === 'match-words') {
+        pool = bookPool(levelSel.value).map(e => ({ zh: e.zh, py: e.py, en: e.en }));
+        $('setup-credit').innerHTML = CREDITS.book;
+    } else {
+        const src = sourceSel.value;
+        if (src !== 'grammar' && !HSK) {
+            start.disabled = true; start.textContent = 'Loading sentences…';
+            try { await loadHskSentences(); } catch (e) { err.textContent = e.message + '. Open this page through a local server, or choose the Grammar Wiki.'; start.textContent = 'Start'; return; }
+        }
+        const level = Number(levelSel.value.split(':')[1]);
+        pool = sentencePool(src, level);
+        if (mode === 'order') pool = pool.filter(s => s.t.length >= ORDER_MIN && s.t.length <= ORDER_MAX);
+        $('setup-credit').innerHTML = src === 'grammar' ? CREDITS.grammar : src === 'hsk' ? CREDITS.hsk : CREDITS.grammar + '<br>' + CREDITS.hsk;
+    }
+    const need = mode === 'order' ? 1 : NUM;
+    const unit = mode === 'match-words' ? 'words' : 'sentences';
+    start.textContent = pool.length ? `Start (${pool.length.toLocaleString()} ${unit})` : 'Start';
+    start.disabled = pool.length < need;
+    if (pool.length < need) err.textContent = `No ${unit} for this level here. Try another level${mode === 'match-words' ? ' or lesson' : ' or source'}.`;
+    save();
+}
+modeSel.addEventListener('change', () => { fillLevels(); refreshSetup(); });
+sourceSel.addEventListener('change', refreshSetup);
+levelSel.addEventListener('change', refreshSetup);
+
+/* ---------------- game flow ---------------- */
+let roundNo = 0, checked = false, right = 0, tried = 0, perfect = 0;
+let queue = [];
+
+// Sentences compare without punctuation: the HSK set's word tiles leave it out.
+const bare = s => s.replace(/[\p{P}\p{S}\s]/gu, '');
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+$('start-btn').addEventListener('click', () => {
+    if ($('start-btn').disabled) return;
+    roundNo = 0; right = 0; tried = 0; perfect = 0; queue = [];
+    $('setup').hidden = true;
+    $('game').hidden = false;
+    $('order-area').hidden = mode !== 'order';
+    $('match-area').hidden = mode === 'order';
+    $('game-credit').innerHTML = $('setup-credit').innerHTML;
+    newRound();
+});
+function showSetup() { $('game').hidden = true; $('setup').hidden = false; drag = null; select(null); }
+$('back-btn').addEventListener('click', showSetup);
+
+// Go through the pool in a shuffled order before repeating anything.
+function nextFromPool(n, ok) {
+    const out = [];
+    for (let guard = 0; out.length < n && guard < pool.length * 3; guard++) {
+        if (!queue.length) queue = shuffle(pool.slice());
+        const x = queue.pop();
+        if (ok(x, out)) out.push(x);
+    }
+    return out;
+}
+
+function newRound() {
+    checked = false;
+    roundNo++;
+    $('round-label').textContent = 'Round ' + roundNo;
+    const btn = $('action-btn');
+    btn.textContent = 'Check';
+    btn.disabled = true;
+    if (mode === 'order') newOrderRound(); else newMatchRound();
+    updateMeter();
+}
+function updateMeter() {
+    $('meter-fill').style.width = (tried ? 100 * right / tried : 0) + '%';
+    $('meter-count').textContent = `${right} / ${tried} ${mode === 'order' ? 'sentences' : 'matches'} right`;
+    $('score-label').textContent = (mode === 'order' ? 'In a row: ' : 'Rounds all right: ') + perfect;
+}
+function check() {
+    checked = true;
+    select(null);
+    if (mode === 'order') checkOrder(); else checkMatch();
+    updateMeter();
+    $('action-btn').disabled = false;
+    $('action-btn').focus();
+}
+$('action-btn').addEventListener('click', () => { if (checked) newRound(); else check(); });
+
+function zhNodes(zh, py) {
+    const a = document.createElement('span'); a.className = 'zh'; a.textContent = zh;
+    const b = document.createElement('span'); b.className = 'py'; b.textContent = py;
+    return [a, b];
+}
+function enNode(en) { const e = document.createElement('span'); e.className = 'en'; e.textContent = en; return e; }
+
+/* ---------------- sentence order ---------------- */
+let sentence = null;
+
+function newOrderRound() {
+    [sentence] = nextFromPool(1, () => true);
+    $('order-en').textContent = sentence.en;
+    $('order-pattern').textContent = sentence.pattern ? 'Pattern: ' + sentence.pattern : '';
+    const line = $('line'), bank = $('order-bank');
+    line.innerHTML = ''; line.className = 'line';
+    bank.innerHTML = ''; bank.classList.remove('locked');
+    $('order-result').innerHTML = '';
+    // Shuffle until the order differs from the answer (a 3-word sentence can come out right by chance).
+    let order = sentence.t.map((w, i) => i);
+    for (let k = 0; k < 10; k++) {
+        shuffle(order);
+        if (bare(order.map(i => sentence.t[i][0]).join('')) !== bare(sentence.zh)) break;
+    }
+    order.forEach((i, pos) => {
+        const [w, py] = sentence.t[i];
+        const t = document.createElement('div');
+        t.className = 'tile';
+        t.dataset.home = pos;            // its place in the bank, so it goes back to the same spot
+        t.tabIndex = 0;
+        t.append(...zhNodes(w, py));
+        t.addEventListener('pointerdown', e => startDrag(e, t));
+        t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); tapTile(t); } });
+        bank.appendChild(t);
+    });
+}
+
+function toLine(t, before) { $('line').insertBefore(t, before || null); afterMove(); }
+function toOrderBank(t) {
+    const bank = $('order-bank');
+    const next = [...bank.children].find(c => Number(c.dataset.home) > Number(t.dataset.home));
+    bank.insertBefore(t, next || null);
+    afterMove();
+}
+
+function checkOrder() {
+    const answer = [...$('line').querySelectorAll('.tile .zh')].map(z => z.textContent).join('');
+    const ok = bare(answer) === bare(sentence.zh);
+    tried++;
+    if (ok) { right++; perfect++; } else perfect = 0;
+    $('line').classList.add(ok ? 'right' : 'wrong');
+    $('line').classList.add('locked');
+    $('order-bank').classList.add('locked');
+    const res = $('order-result');
+    res.innerHTML = '';
+    if (!ok) {
+        const zh = document.createElement('span'); zh.className = 'zh'; zh.textContent = '✓ ' + sentence.zh;
+        const py = document.createElement('span'); py.className = 'py'; py.textContent = sentence.t.map(x => x[1]).filter(Boolean).join(' ');
+        res.append(zh, py);
+    }
+    if (sentence.url) {
+        const note = document.createElement('span'); note.className = 'note muted';
+        note.innerHTML = 'Grammar point: <a target="_blank" rel="noopener"></a>';
+        const a = note.querySelector('a'); a.href = sentence.url; a.textContent = sentence.pattern || 'Chinese Grammar Wiki';
+        res.appendChild(note);
+    }
+    $('action-btn').textContent = ok ? '✓ Right! Next →' : 'Next →';
+}
+
+/* ---------------- matching (four squares) ---------------- */
+let round = [];
+
+function newMatchRound() {
+    // Four items with different Chinese and different English, so each tile fits one square only.
+    const items = nextFromPool(NUM, (x, out) => out.every(o => o.zh !== x.zh && o.en !== x.en));
+    if (items.length < NUM) { showSetup(); $('setup-error').textContent = 'Not enough different items here. Choose another level.'; return; }
+    round = items.map(x => ({ x, prompt: Math.random() < 0.5 ? 'zh' : 'en' }));
+    const long = mode === 'match-sentences';
+    const squares = $('squares');
+    squares.innerHTML = '';
+    squares.className = 'squares' + (long ? ' long' : '');
+    $('match-bank').className = 'bank' + (long ? ' long' : '');
+    round.forEach((item, i) => {
+        const sq = document.createElement('div');
+        sq.className = 'square';
+        sq.dataset.key = i;
+        const prompt = document.createElement('div');
+        prompt.className = 'prompt';
+        if (item.prompt === 'zh') prompt.append(...zhNodes(item.x.zh, item.x.py)); else prompt.append(enNode(item.x.en));
+        const drop = document.createElement('div');
+        drop.className = 'drop';
+        drop.addEventListener('click', () => { if (selected && !checked) place(selected, drop); });
+        const note = document.createElement('div');
+        note.className = 'answer-note';
+        sq.append(prompt, drop, note);
+        squares.appendChild(sq);
+    });
+    const bank = $('match-bank');
+    bank.innerHTML = '';
+    shuffle(round.map((item, i) => {
+        const t = document.createElement('div');
+        t.className = 'tile';
+        t.dataset.key = i;
+        t.tabIndex = 0;
+        if (item.prompt === 'zh') t.append(enNode(item.x.en)); else t.append(...zhNodes(item.x.zh, item.x.py));
+        t.addEventListener('pointerdown', e => startDrag(e, t));
+        t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); tapTile(t); } });
+        return t;
+    })).forEach(t => bank.appendChild(t));
+}
+
+// Put a tile in a square. A tile already there goes back to where the new one came from.
+function place(t, drop) {
+    const from = t.parentElement, existing = drop.querySelector('.tile');
+    if (existing === t) { select(null); return; }
+    drop.appendChild(t);
+    if (existing) (from.classList.contains('drop') ? from : $('match-bank')).appendChild(existing);
+    select(null);
+    afterMove();
+}
+
+function checkMatch() {
+    let n = 0;
+    document.querySelectorAll('.square').forEach(sq => {
+        const t = sq.querySelector('.drop .tile');
+        const ok = t && t.dataset.key === sq.dataset.key;
+        sq.classList.add(ok ? 'right' : 'wrong');
+        if (ok) { n++; return; }
+        const item = round[Number(sq.dataset.key)];
+        sq.querySelector('.answer-note').textContent = '✓ ' + (item.prompt === 'zh' ? item.x.en : `${item.x.zh} (${item.x.py})`);
+    });
+    $('squares').classList.add('locked');
+    $('match-bank').classList.add('locked');
+    right += n; tried += NUM;
+    if (n === NUM) perfect++;
+    $('action-btn').textContent = n === NUM ? '✓ All right! Next round →' : `${n} of ${NUM} right. Next round →`;
+}
+
+/* ---------------- moving tiles (both games) ---------------- */
+let selected = null;
+function select(t) {
+    if (selected) selected.classList.remove('selected');
+    selected = t;
+    if (t) t.classList.add('selected');
+    document.querySelectorAll('.drop').forEach(d => d.classList.toggle('target-ready', !!t));
+}
+function tapTile(t) {
+    if (checked) return;
+    if (mode === 'order') {                      // tap moves a word between the bank and the sentence
+        if (t.parentElement.id === 'line') toOrderBank(t); else toLine(t);
+        return;
+    }
+    if (t.parentElement.classList.contains('drop')) { $('match-bank').appendChild(t); select(null); afterMove(); return; }
+    select(selected === t ? null : t);
+}
+function afterMove() {
+    const btn = $('action-btn');
+    if (mode === 'order') btn.disabled = $('order-bank').children.length > 0;
+    else btn.disabled = document.querySelectorAll('.drop .tile').length < NUM;
+}
+
+// Where a dragged word goes in the sentence line: before the first word it is left of / above.
+function insertionPoint(line, x, y, tile) {
+    for (const c of line.children) {
+        if (c === tile) continue;
+        const r = c.getBoundingClientRect();
+        if (y < r.top) return c;
+        if (y <= r.bottom && x < r.left + r.width / 2) return c;
+    }
+    return null;
+}
+
+let drag = null;
+function startDrag(e, t) {
+    if (checked || e.button > 0) return;
+    e.preventDefault();
+    const r = t.getBoundingClientRect();
+    drag = { tile: t, ghost: null, dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, w: r.width, moved: false };
+}
+function dropTarget(x, y) {
+    const el = document.elementFromPoint(x, y);
+    if (!el) return null;
+    return el.closest('.drop, .bank, .line');
+}
+window.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!drag.moved) {
+        if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;   // still a tap
+        drag.moved = true;
+        select(null);
+        drag.ghost = drag.tile.cloneNode(true);
+        drag.ghost.classList.add('ghost');
+        drag.ghost.style.width = drag.w + 'px';
+        document.body.appendChild(drag.ghost);
+        drag.tile.classList.add('dragging');
+    }
+    drag.ghost.style.left = (e.clientX - drag.dx) + 'px';
+    drag.ghost.style.top = (e.clientY - drag.dy) + 'px';
+    document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+    const target = dropTarget(e.clientX, e.clientY);
+    if (target) target.classList.add('over');
+});
+window.addEventListener('pointerup', e => {
+    if (!drag) return;
+    const { tile, ghost, moved } = drag;
+    drag = null;
+    document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+    if (!moved) { tapTile(tile); return; }
+    ghost.remove();
+    tile.classList.remove('dragging');
+    const target = dropTarget(e.clientX, e.clientY);
+    if (!target) return;                                  // dropped outside: stays where it was
+    if (mode === 'order') {
+        if (target.id === 'line') toLine(tile, insertionPoint(target, e.clientX, e.clientY, tile));
+        else if (target.classList.contains('bank')) toOrderBank(tile);
+    } else if (target.classList.contains('drop')) place(tile, target);
+    else if (target.classList.contains('bank')) { $('match-bank').appendChild(tile); afterMove(); }
+});
+window.addEventListener('pointercancel', () => {
+    if (!drag) return;
+    if (drag.ghost) drag.ghost.remove();
+    drag.tile.classList.remove('dragging');
+    drag = null;
+    document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+});
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !$('game').hidden) { showSetup(); return; }
+    if (e.key !== 'Enter' || $('game').hidden || e.target.closest('.tile, select')) return;
+    const btn = $('action-btn');
+    if (!btn.disabled) { e.preventDefault(); btn.click(); }
+});
+
+/* ---------------- pinyin toggle (remembered) ---------------- */
+const pinyinToggle = $('pinyin-toggle');
+try { pinyinToggle.checked = localStorage.getItem(PINYIN_KEY) !== '0'; } catch (e) { pinyinToggle.checked = true; }
+function applyPinyin() { document.body.classList.toggle('no-pinyin', !pinyinToggle.checked); }
+pinyinToggle.addEventListener('change', () => {
+    applyPinyin();
+    try { localStorage.setItem(PINYIN_KEY, pinyinToggle.checked ? '1' : '0'); } catch (e) {}
+    pinyinToggle.blur();
+});
+applyPinyin();
+
+/* ---------------- start ---------------- */
+{
+    const s = saved();
+    if (s.mode) modeSel.value = s.mode;
+    if (s.source) sourceSel.value = s.source;
+    fillLevels();
+    if (!GRAMMAR.length && !BOOK.length) $('setup-error').textContent = 'The data files did not load. Keep this page in webfile_test/ next to data/.';
+    refreshSetup();
+}
+</script>
+</body>
+</html>

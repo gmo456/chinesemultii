@@ -34,6 +34,9 @@
         .small-link { background: none; border: none; color: var(--text-light); font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
 
         .mode-buttons { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 400px; margin-top: 10px; }
+        .mode-options { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; max-width: 400px; }
+        .credit { font-size: 0.8rem; color: var(--text-light); }
+        .credit a { color: inherit; }
         .mode-btn { padding: 20px; text-align: left; }
         .mode-title { font-size: 1.2rem; font-weight: 700; }
         .mode-desc { font-size: 0.9rem; color: var(--text-light); margin-top: 4px; }
@@ -74,6 +77,27 @@
         .feedback.bad { color: #b03a2e; }
         .feedback .fb-zh { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; font-size: 1.2rem; color: var(--text-main); }
         .feedback .fb-small { font-size: 0.9rem; color: var(--text-light); }
+
+        /* ---------- stroke order: Chinese text you can click, and the viewer ---------- */
+        .stroke-link { cursor: pointer; border-radius: 6px; transition: color 0.15s; }
+        .stroke-link:hover, .stroke-link:focus-visible { color: var(--primary); outline: none; }
+        .word-table .wt-row { cursor: pointer; }
+        .word-table .wt-row:hover td, .word-table .wt-row:focus-visible td { background: #f0f6ff; }
+        .word-table .wt-row:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+        .sv-overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(44,62,80,0.35); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .sv-card { position: relative; background: var(--card-bg); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 100%; max-width: 360px;
+                   padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+        .sv-close { position: absolute; top: 8px; right: 10px; background: none; border: none; font-size: 1.6rem; line-height: 1; color: var(--text-light); cursor: pointer; padding: 4px 8px; }
+        .sv-close:hover { color: var(--text-main); }
+        .sv-word { color: var(--text-light); font-size: 0.95rem; padding: 0 24px; }
+        .sv-chars { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+        .sv-chars button { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; font-size: 1.3rem; min-width: 42px; padding: 4px 8px; border-radius: 8px;
+                           border: 2px solid #e9ecef; background: #f8f9fa; cursor: pointer; }
+        .sv-chars button.on { border-color: var(--primary); background: #f0f6ff; }
+        .sv-box { width: 100%; max-width: 260px; aspect-ratio: 1; border: 2px solid #e9ecef; border-radius: 12px; }
+        .sv-box svg { width: 100%; height: 100%; display: block; }
+        .sv-info { color: var(--text-light); font-size: 0.95rem; min-height: 1.4em; }
+        .sv-card .credit { font-size: 0.75rem; }
         .next-btn { margin-top: 14px; width: 100%; background: transparent; color: var(--primary); border: 2px solid var(--primary); padding: 13px; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; visibility: hidden; }
         .next-btn.show { visibility: visible; }
         .next-btn:hover:not(:disabled) { background: #f0f6ff; }
@@ -215,7 +239,7 @@
         <h1>Select HSK Level</h1>
         <p>Choose a level to begin your quiz.</p>
         <div class="level-grid" id="level-grid"></div>
-        <a class="secondary-btn" href="HSK_dialogues.html" style="text-decoration:none">Dialogues →</a>
+        <a class="secondary-btn" href="../webfile_test/HSK_dialogues.html" style="text-decoration:none">Dialogues →</a>
         <button class="small-link" id="change-file-btn">Use a different word list</button>
     </div>
 
@@ -241,6 +265,14 @@
             <button class="mode-btn" id="mode-words"><div class="mode-title">Word List</div><div class="mode-desc">See every word of this level with its pinyin and meaning, by topic</div></button>
         </div>
         <p class="muted" id="sentence-note" style="font-size:0.85rem" hidden></p>
+        <div class="mode-options" id="mode-options">
+            <label class="toggle" title="When on, common words and easy sentences tend to come first, and the ones you keep getting right come up later and later. When off, the order is completely random.">
+                <input type="checkbox" id="smart-toggle">
+                <span class="track"></span>
+                <span>Common words first, known words later</span>
+            </label>
+        </div>
+        <p class="credit">Sentences: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a>, CC BY-SA 4.0 · Word frequency: <a href="https://github.com/rspeer/wordfreq" target="_blank" rel="noopener">wordfreq</a>, CC BY-SA 4.0 · Stroke order: <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a>, Arphic Public License</p>
     </div>
 
     <!-- 3a. Word list -->
@@ -347,8 +379,25 @@
 </div>
 <input type="file" id="file-input" accept=".tsv,.txt,.tab" hidden>
 
+<!-- Stroke order viewer, opened by clicking Chinese text -->
+<div class="sv-overlay" id="stroke-viewer" hidden>
+    <div class="sv-card" role="dialog" aria-modal="true" aria-label="Stroke order">
+        <button class="sv-close" id="sv-close" aria-label="Close">×</button>
+        <div class="sv-word" id="sv-word"></div>
+        <div class="sv-chars" id="sv-chars"></div>
+        <div class="sv-box"><svg id="sv-svg" viewBox="0 0 1024 1024" aria-hidden="true"></svg></div>
+        <div class="sv-info" id="sv-info" aria-live="polite"></div>
+        <button class="secondary-btn" id="sv-replay">Replay</button>
+        <p class="credit">Stroke order: <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a></p>
+    </div>
+</div>
+
 <!-- Example sentences, made by scripts/fetch_sentences.py. A script tag still loads when the page is opened as a file. -->
 <script src="../data/hsk_sentences.js"></script>
+<!-- How common each word is, made by scripts/export_study_data.py. Optional: without it the "easiest first" switch only orders sentences. -->
+<script src="../data/word_frequency.js"></script>
+<!-- Which data/strokes/ file holds each character's stroke order, made by scripts/export_study_data.py. Optional: without it the Chinese text is not clickable. -->
+<script src="../data/strokes/index.js"></script>
 <!-- Hand-checked meanings that replace dictionary ones -->
 <script src="../data/hsk_meaning_fixes.js"></script>
 <!-- HSK 1 topic groups, made by scripts/tag_hsk1_topics.py -->
@@ -473,6 +522,9 @@ function parseTSV(text) {
 
 /* ---------------- sentences (from data/hsk_sentences.js) ---------------- */
 const EN_WORD = /[A-Za-z0-9]+(?:[-'’][A-Za-z0-9]+)*/g;
+// Sentence levels follow the 2025 HSK syllabus and "d" is a 0-100 difficulty score (scripts/export_study_data.py).
+// WORD_FREQ: a Zipf frequency per word (data/word_frequency.js).
+const WORD_FREQ = window.HSK_WORD_FREQ || null;
 function loadSentences() {
     const list = Array.isArray(window.HSK_SENTENCES) ? window.HSK_SENTENCES : [];
     for (const s of list) {
@@ -734,7 +786,7 @@ async function loadExtra(set) {
 }
 
 const FILE_PAGE_NOTE = 'Extras are read from the data folder, which a page opened as a file cannot do. Open the GitHub Pages link, '
-    + 'or run "python -m http.server" in the project folder and open http://localhost:8000/webfile/HSK_topicsortedlevel1.html.';
+    + 'or run "python -m http.server" in the project folder and open http://localhost:8000/latestversion/HSK_quizlatest.html.';
 function showExtras() {
     const list = $('extras-list');
     list.innerHTML = '';
@@ -812,6 +864,14 @@ function buildWordTable(lv) {
         for (const w of g.words) {
             const tr = document.createElement('tr');
             tr.append(cell('wt-zh', w.hanzi), cell('wt-py', w.pinyin), cell('', w.english));
+            if (STROKE_INDEX && hanziIn(w.hanzi).length) {   // the whole row opens the stroke order
+                tr.className = 'wt-row';
+                tr.tabIndex = 0;
+                tr.title = 'Click to see the stroke order';
+                const open = () => openStrokeViewer(w.hanzi, w.pinyin + ' · ' + w.english, tr);
+                tr.addEventListener('click', open);
+                tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+            }
             tr.dataset.search = (w.hanzi + ' ' + w.pinyin + ' ' + toneless(w.pinyin) + ' ' + w.english).toLowerCase();
             tr.groupHead = head;
             body.append(tr);
@@ -839,7 +899,7 @@ function filterWordTable() {
 }
 $('word-search').addEventListener('input', filterWordTable);
 $('mode-words').addEventListener('click', () => {
-    $('words-summary').textContent = levelName(level);
+    $('words-summary').textContent = levelName(level) + (STROKE_INDEX ? ' · Click a word to see its stroke order' : '');
     $('word-search').value = '';
     buildWordTable(level);
     show('words-screen');
@@ -1027,6 +1087,9 @@ $('topics-reset').addEventListener('click', () => {
     const known = loadProgress(topicMode);
     (wordsDB[level] || []).forEach(w => known.delete(w.hanzi));   // only this level
     writeJSON(progressKey(topicMode), [...known]);
+    const streaks = loadStreaks(topicMode);
+    (wordsDB[level] || []).forEach(w => delete streaks[w.hanzi]);
+    writeJSON(streakKey(topicMode), streaks);
     showTopics(topicMode);
 });
 
@@ -1049,7 +1112,7 @@ function beginQuiz(m) {
     mode = m;
     pool = (m !== 'sentences' && roundPool) || buildPool(level, m);
     if (!pool.length) return;
-    deck = shuffle(pool.slice());
+    deck = questionOrder(pool, m);
     index = 0; score = 0; lives = MAX_LIVES; infinity = false; roundRight = 0;
     updateLives(); updateScore(); updateRoundMeter();
     const wordMode = !isSentenceMode() && !isDragMode();
@@ -1072,7 +1135,7 @@ function loadQuestion() {
     if (!infinity && index >= deck.length) { showCompletion(); return; }
 
     if (isDragMode()) { loadDrag(); return; }
-    current = infinity ? pickRandom(pool) : deck[index];
+    current = infinity ? questionPick(pool, mode) : deck[index];
     const unit = isSentenceMode() ? 'Sentence' : 'Word';
     $('progress').textContent = infinity ? '∞ Infinity Mode' : `${unit} ${(index + 1).toLocaleString()} of ${deck.length.toLocaleString()}`;
     if (isSentenceMode()) loadSentence(); else loadWord();
@@ -1143,7 +1206,7 @@ function dragWords() {
     }
     ddDeckWords = out.length;
     // End of the deck, or Infinity Mode: fill up with other words from the chosen pool.
-    for (const w of shuffle(pool.slice())) {
+    for (const w of questionOrder(pool, mode)) {
         if (out.length >= NUM_OPTIONS) break;
         if (fits(w)) take(w, false);
     }
@@ -1172,7 +1235,11 @@ function loadDrag() {
         sq.dataset.key = i;
         const prompt = document.createElement('div');
         prompt.className = 'dd-prompt';
-        if (item.prompt === 'zh') prompt.append(...ddZh(item.w)); else prompt.append(ddEn(item.w));
+        if (item.prompt === 'zh') {
+            const [zh, py] = ddZh(item.w);
+            makeStrokeLink(zh, item.w.hanzi, item.w.pinyin);
+            prompt.append(zh, py);
+        } else prompt.append(ddEn(item.w));
         const drop = document.createElement('div');
         drop.className = 'dd-drop';
         drop.setAttribute('aria-label', 'Drop the answer here');
@@ -1294,6 +1361,7 @@ function checkDrag() {
         if (ok) { right++; if (item.fromDeck && !infinity) roundRight++; }
         else sq.querySelector('.dd-note').textContent = '✓ ' + (item.prompt === 'zh' ? item.w.english : `${item.w.hanzi} (${item.w.pinyin})`);
         if (tracked) recordAnswer(mode, item.w.hanzi, ok);   // feeds the topic progress bars
+        recordStreak(mode, item.w, ok);                       // feeds the question order
     });
     score += right; updateScore(); updateRoundMeter();
     const all = right === ddRound.length;
@@ -1330,7 +1398,8 @@ function loadWord() {
         main.textContent = current.english; main.classList.remove('hanzi-font');
         sub.textContent = current.type ? `(${current.type})` : '';
     } else {
-        main.textContent = current.hanzi; main.classList.add('hanzi-font');
+        main.textContent = ''; main.classList.add('hanzi-font');
+        main.append(strokeLink(current.hanzi, current.pinyin));
         sub.textContent = current.pinyin;
     }
     const area = $('options-area');
@@ -1348,7 +1417,10 @@ function loadWord() {
             btn.querySelector('.english-opt').textContent = opt.english;
             btn.querySelector('.type-opt').textContent = opt.type ? `(${opt.type})` : '';
         }
-        btn.addEventListener('click', () => answerWord(btn));
+        btn.addEventListener('click', () => {
+            if (!answered) answerWord(btn);
+            else if (btn.classList.contains('stroke-box')) openStrokeViewer(opt.hanzi, opt.pinyin + ' · ' + opt.english, btn);
+        });
         area.appendChild(btn);
     });
 }
@@ -1356,16 +1428,22 @@ function loadWord() {
 function answerWord(btn) {
     if (answered) return;
     const buttons = $('options-area').querySelectorAll('.option-btn');
-    buttons.forEach(b => b.disabled = true);
-    const answerText = `${current.hanzi} (${current.pinyin}): ${current.english}`;
+    // English to Chinese: the boxes stay clickable and now show the stroke order of their word.
+    const strokeBoxes = mode === 'en-zh' && !!STROKE_INDEX;
+    buttons.forEach(b => {
+        if (strokeBoxes) { b.classList.add('stroke-box'); b.title = 'Click to see the stroke order'; }
+        else b.disabled = true;
+    });
+    const answerText = [strokeLink(current.hanzi, current.pinyin + ' · ' + current.english), ` (${current.pinyin}): ${current.english}`];
     const right = !!btn.dataset.correct;
     if (topicGroups(level)) recordAnswer(mode, current.hanzi, right);   // feeds the topic progress bars
+    recordStreak(mode, current, right);                                  // feeds the question order
     if (right) btn.classList.add('correct');
     else {
         btn.classList.add('incorrect');
         buttons.forEach(b => { if (b.dataset.correct) b.classList.add('correct'); });
     }
-    finishAnswer(right, [(right ? '✓ ' : '✗ The answer is ') + answerText]);
+    finishAnswer(right, [right ? '✓ ' : '✗ The answer is ', ...answerText]);
 }
 
 /* ---------------- sentence exercises ----------------
@@ -1426,7 +1504,7 @@ function loadSentence() {
     } else if (type === 'build-en') {
         $('s-prompt').textContent = 'Write this in English';
         q.className = 's-question zh';
-        q.textContent = s.zh;
+        q.append(strokeLink(s.zh, s.py));
         sub.textContent = s.py;
         const extra = distractors(s.enWords.length <= 4 ? 2 : 3, s.enWords, x => x.enWords);
         values = s.enWords.concat(extra);
@@ -1587,10 +1665,11 @@ function checkSentence() {
 
     $('sentence-area').classList.add('locked');
     given.forEach(t => t.el.classList.add(right ? 'right' : 'wrong'));
+    recordStreak(mode, s, right);   // feeds the question order
 
     const line1 = document.createElement('div');
     line1.textContent = right ? '✓ Correct!' : '✗ Correct answer:';
-    const zh = document.createElement('div'); zh.className = 'fb-zh'; zh.textContent = s.zh;
+    const zh = document.createElement('div'); zh.className = 'fb-zh'; zh.append(strokeLink(s.zh, s.py));
     const py = document.createElement('div'); py.className = 'fb-small'; py.textContent = s.py;
     const en = document.createElement('div'); en.className = 'fb-small'; en.textContent = s.en;
     // Show the full sentence either way. For English answers, lead with the English.
@@ -1609,6 +1688,54 @@ pauseToggle.addEventListener('change', () => {
     if (pauseOn()) clearTimeout(nextTimer);
     pauseToggle.blur();   // so Enter/Space go to the quiz, not the toggle
 });
+
+/* ---------------- question order ----------------
+   "Common words first, known words later" (on unless turned off; remembered between visits).
+   Every word or sentence gets a weight, and each round is a weighted shuffle: heavier ones tend to
+   come first, but the order is still random.
+     words:     10^zipf, i.e. how often the word is used (data/word_frequency.js): a word twice as
+                common is twice as likely to come early
+     sentences: 10^((100 - difficulty) / 20): 20 points easier weighs 10x as much
+   Each right answer in a row halves the weight, so a word you know comes up a little later every time
+   (HSK 2's most common word, 就, averages 13th of 204 at first, then about 21st, 34th, 50th, 69th);
+   a wrong answer resets it. The counts are kept per mode (knowing 你 in English to Chinese
+   doesn't move it in Chinese to English) in localStorage under hskQuiz.streak.<mode>. */
+const SMART_KEY = 'hskQuiz.smartOrder';
+const smartToggle = $('smart-toggle');
+const smartOrder = () => smartToggle.checked;
+try { smartToggle.checked = localStorage.getItem(SMART_KEY) !== '0'; } catch (e) { smartToggle.checked = true; }
+smartToggle.addEventListener('change', () => { try { localStorage.setItem(SMART_KEY, smartOrder() ? '1' : '0'); } catch (e) {} });
+
+const RIGHT_FACTOR = 0.5;
+const streakKey = m => 'hskQuiz.streak.' + m;
+const itemKey = x => x.id || x.hanzi;           // sentences by id, words by hanzi
+function loadStreaks(m) { return readJSON(streakKey(m), {}); }
+function recordStreak(m, item, right) {
+    const streaks = loadStreaks(m), k = itemKey(item);
+    if (right) streaks[k] = (streaks[k] || 0) + 1; else delete streaks[k];
+    writeJSON(streakKey(m), streaks);
+}
+function itemWeight(x, streaks) {
+    const base = x.id ? Math.pow(10, (100 - (x.d ?? 50)) / 20)
+                      : Math.pow(10, (WORD_FREQ && WORD_FREQ[x.hanzi]) || 4);   // not in the list: about average
+    return base * Math.pow(RIGHT_FACTOR, streaks[itemKey(x)] || 0);
+}
+// Weighted shuffle (Efraimidis-Spirakis): sort by log(u) / weight, largest first.
+function questionOrder(items, m) {
+    if (!smartOrder()) return shuffle(items.slice());
+    const streaks = loadStreaks(m);
+    return items.map(x => ({ x, key: Math.log(Math.random()) / itemWeight(x, streaks) }))
+                .sort((a, b) => b.key - a.key).map(e => e.x);
+}
+// Infinity Mode: one weighted pick at a time, using the latest answers.
+function questionPick(items, m) {
+    if (!smartOrder()) return pickRandom(items);
+    const streaks = loadStreaks(m);
+    const weights = items.map(x => itemWeight(x, streaks));
+    let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < items.length; i++) if ((r -= weights[i]) <= 0) return items[i];
+    return items[items.length - 1];
+}
 
 /* ---------------- end screens ---------------- */
 function showCompletion() {
@@ -1631,11 +1758,147 @@ $('restart-btn').addEventListener('click', () => beginQuiz(mode));
 document.querySelectorAll('[data-topics]').forEach(b => b.addEventListener('click', () => showTopics(mode)));
 function showTopicButtons() { document.querySelectorAll('[data-topics]').forEach(b => b.hidden = !(roundPool && !isSentenceMode())); }
 
+/* ---------------- stroke order ----------------
+   data/strokes/index.js says which file holds each character; that file is loaded the first time
+   one of its characters is shown. Each character: [stroke outlines, centre lines], in a 1024 box with
+   the y axis flipped. A stroke is drawn by running a thick line along its centre line, clipped to its outline. */
+const STROKE_INDEX = window.HSK_STROKE_INDEX || null;
+const strokeFileOf = {};
+if (STROKE_INDEX) for (const [name, chars] of Object.entries(STROKE_INDEX)) for (const c of chars) strokeFileOf[c] = name;
+const strokeLoads = {};
+function loadStrokeFile(name) {
+    if (!strokeLoads[name]) strokeLoads[name] = new Promise(resolve => {
+        const tag = document.createElement('script');   // a script tag also works when the page is opened as a file
+        tag.src = '../data/strokes/strokes_' + name + '.js';
+        tag.onload = () => resolve(true);
+        tag.onerror = () => { delete strokeLoads[name]; resolve(false); };
+        document.head.appendChild(tag);
+    });
+    return strokeLoads[name];
+}
+const hanziIn = text => [...new Set([...String(text)].filter(c => /[㐀-鿿]/.test(c)))];
+
+// Chinese text you can click (or focus and press Enter) to see its stroke order.
+function makeStrokeLink(el, text, label) {
+    if (!STROKE_INDEX || !hanziIn(text).length) return el;
+    el.classList.add('stroke-link');
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.title = 'Click to see the stroke order';
+    el.addEventListener('pointerdown', e => e.stopPropagation());   // not the start of a drag
+    el.addEventListener('click', e => { e.stopPropagation(); openStrokeViewer(text, label, el); });
+    el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openStrokeViewer(text, label, el); }
+    });
+    return el;
+}
+function strokeLink(text, label) {
+    const span = document.createElement('span');
+    span.textContent = text;
+    return makeStrokeLink(span, text, label);
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let svChars = [], svIndex = 0, svRun = 0, svOpener = null;
+
+function openStrokeViewer(text, label, opener) {
+    clearTimeout(nextTimer);            // don't move on to the next question behind the viewer
+    svOpener = opener || null;
+    svChars = hanziIn(text);
+    $('sv-word').textContent = [text, label].filter(Boolean).join(' · ');
+    const chips = $('sv-chars');
+    chips.innerHTML = '';
+    if (svChars.length > 1) svChars.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = c;
+        b.addEventListener('click', () => showStrokeChar(i));
+        chips.appendChild(b);
+    });
+    $('stroke-viewer').hidden = false;
+    $('sv-replay').focus();
+    showStrokeChar(0);
+}
+function closeStrokeViewer() {
+    svRun++;                            // stops a running animation
+    $('stroke-viewer').hidden = true;
+    if (svOpener && document.body.contains(svOpener)) svOpener.focus();
+}
+$('sv-close').addEventListener('click', closeStrokeViewer);
+$('stroke-viewer').addEventListener('click', e => { if (e.target.id === 'stroke-viewer') closeStrokeViewer(); });
+$('sv-replay').addEventListener('click', () => showStrokeChar(svIndex));
+
+async function showStrokeChar(i) {
+    svIndex = i;
+    const run = ++svRun, c = svChars[i];
+    [...$('sv-chars').children].forEach((b, k) => b.classList.toggle('on', k === i));
+    const svg = $('sv-svg'), info = $('sv-info');
+    svg.innerHTML = '';
+    const name = strokeFileOf[c];
+    if (!name) { info.textContent = `No stroke order for ${c} yet.`; return; }
+    if (!(window.HSK_STROKES && window.HSK_STROKES[c])) {
+        info.textContent = 'Loading…';
+        const ok = await loadStrokeFile(name);
+        if (run !== svRun) return;
+        if (!ok || !(window.HSK_STROKES && window.HSK_STROKES[c])) { info.textContent = 'The stroke file could not be loaded.'; return; }
+    }
+    drawStrokes(window.HSK_STROKES[c], run, c);
+}
+
+function svgEl(tag, attrs, parent) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if (parent) parent.appendChild(el);
+    return el;
+}
+
+async function drawStrokes([outlines, medians], run, c) {
+    const svg = $('sv-svg'), info = $('sv-info');
+    // 米 grid: the guide lines on Chinese writing paper
+    const grid = { stroke: '#e3e8ee', 'stroke-width': 4, 'stroke-dasharray': '16 16' };
+    for (const [x1, y1, x2, y2] of [[512, 0, 512, 1024], [0, 512, 1024, 512], [0, 0, 1024, 1024], [1024, 0, 0, 1024]]) svgEl('line', { x1, y1, x2, y2, ...grid }, svg);
+    const g = svgEl('g', { transform: 'scale(1,-1) translate(0,-900)' }, svg);
+    outlines.forEach(d => svgEl('path', { d, fill: '#e6e9ee' }, g));   // the whole character in light grey
+    const lines = outlines.map((d, k) => {
+        const id = `sv-clip-${run}-${k}`;
+        svgEl('path', { d }, svgEl('clipPath', { id }, g));
+        const pts = medians[k].map(p => p.join(' ')).join(' L ');
+        const line = svgEl('path', { d: 'M ' + pts, fill: 'none', stroke: '#4a90e2', 'stroke-width': 180,
+                                     'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'clip-path': `url(#${id})` }, g);
+        const len = line.getTotalLength() + 180;
+        line.style.strokeDasharray = `${len} ${len}`;
+        line.style.strokeDashoffset = len;
+        line.style.visibility = 'hidden';
+        return { line, len };
+    });
+    const n = lines.length;
+    for (let k = 0; k < n; k++) {
+        if (run !== svRun) return;
+        info.textContent = `${c}: stroke ${k + 1} of ${n}`;
+        const { line, len } = lines[k];
+        line.style.visibility = 'visible';
+        if (!reduceMotion) {
+            const anim = line.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 300 + len * 0.6, easing: 'ease-in-out' });
+            try { await anim.finished; } catch (e) { return; }
+            if (run !== svRun) return;
+        }
+        line.style.strokeDashoffset = 0;
+        line.setAttribute('stroke', '#2c3e50');
+        if (!reduceMotion) await new Promise(r => setTimeout(r, 150));
+    }
+    if (run === svRun) info.textContent = `${c}: ${n} stroke${n === 1 ? '' : 's'}`;
+}
+
 /* ---------------- keyboard ----------------
    Words: 1-4 answer, Enter next.  Sentences: Enter check / continue, Backspace removes the last tile.
    Drag and drop: Enter checks / continues; Enter on a tile picks it up.
    Esc goes back to the levels. */
 document.addEventListener('keydown', e => {
+    if (!$('stroke-viewer').hidden) {          // the viewer is open: Esc closes it, other keys stay inside it
+        if (e.key === 'Escape') { e.preventDefault(); closeStrokeViewer(); }
+        return;
+    }
     if (e.key === 'Escape' && !isShown('level-screen') && !isShown('load-screen')) { showLevels(); return; }
     if (!isShown('quiz-screen')) return;
     if (e.target.closest && e.target.closest('.tile, .dd-tile') && (e.key === 'Enter' || e.key === ' ')) return;  // let the tile handle it

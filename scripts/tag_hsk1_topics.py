@@ -7,7 +7,7 @@ below is our own draft. Grammar/function words have no syllabus topic and get
 their own groups.
 
 Usage: python scripts/tag_hsk1_topics.py
-Writes data/hsk1_topics.tsv and data/hsk1_topics.js (used by webfile/HSK_topicsortedlevel1.html)
+Writes data/hsk1_topics.tsv and data/hsk1_topics.js (used by latestversion/HSK_quizlatest.html)
 """
 import csv
 import json

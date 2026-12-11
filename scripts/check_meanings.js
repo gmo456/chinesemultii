@@ -4,7 +4,7 @@
 //   - fix keys that match no word, meanings two words share, meanings containing Chinese
 //   - fixes that share no keyword with the word's full CC-CEDICT entry (the dictionary behind mdbg.net):
 //     usually synonyms ("colour" / "color"), but worth a look
-// Usage: node scripts/check_meanings.js webfile/HSK_topicsortedlevel1.html data/hsk_word_list2025.tsv data/hsk_meaning_fixes.js report.tsv
+// Usage: node scripts/check_meanings.js latestversion/HSK_quizlatest.html data/hsk_word_list2025.tsv data/hsk_meaning_fixes.js report.tsv
 const fs = require('fs');
 const [,, page, tsv, fixesJs, out] = process.argv;
 const html = fs.readFileSync(page, 'utf8');

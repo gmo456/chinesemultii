@@ -9,6 +9,7 @@ Output: C:\\chinesemulti\\data\\hsk_sentences.js  ->  window.HSK_SENTENCES = [..
 Each sentence: {"id", "level", "zh", "py", "en", "t": [[word, pinyin], ...]}
 
 Run:  python scripts/fetch_sentences.py
+Then: python scripts/export_study_data.py   (sets the 2025 syllabus levels; the dataset's own levels use the 2021 standard)
 """
 import json
 import sys

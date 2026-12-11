@@ -1,4 +1,4 @@
-"""Fetch textbook dialogues and write data/hsk_dialogues.js for webfile/HSK_dialogues.html.
+"""Fetch textbook dialogues and write data/hsk_dialogues.js for webfile_test/HSK_dialogues.html.
 
 Source (test run): Wikibooks "Chinese (Mandarin)", lessons 1-17, CC BY-SA.
 Read through the official MediaWiki API, one page at a time with a pause between requests.

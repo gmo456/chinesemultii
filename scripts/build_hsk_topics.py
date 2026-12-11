@@ -1,4 +1,4 @@
-"""Build data/hsk_topics.js: topics and subtopics for HSK 2-6, used by webfile/HSK_topicsortedlevel1.html.
+"""Build data/hsk_topics.js: topics and subtopics for HSK 2-6, used by latestversion/HSK_quizlatest.html.
 
 Inputs (both in data/, both safe to edit by hand):
   hsk_topic_schema.json  official HSK 3.0 (2025) syllabus topics per level (话题大纲, from

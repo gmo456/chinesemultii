@@ -11,8 +11,8 @@ import sys
 
 # --- CONFIGURATION ---
 EXCEL_PATH    = r"C:\chinesemulti\data\Comprehensive HSK Words Master Sheet.xlsx"
-TEMPLATE_PATH = r"C:\chinesemulti\webfile\template.html"
-OUTPUT_HTML   = r"C:\chinesemulti\webfile\HSK_Quiz.html"
+TEMPLATE_PATH = r"C:\chinesemulti\webfile_test\template.html"
+OUTPUT_HTML   = r"C:\chinesemulti\webfile_test\HSK_Quiz.html"
 
 M = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 R = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'

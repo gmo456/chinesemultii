@@ -29,6 +29,9 @@
         .level-btn:hover { border-color: var(--primary); background: #f0f6ff; transform: translateY(-2px); }
         .level-num { font-size: 1.3rem; font-weight: 700; }
         .level-count { font-size: 0.9rem; color: var(--text-light); margin-top: 5px; }
+        .level-options { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+        .credit { font-size: 0.8rem; color: var(--text-light); }
+        .credit a { color: inherit; }
 
         /* ---------- quiz ---------- */
         #quiz-screen { justify-content: space-between; gap: 0; }
@@ -108,6 +111,14 @@
         <h1>HSK Sentences</h1>
         <p>Choose a level. Build sentences from word tiles and fill in the blanks.</p>
         <div class="level-grid" id="level-grid"></div>
+        <div class="level-options" id="level-options" hidden>
+            <label class="toggle" title="When on, each level starts with its easiest sentences instead of a random order">
+                <input type="checkbox" id="easy-toggle">
+                <span class="track"></span>
+                <span>Easiest sentences first</span>
+            </label>
+        </div>
+        <p class="credit">Sentences: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a>, CC BY-SA 4.0</p>
     </div>
 
     <!-- 2. Quiz -->
@@ -188,11 +199,14 @@ const EN_WORD = /[A-Za-z0-9]+(?:[-'’][A-Za-z0-9]+)*/g;
 const levelName = lv => 'HSK ' + (LEVEL_LABELS[lv] || lv);
 const levels = () => Object.keys(sentencesDB).map(Number).sort((a, b) => a - b);
 
+// Levels follow the 2025 HSK syllabus; "d" is a 0-100 difficulty score (both from scripts/export_study_data.py).
+let hasDifficulty = false;
 function loadSentences() {
     const list = Array.isArray(window.HSK_SENTENCES) ? window.HSK_SENTENCES : [];
     for (const s of list) {
         s.words = s.t.map(t => t[0]);
         s.enWords = s.en.match(EN_WORD) || [];
+        if (typeof s.d === 'number') hasDifficulty = true;
         (sentencesDB[s.level] = sentencesDB[s.level] || []).push(s);
     }
     return list.length > 0;
@@ -223,6 +237,7 @@ function beginQuiz() {
     pool = sentencesDB[level] || [];
     if (!pool.length) return;
     deck = shuffle(pool.slice());
+    if (easyFirst()) deck.sort((a, b) => (a.d ?? 50) - (b.d ?? 50));   // sort is stable: equal scores stay shuffled
     index = 0; score = 0; lives = MAX_LIVES; infinity = false;
     updateLives(); updateScore();
     show('quiz-screen');
@@ -511,6 +526,13 @@ pauseToggle.addEventListener('change', () => {
     pauseToggle.blur();                        // so Enter goes to the quiz, not the toggle
 });
 
+/* ---------------- easiest first (remembered between visits, shared with the topic quiz) ---------------- */
+const EASY_KEY = 'hskQuiz.easyFirst';
+const easyToggle = $('easy-toggle');
+const easyFirst = () => hasDifficulty && easyToggle.checked;
+try { easyToggle.checked = localStorage.getItem(EASY_KEY) === '1'; } catch (e) {}
+easyToggle.addEventListener('change', () => { try { localStorage.setItem(EASY_KEY, easyToggle.checked ? '1' : '0'); } catch (e) {} });
+
 /* ---------------- keyboard: Enter checks / continues, Backspace removes the last tile, Esc goes back ---------------- */
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !isShown('level-screen') && !isShown('missing-screen')) { showLevels(); return; }
@@ -524,7 +546,10 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------------- start ---------------- */
-if (loadSentences()) { buildLevelGrid(); show('level-screen'); }
+if (loadSentences()) {
+    $('level-options').hidden = !hasDifficulty;
+    buildLevelGrid(); show('level-screen');
+}
 else show('missing-screen');
 </script>
 </body>
