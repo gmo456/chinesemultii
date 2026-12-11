@@ -89,6 +89,7 @@
         <p class="hint muted" id="r-hint"></p>
         <div class="talk" id="talk"></div>
         <p class="above" id="r-above" hidden></p>
+        <p class="above muted" id="r-grammar" hidden></p>
         <p class="credit" id="r-credit"></p>
     </div>
 </div>
@@ -154,6 +155,10 @@ function openDialogue(d) {
     above.hidden = !d.above.length;
     above.innerHTML = '';
     above.append('Words above HSK ' + d.level + ': ', el('span', 'hanzi', d.above.join('、')));
+    // d.g: official 2025 grammar points found, [number, level, name] (scripts/fetch_dialogues.py)
+    const grammar = $('r-grammar'), points = d.g || [];
+    grammar.hidden = !points.length;
+    grammar.textContent = 'Grammar: ' + points.map(([, lv, name]) => name + ' · HSK ' + (lv === 7 ? '7–9' : lv)).join('; ');
     const src = sourceOf(d);
     const credit = $('r-credit'); credit.innerHTML = '';
     const a1 = el('a', '', src.name || 'Source'); a1.href = d.url; a1.target = '_blank'; a1.rel = 'noopener';

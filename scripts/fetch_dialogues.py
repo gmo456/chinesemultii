@@ -5,11 +5,14 @@ Read through the official MediaWiki API, one page at a time with a pause between
 The raw pages are kept in data/dialogue_cache/ (not needed by the page) so a rerun does not
 download them again; delete that folder to fetch fresh copies.
 
-Each dialogue gets an HSK level from its words: the lowest level whose words (that level and
-below, from data/hsk_word_list2025.tsv) cover at least 90% of the dialogue's HSK words.
-Names and words outside the HSK list do not count either way.
+Each dialogue gets an HSK level from its words and grammar: the highest 2025 level of any of its HSK
+words (data/hsk_word_list2025.tsv) and of any grammar point found in it (scripts/grammar_rules.py).
+The text is split into words with jieba (pip install jieba); a piece jieba can't place on the list is
+split again into listed words. Names and other proper nouns do not count either way.
+Each dialogue keeps "top" (the words that set its level) and "g" (grammar found: [number, level, name]).
 
 Usage:  python scripts/fetch_dialogues.py
+        python scripts/fetch_dialogues.py --regrade   (re-level data/hsk_dialogues.js only, no downloads)
 """
 import html
 import json
@@ -21,6 +24,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+sys.dont_write_bytecode = True                      # no __pycache__ folder in the repo
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import grammar_rules  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "dialogue_cache"
 OUTPUT = ROOT / "data" / "hsk_dialogues.js"
@@ -29,7 +36,7 @@ API = "https://en.wikibooks.org/w/api.php"
 BOOK = "Chinese (Mandarin)"
 LESSONS = range(1, 18)
 USER_AGENT = "HSK-dialogue-builder/0.1 (personal study tool)"
-COVERAGE = 0.9
+COVERAGE = 1.0   # every HSK word must be at or below the dialogue's level (2025 syllabus, strictly)
 LEVEL_OVERRIDES = {}   # "wb-5-1": 4 - set a dialogue's level by hand when the word count gets it wrong
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -281,41 +288,42 @@ def load_levels():
     return levels
 
 
-def words_in(text, levels, longest):
-    """Greedy longest-match split of the Chinese text into HSK words."""
-    found, i = [], 0
-    while i < len(text):
-        for n in range(min(longest, len(text) - i), 0, -1):
-            w = text[i:i + n]
-            if w in levels:
-                found.append(w)
-                i += n
-                break
-        else:
-            i += 1
+def words_in(text, levels):
+    """HSK words of the text, split by jieba. A proper noun (法国, 史密斯) is skipped. Any other piece
+    not on the list is split again into listed words; a lone character above HSK 3 from such a split
+    is usually part of a name or a rare word, so it is left out."""
+    import jieba.posseg
+    found = []
+    for piece in jieba.posseg.lcut(text):
+        w, flag = piece.word, piece.flag
+        if w in levels:
+            found.append(w)
+        elif not flag.startswith(("nr", "ns", "nt", "nz")) and grammar_rules.CJK_RUN.search(w):
+            found += [p for p in grammar_rules.resplit(w) if p in levels and (len(p) > 1 or levels[p] <= 3)]
     return found
 
 
-def grade(dialogue, levels, longest):
+def grade(dialogue, levels):
+    """(level, words above that level, words that set the level, grammar points found)."""
     # Names are not vocabulary: 文 in 欧文 must not make a dialogue HSK 3.
     names = {l["sp"] for l in dialogue["lines"] if l["sp"]}
     names |= {n[i:i + 2] for n in names if len(n) >= 3 for i in range(len(n) - 1)}   # 王明 inside 小王明
-    found = []
+    found, points = [], set()
     for line in dialogue["lines"]:
-        text = line["zh"]
+        text = re.sub(r"[()（）]", "", line["zh"])     # 认(识)不认识: the bracket marks a part you may drop
         for n in sorted(names, key=len, reverse=True):
-            text = text.replace(n, " ")
-        found += words_in(text, levels, longest)
-    if not found:
-        return 1, []
-    # A single character above HSK 3 is usually part of a name or a word not in the list (法 in 法国,
-    # 密 in 史密斯), so it does not set the level.
-    found = [w for w in found if len(w) > 1 or levels[w] <= 3] or found
-    for lv in range(1, 8):
-        if sum(levels[w] <= lv for w in found) / len(found) >= COVERAGE:
+            text = text.replace(n, "他")             # a stand-in keeps the sentence whole for the grammar
+        found += words_in(text, levels)
+        points.update(grammar_rules.detect(grammar_rules.Sent.from_text(text)))
+    for lo in range(1, 8):                       # COVERAGE < 1 lets a few words sit above the level
+        if sum(levels[w] <= lo for w in found) / max(len(found), 1) >= COVERAGE:
             break
+    lv = max(lo, grammar_rules.grammar_level(points))
     hard = sorted({w for w in found if levels[w] > lv}, key=lambda w: levels[w])
-    return lv, hard
+    top = sorted({w for w in found if levels[w] == lv})
+    grammar = [[no, grammar_rules.POINTS[no]["level"], grammar_rules.label(no)]
+               for no in sorted(points, key=lambda n: (grammar_rules.POINTS[n]["level"], int(n)))]
+    return lv, hard, top, grammar
 
 
 # ---------------- MSU Elementary Chinese I and II (files saved in book/) ----------------
@@ -553,7 +561,6 @@ def to_pinyin(text, names=False, proper=(), plain=False):
 
 def main():
     levels = load_levels()
-    longest = max(map(len, levels))
     dialogues = []
     trans = json.loads(TRANSLATIONS.read_text(encoding="utf-8")) if TRANSLATIONS.exists() else {}
     for n in LESSONS:
@@ -564,15 +571,16 @@ def main():
         found = parse_dialogues(text)
         print(f"Lesson {n}: {lesson_title} - {len(found)} dialogue(s)")
         for k, d in enumerate(found, 1):
-            lv, hard = grade(d, levels, longest)
+            lv, hard, top, grammar = grade(d, levels)
             lv = LEVEL_OVERRIDES.get(f"wb-{n}-{k}", lv)
             dialogues.append({
                 "src": "wb", "id": f"wb-{n}-{k}", "level": lv, "kind": d["kind"], "lesson": n, "title": lesson_title, "name": d["name"],
                 "lines": d["lines"], "above": hard,   # words above the dialogue's level, for a hint
+                "top": top, "g": grammar,
                 "url": "https://en.wikibooks.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
             })
     for d in msu_dialogues(trans):
-        d["level"], d["above"] = grade(d, levels, longest)
+        d["level"], d["above"], d["top"], d["g"] = grade(d, levels)
         d["level"] = LEVEL_OVERRIDES.get(d["id"], d["level"])
         dialogues.append(d)
     if UNKNOWN_CHARS:
@@ -597,5 +605,27 @@ def main():
     print("By HSK level:", dict(sorted(by_level.items())))
 
 
+def regrade():
+    """Re-level the dialogues already in data/hsk_dialogues.js (after a change to the word list or COVERAGE)."""
+    levels = load_levels()
+    text = OUTPUT.read_text(encoding="utf-8")
+    head = text[:text.index("window.HSK_DIALOGUES")]
+    data = json.loads(text[text.index("{"):text.rindex("}") + 1])
+    moved = []
+    for d in data["dialogues"]:
+        lv, hard, top, grammar = grade(d, levels)
+        lv = LEVEL_OVERRIDES.get(d["id"], lv)
+        if lv != d["level"]:
+            moved.append(f"{d['id']} {d['level']}->{lv}")
+        d["level"], d["above"], d["top"], d["g"] = lv, hard, top, grammar
+    OUTPUT.write_text(head + "window.HSK_DIALOGUES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
+                      encoding="utf-8")
+    by_level = {}
+    for d in data["dialogues"]:
+        by_level[d["level"]] = by_level.get(d["level"], 0) + 1
+    print(f"{len(data['dialogues'])} dialogues re-levelled, {len(moved)} changed level: {' '.join(moved)}")
+    print("By HSK level:", dict(sorted(by_level.items())))
+
+
 if __name__ == "__main__":
-    main()
+    regrade() if "--regrade" in sys.argv[1:] else main()

@@ -77,8 +77,10 @@
         .feedback.bad { color: #b03a2e; }
         .feedback .fb-zh { font-family: "PingFang SC", "Microsoft YaHei", "SimHei", sans-serif; font-size: 1.2rem; color: var(--text-main); }
         .feedback .fb-small { font-size: 0.9rem; color: var(--text-light); }
+        .feedback .fb-grammar { margin-top: 4px; font-style: italic; }
 
         /* ---------- stroke order: Chinese text you can click, and the viewer ---------- */
+        .stroke-tip { margin: 14px 0 0; font-size: 0.85rem; color: var(--text-light); }
         .stroke-link { cursor: pointer; border-radius: 6px; transition: color 0.15s; }
         .stroke-link:hover, .stroke-link:focus-visible { color: var(--primary); outline: none; }
         .word-table .wt-row { cursor: pointer; }
@@ -272,7 +274,7 @@
                 <span>Common words first, known words later</span>
             </label>
         </div>
-        <p class="credit">Sentences: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a>, CC BY-SA 4.0 · Word frequency: <a href="https://github.com/rspeer/wordfreq" target="_blank" rel="noopener">wordfreq</a>, CC BY-SA 4.0 · Stroke order: <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a>, Arphic Public License</p>
+        <p class="credit">Sentences: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a>, CC BY-SA 4.0 · Word frequency: <a href="https://github.com/rspeer/wordfreq" target="_blank" rel="noopener">wordfreq</a>, CC BY-SA 4.0 · Stroke order: <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a>, <a href="../licenses/ARPHICPL.TXT" target="_blank" rel="noopener">Arphic Public License</a> · Grammar points: 2025 HSK syllabus via <a href="https://github.com/ofou/hsk" target="_blank" rel="noopener">ofou/hsk</a>, MIT</p>
     </div>
 
     <!-- 3a. Word list -->
@@ -342,6 +344,7 @@
             <div class="dd-bank" id="dd-bank" aria-label="Answer tiles"></div>
         </div>
 
+        <p class="stroke-tip" id="stroke-tip" hidden>Tip: tap any Chinese to see its stroke order.</p>
         <div class="feedback" id="feedback" aria-live="polite"></div>
         <button class="next-btn" id="next-btn">Next →</button>
         <div class="quiz-footer">
@@ -396,6 +399,8 @@
 <script src="../data/hsk_sentences.js"></script>
 <!-- How common each word is, made by scripts/export_study_data.py. Optional: without it the "easiest first" switch only orders sentences. -->
 <script src="../data/word_frequency.js"></script>
+<!-- The official 2025 grammar points the sentences use (by number), made by scripts/export_study_data.py. Optional: without it no grammar line is shown. -->
+<script src="../data/grammar_points.js"></script>
 <!-- Which data/strokes/ file holds each character's stroke order, made by scripts/export_study_data.py. Optional: without it the Chinese text is not clickable. -->
 <script src="../data/strokes/index.js"></script>
 <!-- Hand-checked meanings that replace dictionary ones -->
@@ -525,6 +530,17 @@ const EN_WORD = /[A-Za-z0-9]+(?:[-'’][A-Za-z0-9]+)*/g;
 // Sentence levels follow the 2025 HSK syllabus and "d" is a 0-100 difficulty score (scripts/export_study_data.py).
 // WORD_FREQ: a Zipf frequency per word (data/word_frequency.js).
 const WORD_FREQ = window.HSK_WORD_FREQ || null;
+// GRAMMAR: official 2025 grammar points by number (data/grammar_points.js); a sentence's "g" lists the ones it uses.
+const GRAMMAR = window.HSK_GRAMMAR || {};
+function grammarLine(s) {
+    const points = (s.g || []).map(no => GRAMMAR[no]).filter(Boolean);
+    if (!points.length) return null;
+    const line = document.createElement('div');
+    line.className = 'fb-small fb-grammar';
+    line.textContent = 'Grammar: ' + points.map(p => p.name + ' · HSK ' + (p.level === 7 ? '7–9' : p.level)).join('; ');
+    line.title = points.map(p => p.zh).join('\n');
+    return line;
+}
 function loadSentences() {
     const list = Array.isArray(window.HSK_SENTENCES) ? window.HSK_SENTENCES : [];
     for (const s of list) {
@@ -1121,6 +1137,7 @@ function beginQuiz(m) {
     $('sentence-area').hidden = !isSentenceMode();
     $('dd-area').hidden = !isDragMode();
     show('quiz-screen');
+    updateStrokeTip();
     loadQuestion();
 }
 
@@ -1673,8 +1690,9 @@ function checkSentence() {
     const py = document.createElement('div'); py.className = 'fb-small'; py.textContent = s.py;
     const en = document.createElement('div'); en.className = 'fb-small'; en.textContent = s.en;
     // Show the full sentence either way. For English answers, lead with the English.
-    if (exercise.type === 'build-en') { en.className = ''; finishAnswer(right, [line1, en, zh, py]); }
-    else finishAnswer(right, [line1, zh, py, en]);
+    const grammar = grammarLine(s);
+    if (exercise.type === 'build-en') { en.className = ''; finishAnswer(right, [line1, en, zh, py, grammar].filter(Boolean)); }
+    else finishAnswer(right, [line1, zh, py, en, grammar].filter(Boolean));
 }
 
 /* ---------------- pause toggle (remembered between visits) ---------------- */
@@ -1802,8 +1820,17 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let svChars = [], svIndex = 0, svRun = 0, svOpener = null;
 
+// The tip shows on the quiz screen until the learner has opened the viewer once.
+const STROKE_TIP_KEY = 'hskQuiz.strokeTipDone';
+function updateStrokeTip() {
+    let done = false;
+    try { done = localStorage.getItem(STROKE_TIP_KEY) === '1'; } catch (e) {}
+    $('stroke-tip').hidden = !STROKE_INDEX || done;
+}
 function openStrokeViewer(text, label, opener) {
     clearTimeout(nextTimer);            // don't move on to the next question behind the viewer
+    try { localStorage.setItem(STROKE_TIP_KEY, '1'); } catch (e) {}
+    $('stroke-tip').hidden = true;
     svOpener = opener || null;
     svChars = hanziIn(text);
     $('sv-word').textContent = [text, label].filter(Boolean).join(' · ');
